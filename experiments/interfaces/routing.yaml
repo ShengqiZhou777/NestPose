@@ -1,0 +1,8 @@
+width: 16
+seeds: [41, 73, 107]
+optimizer: {lr: 0.001, steps: 700, warmup: 35, weight_decay: 0.01}
+evidence: {batch: 64, positive: 16, top: 24, weight: 0.5}
+direction: {batch: 32, temperature: 0.12, strength: 2.5}
+prior_weight: 0.5
+quantiles: [0.995, 0.999, 0.9995]
+primary: 0.999

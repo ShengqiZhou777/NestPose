@@ -1,0 +1,714 @@
+{
+  "manifest_version": "1.0",
+  "generated_utc": "2026-12-16T13:36:05.434955+00:00",
+  "repository": "NestPose",
+  "git_head_at_generation": "cdbcd7f22ea367ee5ab6b7ca265e373d3cd0de10",
+  "note": "All paths are repository-relative (zero machine-specific absolute paths). Large outputs/, checkpoints, and raw datasets are excluded from Git tracking and documented here by relative path, byte size, and SHA-256 digest.",
+  "software_environment": {
+    "research_host_5090": {
+      "python": "3.11.15",
+      "pytorch": "2.14.0+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit_image": "0.26.0",
+      "opencv": "5.0.0",
+      "cellpose": "4.2.1.1",
+      "dinov3": "0.0.1"
+    },
+    "external_eval_host_4090": {
+      "python": "3.12.13",
+      "pytorch": "2.15.0+cu132",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit_image": "0.26.0",
+      "opencv": "5.1.0.95",
+      "cellpose": "4.2.1.1 (identical pure-Python source verified by 194-file SHA-256 parity)",
+      "dinov3": "0.0.1 (identical pure-Python source)"
+    },
+    "random_seeds": {
+      "paired_stratified_bootstrap_seed": 20261214,
+      "bootstrap_resamples": 10000
+    }
+  },
+  "datasets": {
+    "phaeodactylum_tricornutum_batch1": {
+      "cohort": "43 dual-annotated native 1824x2720 fields from 2 Day-4 bioreactors (40T-2: 19, 40T-3: 24)",
+      "inclusion_rule": "Selected from 58 manual fields by reference chloroplast containment leakage <= 3.0% (15 excluded)",
+      "counts": {
+        "cells": 8962,
+        "chloroplasts": 9049,
+        "gt_positive_overlap_edges": 9023,
+        "crossing_cells_ge2cc": 1162
+      },
+      "distribution_status": "AUTHOR_INPUT_NEEDED (private lab dataset; public repository/access terms to be finalized upon submission)"
+    },
+    "phaeodactylum_tricornutum_batch2_external": {
+      "cohort": "70 dual-annotated fields from 7 unseen bioreactors (10T-1, 10T-4, 200L-7B, 200L-7D, 4T-1, 40T-1, 40T-6; Days 0-2; 5440x3648 downsampled 2x to 1824x2720)",
+      "inclusion_rule": "Primary clean-GT cohort = 59 fields with GT chloroplast leakage <= 3.0% (6 reactors); unfiltered = all 70 fields (7 reactors)",
+      "counts": {
+        "all_70_cells": 17438,
+        "all_70_chloroplasts": 17683,
+        "clean_59_cells": 11623,
+        "clean_59_chloroplasts": 11814,
+        "clean_59_crossing_ge2cc": 1005
+      },
+      "prior_exposure_note": "0/70 overlap with Batch-1 43-field folds; tagged prior_pilot_used=true from an archived 2026-11-13 provisional run whose checkpoints were not reused."
+    },
+    "bbbc010_c_elegans": {
+      "source": "Broad Bioimage Benchmark Collection BBBC010 v1/v2 (public, CC0/Broad terms)",
+      "url": "https://bbbc.broadinstitute.org/BBBC010",
+      "cohort": "100 wells (52 mostly-live, 48 mostly-dead controls; 520x696 12-bit brightfield channel W2) from 1 plate",
+      "counts": {
+        "worms": 1407,
+        "crossing_ge10px": 367,
+        "crossing_ge10px_wells": 87,
+        "crossing_ge1px": 453,
+        "isolated_0px": 954
+      },
+      "excluded_baseline_note": "Pretrained Omnipose worm weights excluded due to documented BBBC010 training exposure."
+    }
+  },
+  "tracked_manuscript_and_figure_artifacts": [
+    {
+      "path": "README.md",
+      "role": "repository_overview",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 8771,
+      "sha256": "b009965633416dd4f3797f7bebfdd57321074f958e687fa7f6bc7d3faabe2c68"
+    },
+    {
+      "path": "assets/fig1_architecture_editable.pptx",
+      "role": "figure_1_editable_pptx",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 172908,
+      "sha256": "a9af13f2ff41da181c906d3ca82d8c9fdb81ced4aed256bb00e70687516122d1"
+    },
+    {
+      "path": "assets/fig1_architecture_vector.pdf",
+      "role": "figure_1_vector_pdf",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 254279,
+      "sha256": "24b8611218a48b42bc63452becf3aed924a7c5a21ca71de531cecfc1ffc9b30f"
+    },
+    {
+      "path": "assets/fig1_architecture_vector.png",
+      "role": "figure_1_300dpi_png",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 1447658,
+      "sha256": "f36c77dec7c2cecfb04b77b6799ea84a57adfa23017b49cc08c285709164871b"
+    },
+    {
+      "path": "assets/fig1_architecture_vector.svg",
+      "role": "figure_1_vector_svg",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 402657,
+      "sha256": "be5d966203060ae3897ad5466bbd2180aaf95fbaab97adf0a26d7f1ca16b5e68"
+    },
+    {
+      "path": "assets/fig4_downstream_fidelity.png",
+      "role": "figure_4_png",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 1032745,
+      "sha256": "7e2d06e77eab050dcf286a4e0362162cd8bbc8fdc1ffda2d6c38de373b9bb933"
+    },
+    {
+      "path": "assets/fig5_bbbc010_generalization.png",
+      "role": "figure_5_png",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 1302515,
+      "sha256": "3d3c46443e615351f50225cfc69f86b214fe61053792e263d1f27e6332c8377c"
+    },
+    {
+      "path": "assets/qualitative_comparison.png",
+      "role": "figure_2_png",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 2579479,
+      "sha256": "df07a5cd3552ef302cf1bed2b2e0dcce81d7beb85d97d4522e89a59df3143275"
+    },
+    {
+      "path": "docs/BENCHMARKS.md",
+      "role": "complete_benchmark_tables_and_stats",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 26141,
+      "sha256": "e568c0fca9b3c6d01f97f9e19c670e2a4e1698bd53db50e3bebc44c46bb47ef2"
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "role": "reproducibility_and_replay_guide",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 8707,
+      "sha256": "d62d43ff5510065d96da0555e897461b563537f85fea7466e1e202a19f5dfa51"
+    },
+    {
+      "path": "docs/paper/MANUSCRIPT_OUTLINE.md",
+      "role": "manuscript_blueprint_and_abstract",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 18361,
+      "sha256": "3318f3fcf531a5739557050f93c49b447cc156258ed8d6c9108e1be33ec78c8b"
+    },
+    {
+      "path": "docs/paper/TABLES.tex",
+      "role": "latex_tables_1_to_6",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 19669,
+      "sha256": "6cf5f305a1c0e20c0b3357cf78c29135afe5a70ebffc280ee62fb045e9057f8c"
+    },
+    {
+      "path": "docs/paper/fig2_qualitative_meta.json",
+      "role": "fig2_source_metadata",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 21061,
+      "sha256": "3e753330ae4eabfdaca2576e3434e9c79a7be7882b9345236da4ae7065fa2784"
+    },
+    {
+      "path": "docs/paper/fig4_downstream_metrics.json",
+      "role": "fig4_source_data",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 117147,
+      "sha256": "d8a70af43c1f113ee74098e000a3d2d398bd1681e2c6633b5290baeb14041abe"
+    },
+    {
+      "path": "docs/paper/fig5_bbbc010_roi_meta.json",
+      "role": "fig5_source_metadata",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 44006,
+      "sha256": "e876ba6f681332d0da1a63c2ac6e9c8f07ddd775dc74278115ca0b64d5f14d9e"
+    },
+    {
+      "path": "docs/paper/scripts/fig1_architecture_vector.py",
+      "role": "fig1_vector_generator_script",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 78188,
+      "sha256": "ab79c8dd0629ac8877ea87ed908302c9ea8ffd51dca7db541af40be1febb6eef"
+    },
+    {
+      "path": "docs/paper/scripts/fig2_qualitative.py",
+      "role": "fig2_render_script",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 13299,
+      "sha256": "fd70ddbe5028462b31444e594464a60839d3f0ee688b1b7c6f9bcf7200caed59"
+    },
+    {
+      "path": "docs/paper/scripts/fig4_data.py",
+      "role": "fig4_data_builder",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 15061,
+      "sha256": "d87ec07744e02b216bb8c918fc379520ddf3890f0b3bdd0d35a65d628476425e"
+    },
+    {
+      "path": "docs/paper/scripts/fig4_downstream.py",
+      "role": "fig4_render_script",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 9613,
+      "sha256": "301efc0959439252fcd1fabe09217e83f048bdb89735117f6562288ce6e03b31"
+    },
+    {
+      "path": "docs/paper/scripts/fig5_bbbc010.py",
+      "role": "fig5_render_script",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 11372,
+      "sha256": "1498b54cd97e7ebe2c44e55bfbb72fcf3681a650aca35fd32d8f691d5d4af331"
+    },
+    {
+      "path": "docs/paper/scripts/fig5_data.py",
+      "role": "fig5_data_builder",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 16069,
+      "sha256": "2bb7378a1955c611d048331941cfb4f2b1996a0e25f9f75f58ebb0d8c58deb49"
+    },
+    {
+      "path": "docs/paper/scripts/figure_style.py",
+      "role": "shared_figure_style",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 4887,
+      "sha256": "e17081c53ac81d2e4ce41d41bb62bd4c35c20029fec0c0eb46c67cb6e82e4a6a"
+    },
+    {
+      "path": "docs/paper/scripts/oof_sources.py",
+      "role": "source_path_registry",
+      "git_tracked": true,
+      "exists": true,
+      "bytes": 6106,
+      "sha256": "b7d37a56e31a5363e88adb71be247da5a48e8d7e434e7b45b875c1aa63b92612"
+    }
+  ],
+  "research_outputs_untracked": {
+    "pt_batch1_4fold_two_module": [
+      {
+        "path": "outputs/nestpose_v2_4fold/two_module/all_locked.json",
+        "role": "val_lock_manifest",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 5208,
+        "sha256": "fa528e488e85b164feae3bf2fcdead6ba33baab78fabafb602c58db7ccb9067f"
+      },
+      {
+        "path": "outputs/nestpose_v2_4fold/two_module/ablation.csv",
+        "role": "table3_ablation",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 4989,
+        "sha256": "0f1dd69beeab907281f5f836896337627c291c3f024df0ea4e7964b571e40822"
+      },
+      {
+        "path": "outputs/nestpose_v2_4fold/two_module/contrasts.csv",
+        "role": "table3_contrasts",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 81259,
+        "sha256": "5141276ac02f7157715a8cb53e1569e5afd91d38cf688f3b2516684b457399df"
+      },
+      {
+        "path": "outputs/nestpose_v2_4fold/two_module/summary.json",
+        "role": "two_module_summary",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 15302,
+        "sha256": "861d3585d00ea3385e266a485864b596c7632fc22324ad4e313975096eb7113b"
+      },
+      {
+        "path": "outputs/nestpose_v2_4fold/two_module/matched_lengths.csv",
+        "role": "table4_cell_lengths",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 2895385,
+        "sha256": "74dfed112ea0b3db4731f4192ece3f1a632f0ff15ac36b01faea5fabb4ce39bb"
+      },
+      {
+        "path": "outputs/nestpose_v2_4fold/master_43.csv",
+        "role": "table1_v2_and_rim",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 6800,
+        "sha256": "4770ae023324a7d3de646ed216d91b6913480e072574dd7bb1fda8caaa13c783"
+      },
+      {
+        "path": "outputs/nestpose_v2_4fold/contrasts_43.csv",
+        "role": "rim_contrasts",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 27256,
+        "sha256": "d535aa0f45c3db0d59794a7e70b20dd774c7825b3fe038c3662064d1b3f48b43"
+      },
+      {
+        "path": "outputs/nestpose_v2_4fold/matched_morphology.csv",
+        "role": "table4_chloroplast_matches",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 6176496,
+        "sha256": "a1a5f1a98e06e8432b17cf2d4f8f43dd0a4217ad9a1db24b06caef51fda57c78"
+      },
+      {
+        "path": "outputs/external_sota/summary_43oof.json",
+        "role": "table1_external_adapters",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 345775,
+        "sha256": "998b72686196519c742d2a844ab4729eab899885821b5e1fe92ea5a78bcc24ac"
+      },
+      {
+        "path": "outputs/overlap50_audit/summary_43oof.json",
+        "role": "table1_sam_and_tiling_audit",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 3663382,
+        "sha256": "93fbaea81f335b15f3d6b4ac558a275686b1e5db0b96b1ce1d0ff2ea4e352517"
+      }
+    ],
+    "bbbc010_4fold_two_module": [
+      {
+        "path": "outputs/bbbc010_generalization/master_100oof.csv",
+        "role": "table2_zeroshot_and_baselines",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 19223,
+        "sha256": "dfcea352883ffa64b97a963ce596a5159bb0617d2c33dc15a62a26ca619c54f6"
+      },
+      {
+        "path": "outputs/bbbc010_generalization/two_module/all_locked.json",
+        "role": "val_lock_manifest",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 3966,
+        "sha256": "7df0a9699b76a9e55bd93b20acb119a5d1c423b51e5307b46aa338c369ad1acb"
+      },
+      {
+        "path": "outputs/bbbc010_generalization/two_module/lock_timestamps.json",
+        "role": "utc_lock_order",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 2590,
+        "sha256": "7f164a65ec1b075fe75f49a9c4db4ed3a8c15f1527e240ab963eceedefd03123"
+      },
+      {
+        "path": "outputs/bbbc010_generalization/two_module/ablation_100oof.csv",
+        "role": "table2_main_ablation",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 19763,
+        "sha256": "8fe8976cc2e51967c8d22707fb60278c87719f1029b692bce8af2ea6b0cd3acc"
+      },
+      {
+        "path": "outputs/bbbc010_generalization/two_module/contrasts_100oof.csv",
+        "role": "table2_contrasts",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 201810,
+        "sha256": "31831bc3aefa963f65183526c63b34f4404ddc5ba0ccb162e4e70bbcb0dbaf8d"
+      },
+      {
+        "path": "outputs/bbbc010_generalization/two_module/summary_100oof.json",
+        "role": "bbbc010_summary",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 3323478,
+        "sha256": "0168239d9b5ac7b0333c8ea4bf21081287032b9082d08d86bee95061b675685e"
+      }
+    ],
+    "p1_controlled_ablations": [
+      {
+        "path": "outputs/p1_ablations/p1a_selector_control/diatom_43oof.csv",
+        "role": "table5_p1a_diatom",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 1484,
+        "sha256": "c151836fb83e5467a56f261fad3be933406593f611bca840ab6778a6b61e1842"
+      },
+      {
+        "path": "outputs/p1_ablations/p1a_selector_control/diatom_contrasts.csv",
+        "role": "table5_p1a_diatom_contrasts",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 19249,
+        "sha256": "486ee5a8d3c1b43a78a6bb03de5fb8e4b1090a1511b21d38514152b4e2e86523"
+      },
+      {
+        "path": "outputs/p1_ablations/p1a_selector_control/bbbc010_100oof.csv",
+        "role": "table5_p1a_bbbc010",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 1432,
+        "sha256": "2741f654aa63175bcdb049340c384afaa867c7ee8ebdc821e76585e0caea4807"
+      },
+      {
+        "path": "outputs/p1_ablations/p1a_selector_control/bbbc010_contrasts.csv",
+        "role": "table5_p1a_bbbc010_contrasts",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 16333,
+        "sha256": "b2c01ff7e964af59a64e3ce90495e3b571599fa55f4da36f019d44deb832f31f"
+      },
+      {
+        "path": "outputs/p1_ablations/p1b_anchor_control/ablation_100oof.csv",
+        "role": "table5_p1b_anchor",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 3237,
+        "sha256": "683a2c22914e381d0d01f0aa191de041c45f41eed0431ae5d20a3445ae4aeb26"
+      },
+      {
+        "path": "outputs/p1_ablations/p1b_anchor_control/contrasts_100oof.csv",
+        "role": "table5_p1b_contrasts",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 21174,
+        "sha256": "cbf7191dfc0b9b692fb4a3ae7e5dcf3e7531f7f8f4f618ba1dbfc62dfa5806e7"
+      },
+      {
+        "path": "outputs/p1_ablations/p1b_anchor_control/lock_timestamps.json",
+        "role": "p1b_utc_lock_order",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 5948,
+        "sha256": "73efd8ddc283468e290f7f096433636cd1e11ae6f5c515b68d94ecc5e54ccdaf"
+      }
+    ],
+    "external_batch2_70fields_frozen": [
+      {
+        "path": "outputs/external_batch2_70fields/protocol_lock.json",
+        "role": "preregistered_lock",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 138201,
+        "sha256": "30b418dd95d7d11464e0a49bbe6e0c113729d0f5ea5920c9b04973d752d14922"
+      },
+      {
+        "path": "outputs/external_batch2_70fields/parity_check.json",
+        "role": "cross_machine_4090_vs_5090_parity",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 5705,
+        "sha256": "87643d42e6a8da9ccad6f937286720e0895f8d7006113ebdcdd695569406e142"
+      },
+      {
+        "path": "outputs/external_batch2_70fields/cohort_summary.csv",
+        "role": "table6_cohorts",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 49804,
+        "sha256": "17a9928f72ab281d7f91a3c0537a5ff3d8aaa0a2b5ea44f20524e53c932b1503"
+      },
+      {
+        "path": "outputs/external_batch2_70fields/per_reactor.csv",
+        "role": "table6_7_reactors",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 110929,
+        "sha256": "c8a36ef7e0bb44c02a4de9ee2814ff02599e1c3425805a03a773914afa876326"
+      },
+      {
+        "path": "outputs/external_batch2_70fields/contrasts.csv",
+        "role": "table6_contrasts",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 2063579,
+        "sha256": "6c5334b21ec5a45f714ec972fe8b5af1ad3949abc7c5c03d954b0fff86875c29"
+      },
+      {
+        "path": "outputs/external_batch2_70fields/downstream_morphology_photometry.csv",
+        "role": "table6_downstream",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 85976,
+        "sha256": "55aef4a13ae686a2ac725e8f68be778bf491fcd6219960056580529cadf2bb05"
+      },
+      {
+        "path": "outputs/external_batch2_70fields/REPORT.md",
+        "role": "external_report",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 19698,
+        "sha256": "7b9527d10a00956d241db361179347f14d5bf00d858b730efb3ae9acad450c9b"
+      }
+    ],
+    "post_diagnostic_v21_scalenorm": [
+      {
+        "path": "outputs/nestpose_v21_scalenorm/all_locked.json",
+        "role": "v21_val_lock",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 91558,
+        "sha256": "e274ddbf5d164963d0e5e4edfb5cb3c601a9915cedd77e3487ada85663a8237e"
+      },
+      {
+        "path": "outputs/nestpose_v21_scalenorm/batch1_43oof.csv",
+        "role": "v21_batch1_oof",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 4780,
+        "sha256": "eedadae41d5b717cc3f6c84165b6a67013c8f1ced3e83e8e9f54e4d62c6908ce"
+      },
+      {
+        "path": "outputs/nestpose_v21_scalenorm/batch2_cohort_summary.csv",
+        "role": "v21_batch2_cohorts",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 42169,
+        "sha256": "628f25172d6ef4763a93140f2778e89894984cc5e40aaa83f837972682293428"
+      },
+      {
+        "path": "outputs/nestpose_v21_scalenorm/batch2_per_reactor.csv",
+        "role": "v21_batch2_reactors",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 94807,
+        "sha256": "2388e0b0d4d030c5c49ff282f9c1860732890cea08f090a2f1e8c48ba144a5d0"
+      },
+      {
+        "path": "outputs/nestpose_v21_scalenorm/REPORT.md",
+        "role": "v21_report",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 37438,
+        "sha256": "e1a282fd11ffc693273f1d1120c9684ed247d615b3c6051a3aa767b8d8fe210b"
+      }
+    ],
+    "retained_frozen_weights": [
+      {
+        "path": "outputs/nestpose_v2_4fold/two_module/fold-1/best.pt",
+        "role": "pt_v2_full_fold1",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 11385275,
+        "sha256": "c259531130c7424d4c214c3b5921bad06027dc34a09ef63b7c5d335c5a254de7"
+      },
+      {
+        "path": "outputs/nestpose_v2_4fold/two_module/fold-2/best.pt",
+        "role": "pt_v2_full_fold2",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 11385275,
+        "sha256": "466d61654fe33006f71a9b4e012323efb987d2232ac7ee38b71f63da9fa768a9"
+      },
+      {
+        "path": "outputs/nestpose_v2_4fold/two_module/fold-3/best.pt",
+        "role": "pt_v2_full_fold3",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 11385275,
+        "sha256": "9d64f618f6ca3ac78d27753623e4626e0b65130bd5b9f1867aac12a7c99101ab"
+      },
+      {
+        "path": "outputs/nestpose_v2_4fold/two_module/fold-4/best.pt",
+        "role": "pt_v2_full_fold4",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 11385275,
+        "sha256": "cc4f3a4eae0b28318e00d0b5c88108fe55560135dfe9e1a2cca05b6995cb1a0c"
+      },
+      {
+        "path": "outputs/nestpose_v2_4fold/fold-1/weights/D2a.best.pt",
+        "role": "pt_chromarim_fold1",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 988395,
+        "sha256": "5a680a78a719c111ba985c9a562ea1684e31d59429e2feb59768fb4a3b0437f2"
+      },
+      {
+        "path": "outputs/nestpose_v2_4fold/fold-2/weights/D2a.best.pt",
+        "role": "pt_chromarim_fold2",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 988395,
+        "sha256": "6ce66c22a90923a115c1b53fd0a3f3fa6c7b51105911996e3206308453f95401"
+      },
+      {
+        "path": "outputs/nestpose_v2_4fold/fold-3/weights/D2a.best.pt",
+        "role": "pt_chromarim_fold3",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 988395,
+        "sha256": "58183692dd3354c0685c48ef47e50f6dcea3bbff6effc1ed97b00a3845de1781"
+      },
+      {
+        "path": "outputs/nestpose_v2_4fold/fold-4/weights/D2a.best.pt",
+        "role": "pt_chromarim_fold4",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 988395,
+        "sha256": "ae1c2983cfbbaf3b2e2470a0eefcdf191c88998ec6fc2efe7b9160e043fec1fa"
+      },
+      {
+        "path": "outputs/bbbc010_generalization/two_module/fold-1/best.pt",
+        "role": "bbbc010_v2_full_fold1",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 11385275,
+        "sha256": "452ff960778377064adadbbc1971d4db09f90959a837101efed9fe8ee15c7c80"
+      },
+      {
+        "path": "outputs/bbbc010_generalization/two_module/fold-2/best.pt",
+        "role": "bbbc010_v2_full_fold2",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 11385275,
+        "sha256": "a62cf0cac08da36969cb0a8e1972c1f3ca670e30899c30e870e412cee2135cf5"
+      },
+      {
+        "path": "outputs/bbbc010_generalization/two_module/fold-3/best.pt",
+        "role": "bbbc010_v2_full_fold3",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 11385275,
+        "sha256": "64658e9e7dee6ec5e486f45b57f1566f3a9262add3f1388211d6f146ea604064"
+      },
+      {
+        "path": "outputs/bbbc010_generalization/two_module/fold-4/best.pt",
+        "role": "bbbc010_v2_full_fold4",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 11385275,
+        "sha256": "9c24dd304a3764cba988e7882fa00fe27c2152266b2234d290659287bb4cfcc2"
+      },
+      {
+        "path": "outputs/p1_ablations/p1b_anchor_control/fold-1/best.pt",
+        "role": "bbbc010_p1b_directunwarp_fold1",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 11385275,
+        "sha256": "aa277b239b8422c77db7afd9017e44dde236d2f926d82d2d4ffce84a077aed47"
+      },
+      {
+        "path": "outputs/p1_ablations/p1b_anchor_control/fold-2/best.pt",
+        "role": "bbbc010_p1b_directunwarp_fold2",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 11385275,
+        "sha256": "da281f3eda8e4cfe46a50304fa0d15d4f56be879ff4508975c4a6375757761fc"
+      },
+      {
+        "path": "outputs/p1_ablations/p1b_anchor_control/fold-3/best.pt",
+        "role": "bbbc010_p1b_directunwarp_fold3",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 11385275,
+        "sha256": "e979e97470909640903f13abab2d1cb4777db8d0099ddd45285b4f7a6053b635"
+      },
+      {
+        "path": "outputs/p1_ablations/p1b_anchor_control/fold-4/best.pt",
+        "role": "bbbc010_p1b_directunwarp_fold4",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 11385275,
+        "sha256": "7cb05d5da1158d60dd81184f5bf3c03d8f24fcdc632b76bb8ca611b375b04c0c"
+      },
+      {
+        "path": "outputs/nestpose_v21_scalenorm/fold-1/best.pt",
+        "role": "pt_v21_scalenorm_fold1",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 11384375,
+        "sha256": "6e7b651705c681519f673c485bf338c898bb6ff0e33d49d4deab61726ae09c26"
+      },
+      {
+        "path": "outputs/nestpose_v21_scalenorm/fold-2/best.pt",
+        "role": "pt_v21_scalenorm_fold2",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 11384375,
+        "sha256": "3523ba6da38339faaf35ade1ca68ae813fe1fdc63dc4823e10f4f4cc13757622"
+      },
+      {
+        "path": "outputs/nestpose_v21_scalenorm/fold-3/best.pt",
+        "role": "pt_v21_scalenorm_fold3",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 11384375,
+        "sha256": "23b43aa90d2fa155de295d514d6b9d013b703551555e6a57c3566b39810360a7"
+      },
+      {
+        "path": "outputs/nestpose_v21_scalenorm/fold-4/best.pt",
+        "role": "pt_v21_scalenorm_fold4",
+        "git_tracked": false,
+        "exists": true,
+        "bytes": 11384375,
+        "sha256": "5c9a3d5410d96e2327fd8e4be59bb2337de2c426d08e65da618937d846e9a0ca"
+      }
+    ]
+  },
+  "pruned_or_untracked_large_artifacts": [
+    "All intermediate epoch_*.pt checkpoints, dense float32/float16 flow probability caches (except compact BBBC010 C0 FP16 replay caches), and historical Cellpose-SAM v2 3k BBBC010 checkpoints (4.88 GB pruned after locked OOF scoring) were removed to conserve storage; per-image integer predictions and CSV sufficient statistics are retained to reproduce all tables, CIs, and figures."
+  ]
+}

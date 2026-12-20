@@ -1,0 +1,3467 @@
+{
+  "p1a_selector": {
+    "arms": {
+      "CanonVerify-Full": {
+        "fp": 136,
+        "fn": 277,
+        "tp50": 8685,
+        "cross_hits": 594,
+        "pq": {
+          "value": 86.19314157578633,
+          "ci95": [
+            84.85693085022737,
+            87.48191099463281
+          ]
+        },
+        "cross_r75": {
+          "value": 51.11876075731497,
+          "ci95": [
+            45.69190084520996,
+            57.60239477019545
+          ]
+        },
+        "ap75": {
+          "value": 74.23994551959812,
+          "ci95": [
+            70.81530084980227,
+            77.42876501264013
+          ]
+        },
+        "fp_ci95": [
+          105.0,
+          168.0
+        ]
+      },
+      "Tuned-Heur-CProb": {
+        "fp": 178,
+        "fn": 256,
+        "tp50": 8706,
+        "cross_hits": 594,
+        "pq": {
+          "value": 86.05368565645173,
+          "ci95": [
+            84.75783213763964,
+            87.30583401621678
+          ]
+        },
+        "cross_r75": {
+          "value": 51.11876075731497,
+          "ci95": [
+            45.69190084520996,
+            57.60239477019545
+          ]
+        },
+        "ap75": {
+          "value": 73.92902294105387,
+          "ci95": [
+            70.52093607363075,
+            77.06639987374892
+          ]
+        },
+        "fp_ci95": [
+          144.0,
+          213.0
+        ]
+      },
+      "Tuned-Heur-AreaCProb": {
+        "fp": 110,
+        "fn": 315,
+        "tp50": 8647,
+        "cross_hits": 593,
+        "pq": {
+          "value": 86.17762519583233,
+          "ci95": [
+            84.87283941360386,
+            87.43521775002787
+          ]
+        },
+        "cross_r75": {
+          "value": 51.03270223752151,
+          "ci95": [
+            45.63165464118565,
+            57.543520309477756
+          ]
+        },
+        "ap75": {
+          "value": 74.2174058389373,
+          "ci95": [
+            70.81861359406088,
+            77.35695148044695
+          ]
+        },
+        "fp_ci95": [
+          84.0,
+          137.0
+        ]
+      }
+    },
+    "full_minus_reference": {
+      "Tuned-Heur-CProb": {
+        "pq": {
+          "delta_pp": 0.13945591933459678,
+          "ci95_pp": [
+            0.043565347738043776,
+            0.23728585665761304
+          ],
+          "wins": 28,
+          "losses": 12,
+          "ties": 3,
+          "p": 0.001517616927230847,
+          "p_holm": 0.004552850781692541
+        },
+        "cross_r75": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 43,
+          "p": 1.0,
+          "p_holm": null
+        },
+        "ap75": {
+          "delta_pp": 0.3109225785442593,
+          "ci95_pp": [
+            0.12037188969594742,
+            0.5014314476020467
+          ],
+          "wins": 28,
+          "losses": 8,
+          "ties": 7,
+          "p": 0.003301490069134161,
+          "p_holm": null
+        }
+      },
+      "Tuned-Heur-AreaCProb": {
+        "pq": {
+          "delta_pp": 0.015516379953994797,
+          "ci95_pp": [
+            -0.08609617529163005,
+            0.11748987700562402
+          ],
+          "wins": 20,
+          "losses": 14,
+          "ties": 9,
+          "p": 0.5097294937586412,
+          "p_holm": 0.5097294937586412
+        },
+        "cross_r75": {
+          "delta_pp": 0.0860585197934638,
+          "ci95_pp": [
+            0.0,
+            0.28328611898016415
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 42,
+          "p": 1.0,
+          "p_holm": null
+        },
+        "ap75": {
+          "delta_pp": 0.022539680660838002,
+          "ci95_pp": [
+            -0.15996172210856557,
+            0.20147448794472084
+          ],
+          "wins": 17,
+          "losses": 15,
+          "ties": 11,
+          "p": 0.6779994335956872,
+          "p_holm": null
+        }
+      }
+    }
+  },
+  "chloroplast_recognition": {
+    "C0": {
+      "rq_pct": 94.98443060498221,
+      "tp50": 8541,
+      "fn": 508
+    },
+    "Rim": {
+      "rq_pct": 94.67007900300433,
+      "tp50": 8508,
+      "fn": 541
+    }
+  },
+  "dataset": "phaeodactylum_master",
+  "cohort": {
+    "fields": 43,
+    "cells": 8962,
+    "chloroplasts": 9049,
+    "common_nonborder_chloroplasts": 7462
+  },
+  "sources_sha256": {
+    "outputs/nestpose_v2_4fold/two_module/summary.json": "861d3585d00ea3385e266a485864b596c7632fc22324ad4e313975096eb7113b",
+    "outputs/nestpose_v2_4fold/two_module/ablation.csv": "0f1dd69beeab907281f5f836896337627c291c3f024df0ea4e7964b571e40822",
+    "outputs/nestpose_v2_4fold/two_module/matched_lengths.csv": "74dfed112ea0b3db4731f4192ece3f1a632f0ff15ac36b01faea5fabb4ce39bb",
+    "outputs/nestpose_v2_4fold/two_module/paired_fields.csv": "746995fd614c4575ae1a597fa720bb5eccda87b9c11a11833e4bb26e38e2201c",
+    "outputs/nestpose_v2_4fold/two_module/contrasts.csv": "5141276ac02f7157715a8cb53e1569e5afd91d38cf688f3b2516684b457399df",
+    "outputs/nestpose_v2_4fold/two_module/descriptives.csv": "d84023891b9bf374d50dc4729cf07f0a27b0025af97be40e72b94ea4ab87b64a",
+    "outputs/nestpose_v2_4fold/matched_morphology.csv": "a1a5f1a98e06e8432b17cf2d4f8f43dd0a4217ad9a1db24b06caef51fda57c78",
+    "outputs/nestpose_v2_4fold/master_43.csv": "4770ae023324a7d3de646ed216d91b6913480e072574dd7bb1fda8caaa13c783",
+    "outputs/clean_benchmark/folds/fold-1.json": "f771ac0cced7f9fc676ecd57ecf8431882e850fcd7cf7432dface7ccff323600",
+    "outputs/clean_benchmark/folds/fold-2.json": "0c2aeb7fce8760cb89b85733be39ffa8353af5eb78979e32ff2fe2699be177c5",
+    "outputs/clean_benchmark/folds/fold-3.json": "63afcfa8631b8ccf13d3cf5ea6c63042ce3c32c1c35014f05913d9e8c55657bc",
+    "outputs/clean_benchmark/folds/fold-4.json": "5da3278851bf5b24463a4dc683797941bc2490cf6983fb947c13d3c3da03d9af",
+    "outputs/p1_ablations/all_locked.json": "004f2d152d0430c1ed615e9d6cce3c5bdea5c065e186789a22bcf372816bc3e9",
+    "outputs/p1_ablations/full_parity.json": "51b1392789babf93a953c867025d532daa34b33b9603f27382b056bc9f13abe7",
+    "outputs/p1_ablations/p1a_selector_control/diatom_43oof.csv": "c151836fb83e5467a56f261fad3be933406593f611bca840ab6778a6b61e1842",
+    "outputs/p1_ablations/p1a_selector_control/diatom_per_image.csv": "43f07c9330ddfddaab7ca5c1b268462deaaa4b41e2ec742b7249901c303023cd",
+    "outputs/p1_ablations/p1a_selector_control/diatom_contrasts.csv": "486ee5a8d3c1b43a78a6bb03de5fb8e4b1090a1511b21d38514152b4e2e86523"
+  },
+  "methods": {
+    "design": "Supervised four-fold OOF on two reactors. Raw and GT paths relative to dataset. Predictions relative to repository. Each field is held out in its own fold. Six were used as earlier Fold 1 validation fields.",
+    "length": "Predicted minus GT major-axis length, px. IoU >= 0.5 in all five original arms before adding P1-A, including border cells. Both tails are strict. Signed-rank tests on paired field means and their absolute values. MAE is mean absolute error in major-axis extent, not centerline length.",
+    "ablation": "Pooled PQ and total FP at IoU >= 0.5. PCA denotes CanonInst 1:1. PQ intervals and contrasts from locked tables. FP intervals recomputed with the same 10,000 fold x reactor bootstrap draws (seed 20261214). Pointwise CIs use 43 resampled fields. Original contrasts adjust six primary tests. P1-A independently tunes heuristic cutoffs and suppression on validation, with Holm over seven PQ contrasts. Deltas use unrounded estimates.",
+    "chloroplast": "Same nonborder GT IDs matched at IoU >= 0.5 to both methods. Median of 100 * abs(prediction / GT - 1) per field, then unweighted mean over 43 fields. Relative reductions use unrounded values.",
+    "blue_OD": "Author-specified Beer-Lambert proxy. Sum -log10(clip((B/255.0) / max(P90/255.0, 1e-4), 1e-3, 1.5)) over each mask. Whole-field blue percentile, native uint8 intensities. Mask-derived integrated blue optical-density proxy (same-image agreement).",
+    "blue_OD_offset1_sensitivity": "Sum ln[(P90(B) + 1) / (B + 1)] as an offset sensitivity check.",
+    "blue_OD_floor1_sensitivity": "Sum ln[P90(B) / max(B, 1)] as an offset sensitivity check.",
+    "saturation": "Mean pixel HSV saturation (max RGB - min RGB) / max RGB, black set to 0.",
+    "area": "Number of mask pixels.",
+    "inference": "Paired two-sided Wilcoxon signed-rank test, round differences to 12 decimals and omit zeros. Unadjusted except where marked Holm. Fields can share reactors and fold models."
+  },
+  "cell_length": {
+    "noncrossing_n": 7544,
+    "excluded_n": 346,
+    "excluded_crossing_n": 90,
+    "mae_reduction_pct": 6.843869780832302,
+    "common_n": 8616,
+    "crossing_n": 1072,
+    "border_n": 1409,
+    "methods": {
+      "C0": {
+        "overshoot_pct": 6.325441039925719,
+        "overshoot_n": 545,
+        "overall_mae_px": 13.448834011571192,
+        "crossing_mae_px": 42.2657853991931,
+        "noncrossing_mae_px": 9.353954387031068,
+        "crossing_bias_px": -39.62314733050485,
+        "noncrossing_bias_px": -0.4379537227166558,
+        "pooled_bias_px": -5.313363140955856,
+        "severe_pct": 13.904363974001857,
+        "severe_n": 1198,
+        "crossing_median_absolute_px": 36.76036222922701,
+        "field_bias_px": {
+          "mean": -4.856536917254613,
+          "median": -3.289214999568165,
+          "sd": 4.805962834868875
+        }
+      },
+      "Full": {
+        "overshoot_pct": 9.784122562674094,
+        "overshoot_n": 843,
+        "overall_mae_px": 12.528413324778974,
+        "crossing_mae_px": 30.539289745348075,
+        "noncrossing_mae_px": 9.96907351528135,
+        "crossing_bias_px": -25.99508100819937,
+        "noncrossing_bias_px": 3.015667871440025,
+        "pooled_bias_px": -0.5938403457110233,
+        "severe_pct": 10.03946146703807,
+        "severe_n": 865,
+        "crossing_median_absolute_px": 21.407502382627854,
+        "field_bias_px": {
+          "mean": -0.41931962605988454,
+          "median": -0.39324693950188844,
+          "sd": 3.716274420603396
+        }
+      }
+    },
+    "reduction_pct": 88.82364464921189,
+    "signed_field_shift": {
+      "n": 43,
+      "positive": 42,
+      "negative": 1,
+      "ties": 0,
+      "W": 2.0,
+      "p": 6.821210263296962e-13
+    },
+    "absolute_field_bias_change": {
+      "n": 43,
+      "positive": 9,
+      "negative": 34,
+      "ties": 0,
+      "W": 158.0,
+      "p": 6.751837941010308e-05
+    }
+  },
+  "ablation": {
+    "arms": {
+      "C0": {
+        "label": "C0",
+        "pq_pct": 85.3376985368119,
+        "pq_ci95_pct": [
+          83.94029702685783,
+          86.68883731929378
+        ],
+        "fp": 258,
+        "fn": 252,
+        "tp50": 8710,
+        "recall_pct": 97.1881276500781,
+        "cross_r75_pct": 45.26678141135972,
+        "fp_ci95": [
+          209.0,
+          312.0
+        ]
+      },
+      "Flow0": {
+        "label": "Flow0",
+        "pq_pct": 83.64177296079234,
+        "pq_ci95_pct": [
+          82.07387589838314,
+          85.15853681066672
+        ],
+        "fp": 633,
+        "fn": 231,
+        "tp50": 8731,
+        "recall_pct": 97.42245034590493,
+        "cross_r75_pct": 45.26678141135972,
+        "fp_ci95": [
+          512.0,
+          767.0
+        ]
+      },
+      "PCA": {
+        "label": "CanonInst 1:1",
+        "pq_pct": 86.01973394667554,
+        "pq_ci95_pct": [
+          84.76599070865043,
+          87.22834126326671
+        ],
+        "fp": 231,
+        "fn": 225,
+        "tp50": 8737,
+        "recall_pct": 97.48939968756974,
+        "cross_r75_pct": 54.30292598967298,
+        "fp_ci95": [
+          188.97500000000002,
+          276.0
+        ]
+      },
+      "Heuristic": {
+        "label": "Heuristic NMS",
+        "pq_pct": 85.44935225137795,
+        "pq_ci95_pct": [
+          84.13109733787255,
+          86.73921497038634
+        ],
+        "fp": 333,
+        "fn": 204,
+        "tp50": 8758,
+        "recall_pct": 97.72372238339656,
+        "cross_r75_pct": 51.204819277108435,
+        "fp_ci95": [
+          274.0,
+          395.0
+        ]
+      },
+      "Full": {
+        "label": "Two-module full",
+        "pq_pct": 86.19314157578633,
+        "pq_ci95_pct": [
+          84.85693085022737,
+          87.4819109946328
+        ],
+        "fp": 136,
+        "fn": 277,
+        "tp50": 8685,
+        "recall_pct": 96.90917205980809,
+        "cross_r75_pct": 51.11876075731497,
+        "fp_ci95": [
+          105.0,
+          168.0
+        ]
+      }
+    },
+    "full_minus_reference": {
+      "C0": {
+        "delta_pp": 0.8554430389744239,
+        "ci95_pp": [
+          0.6464571328161148,
+          1.0765476467772563
+        ],
+        "wins": 39,
+        "losses": 4,
+        "ties": 0,
+        "p": 1.0163603292312473e-10,
+        "p_holm": 5.081801646156237e-10
+      },
+      "Heuristic": {
+        "delta_pp": 0.7437893244083837,
+        "ci95_pp": [
+          0.5474649554641758,
+          0.949248534250907
+        ],
+        "wins": 40,
+        "losses": 3,
+        "ties": 0,
+        "p": 1.5916157281026244e-11,
+        "p_holm": 9.549694368615746e-11
+      }
+    }
+  },
+  "chloroplast": {
+    "blue_OD": {
+      "C0": {
+        "mean": 3.0564076230872956,
+        "median": 2.5928290749270166,
+        "sd": 1.7032771411467447
+      },
+      "ChromaRim": {
+        "mean": 2.3934997296899683,
+        "median": 1.9453524352360363,
+        "sd": 1.4015969026883073
+      },
+      "reduction_pct": 21.689119225783116,
+      "wins": 42,
+      "losses": 1,
+      "ties": 0,
+      "p": 1.5916157281026244e-11,
+      "W": 12.0
+    },
+    "saturation": {
+      "C0": {
+        "mean": 2.049332608174691,
+        "median": 1.7654634051964213,
+        "sd": 1.237822303160898
+      },
+      "ChromaRim": {
+        "mean": 1.6400331475830134,
+        "median": 1.4265366679652502,
+        "sd": 0.794666768474877
+      },
+      "reduction_pct": 19.972329477362607,
+      "wins": 39,
+      "losses": 4,
+      "ties": 0,
+      "p": 3.565583028830588e-08,
+      "W": 64.0
+    },
+    "area": {
+      "C0": {
+        "mean": 4.718365949689588,
+        "median": 4.022191400832176,
+        "sd": 2.766571857096815
+      },
+      "ChromaRim": {
+        "mean": 3.8659861351362776,
+        "median": 3.186404673393528,
+        "sd": 2.0518767249622383
+      },
+      "reduction_pct": 18.065148478137573,
+      "wins": 37,
+      "losses": 6,
+      "ties": 0,
+      "p": 1.9774688553297892e-09,
+      "W": 40.0
+    },
+    "blue_OD_floor1_sensitivity": {
+      "C0": {
+        "mean": 3.0564076230873214,
+        "median": 2.5928290749270277,
+        "sd": 1.7032771411467673
+      },
+      "ChromaRim": {
+        "mean": 2.3934997296899776,
+        "median": 1.9453524352360918,
+        "sd": 1.401596902688302
+      },
+      "reduction_pct": 21.68911922578347,
+      "wins": 42,
+      "losses": 1,
+      "ties": 0,
+      "p": 1.5916157281026244e-11,
+      "W": 12.0
+    },
+    "blue_OD_offset1_sensitivity": {
+      "C0": {
+        "mean": 3.056544223084857,
+        "median": 2.5928207143853244,
+        "sd": 1.7025113365506634
+      },
+      "ChromaRim": {
+        "mean": 2.3939425654110242,
+        "median": 1.947414697958283,
+        "sd": 1.401579383991179
+      },
+      "reduction_pct": 21.67813089925109,
+      "wins": 42,
+      "losses": 1,
+      "ties": 0,
+      "p": 1.5916157281026244e-11,
+      "W": 12.0
+    }
+  },
+  "fields": {
+    "40T-2-11": {
+      "fold": 1,
+      "reactor": "40T-2",
+      "prior_fold1_validation": false,
+      "common_cells": 136,
+      "crossing_cells": 19,
+      "border_cells": 31,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 84.91511068279127,
+          "fp": 5,
+          "signed_bias_common_px": -8.3472735645805
+        },
+        "Flow0": {
+          "pq_pct": 81.21076021676346,
+          "fp": 18,
+          "signed_bias_common_px": -8.3472735645805
+        },
+        "PCA": {
+          "pq_pct": 86.39080239755137,
+          "fp": 3,
+          "signed_bias_common_px": -1.3242459806859297
+        },
+        "Heuristic": {
+          "pq_pct": 85.12135062258828,
+          "fp": 7,
+          "signed_bias_common_px": -0.4682221221783035
+        },
+        "Full": {
+          "pq_pct": 85.82868356792267,
+          "fp": 4,
+          "signed_bias_common_px": -0.39324693950188844
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 144,
+        "both_matched": 137,
+        "nonborder_n": 115,
+        "blue_p90": 220.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 2.956507591256674,
+            "saturation": 1.7654634051964213,
+            "area": 4.311008468052346,
+            "blue_OD_floor1_sensitivity": 2.9565075912566074,
+            "blue_OD_offset1_sensitivity": 2.9564272394241753
+          },
+          "ChromaRim": {
+            "blue_OD": 3.2695297619628416,
+            "saturation": 1.881307574836577,
+            "area": 4.641350210970463,
+            "blue_OD_floor1_sensitivity": 3.2695297619629304,
+            "blue_OD_offset1_sensitivity": 3.2706392231730996
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-11.png",
+          "gt": "chloroplast/40T-2-11.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-2-11.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-2-11.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "e8494b1202f875e35ceb2990e2800761d2d18cfcf562ef8b4b54f865b7b0a554",
+          "gt": "ef8733315d9a675dcae96053d017233e12b0a164b569c9a9e6f80943434a4ef5",
+          "C0": "e617d9647cf70200c93fad4a4087113d4e4c3bcd18acb41e7e4a82165a937c0d",
+          "Rim": "cb5a53d66292fe30b7426751641c089c98d22aacb4e79377b61f6287d053c7e6"
+        }
+      }
+    },
+    "40T-2-16": {
+      "fold": 1,
+      "reactor": "40T-2",
+      "prior_fold1_validation": false,
+      "common_cells": 161,
+      "crossing_cells": 21,
+      "border_cells": 20,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 82.13219087781141,
+          "fp": 6,
+          "signed_bias_common_px": -3.3231676537527406
+        },
+        "Flow0": {
+          "pq_pct": 81.89752747530338,
+          "fp": 7,
+          "signed_bias_common_px": -3.3231676537527406
+        },
+        "PCA": {
+          "pq_pct": 83.07513767772292,
+          "fp": 5,
+          "signed_bias_common_px": 0.30568839685411914
+        },
+        "Heuristic": {
+          "pq_pct": 82.59558717707706,
+          "fp": 6,
+          "signed_bias_common_px": 2.6073624157215463
+        },
+        "Full": {
+          "pq_pct": 82.48336336002762,
+          "fp": 4,
+          "signed_bias_common_px": 2.6073668415263467
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 174,
+        "both_matched": 159,
+        "nonborder_n": 149,
+        "blue_p90": 220.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 2.5777090449251583,
+            "saturation": 1.4253558416639889,
+            "area": 3.5883547731888954,
+            "blue_OD_floor1_sensitivity": 2.5777090449252027,
+            "blue_OD_offset1_sensitivity": 2.578775153738233
+          },
+          "ChromaRim": {
+            "blue_OD": 2.0649074354985864,
+            "saturation": 1.2956202590396981,
+            "area": 3.0784508440913516,
+            "blue_OD_floor1_sensitivity": 2.064907435498453,
+            "blue_OD_offset1_sensitivity": 2.066242584401534
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-16.png",
+          "gt": "chloroplast/40T-2-16.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-2-16.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-2-16.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "8d3e87e2e27ac457b0bd86f1a04b51e432e24558a1c980a781b8b326c9af8b69",
+          "gt": "30d6abf7adeb7d7a79c9ef67c0110bf151ee0d486a7ce8f2b4753cc2e5e1d382",
+          "C0": "d1fe640565773c7f9b15ee25f950bd5d0d275361a189d682b17b110c66f413a1",
+          "Rim": "857b52670a694a308213b3dbe25b3526667586b8fc9a0d5f2010d5dbbae8a2f5"
+        }
+      }
+    },
+    "40T-2-19": {
+      "fold": 1,
+      "reactor": "40T-2",
+      "prior_fold1_validation": false,
+      "common_cells": 91,
+      "crossing_cells": 6,
+      "border_cells": 21,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 87.34160344127068,
+          "fp": 3,
+          "signed_bias_common_px": -2.059445505036331
+        },
+        "Flow0": {
+          "pq_pct": 85.54998080657793,
+          "fp": 7,
+          "signed_bias_common_px": -2.059445505036331
+        },
+        "PCA": {
+          "pq_pct": 87.91213121806896,
+          "fp": 3,
+          "signed_bias_common_px": 1.7091375971573557
+        },
+        "Heuristic": {
+          "pq_pct": 87.5723091254639,
+          "fp": 4,
+          "signed_bias_common_px": 1.636054498560281
+        },
+        "Full": {
+          "pq_pct": 87.83310458699867,
+          "fp": 3,
+          "signed_bias_common_px": 1.7835406485741383
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 94,
+        "both_matched": 86,
+        "nonborder_n": 71,
+        "blue_p90": 220.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 1.8989912539479015,
+            "saturation": 1.2218384983660568,
+            "area": 2.769070010449326,
+            "blue_OD_floor1_sensitivity": 1.8989912539478349,
+            "blue_OD_offset1_sensitivity": 1.899357279018976
+          },
+          "ChromaRim": {
+            "blue_OD": 1.1298526873334325,
+            "saturation": 1.5953048792363034,
+            "area": 3.0721966205837115,
+            "blue_OD_floor1_sensitivity": 1.129852687333499,
+            "blue_OD_offset1_sensitivity": 1.1307523181151247
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-19.png",
+          "gt": "chloroplast/40T-2-19.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-2-19.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-2-19.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "4d6defb646a9fc6224c67c92eb976b07081efd631d0ad4c4daa8c132ea8ef858",
+          "gt": "31d8673ed20b081bdf4335bce0d34bf3110c89f85f06880d30ee518a93da58cc",
+          "C0": "ee0c0d162d5e0b89d7ca8f4592931bc25f57f0608d6980bb18d6ac8160305f48",
+          "Rim": "d55edc38cd9c0f5c12661cc8b6319c6c172c84435a54d1e32748dec03f49bc8f"
+        }
+      }
+    },
+    "40T-2-20": {
+      "fold": 1,
+      "reactor": "40T-2",
+      "prior_fold1_validation": false,
+      "common_cells": 128,
+      "crossing_cells": 11,
+      "border_cells": 28,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 88.92444753552292,
+          "fp": 2,
+          "signed_bias_common_px": -2.304914350193279
+        },
+        "Flow0": {
+          "pq_pct": 88.01134470320626,
+          "fp": 5,
+          "signed_bias_common_px": -2.304914350193279
+        },
+        "PCA": {
+          "pq_pct": 89.2005728624526,
+          "fp": 2,
+          "signed_bias_common_px": -1.6225463943843463
+        },
+        "Heuristic": {
+          "pq_pct": 89.08289903744426,
+          "fp": 3,
+          "signed_bias_common_px": -0.9867639930286238
+        },
+        "Full": {
+          "pq_pct": 89.62355968940822,
+          "fp": 1,
+          "signed_bias_common_px": -0.9867639930286238
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 127,
+        "both_matched": 126,
+        "nonborder_n": 111,
+        "blue_p90": 220.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 1.1011662090558483,
+            "saturation": 0.7627630491172877,
+            "area": 2.0964360587002018,
+            "blue_OD_floor1_sensitivity": 1.1011662090558483,
+            "blue_OD_offset1_sensitivity": 1.1008430307212436
+          },
+          "ChromaRim": {
+            "blue_OD": 1.0319817628176464,
+            "saturation": 1.052311687172125,
+            "area": 2.2727272727272707,
+            "blue_OD_floor1_sensitivity": 1.0319817628177352,
+            "blue_OD_offset1_sensitivity": 1.032431475017903
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-20.png",
+          "gt": "chloroplast/40T-2-20.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-2-20.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-2-20.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "0a17f19b803ac36677ac16e43dba55cd3e730fddc71533a660be90749b3070c0",
+          "gt": "8bb5f7de7f9552a52efc3c569c06f9568575b8050dea58ada0d9d47f72894228",
+          "C0": "66ae0b238585d026a80a69477df04a0f7533d7f6ab8aedf88d0d457696af0227",
+          "Rim": "ba3bd3581528a4be9ca90e9c17af40f7d1593293325a47984a9e048be26fa00f"
+        }
+      }
+    },
+    "40T-2-4": {
+      "fold": 1,
+      "reactor": "40T-2",
+      "prior_fold1_validation": false,
+      "common_cells": 181,
+      "crossing_cells": 32,
+      "border_cells": 31,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 76.65457355062819,
+          "fp": 17,
+          "signed_bias_common_px": -8.688554934509218
+        },
+        "Flow0": {
+          "pq_pct": 74.69254968420643,
+          "fp": 29,
+          "signed_bias_common_px": -8.688554934509218
+        },
+        "PCA": {
+          "pq_pct": 78.98558850681562,
+          "fp": 13,
+          "signed_bias_common_px": -0.2694156992755921
+        },
+        "Heuristic": {
+          "pq_pct": 78.37378262915341,
+          "fp": 13,
+          "signed_bias_common_px": 6.503238563956505
+        },
+        "Full": {
+          "pq_pct": 79.04780946369583,
+          "fp": 9,
+          "signed_bias_common_px": 6.503235391009885
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 197,
+        "both_matched": 188,
+        "nonborder_n": 167,
+        "blue_p90": 218.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 2.873232054998187,
+            "saturation": 1.528895378573103,
+            "area": 3.9525691699604737,
+            "blue_OD_floor1_sensitivity": 2.873232054998165,
+            "blue_OD_offset1_sensitivity": 2.8729382287787875
+          },
+          "ChromaRim": {
+            "blue_OD": 2.377883506583167,
+            "saturation": 1.3745084426159515,
+            "area": 3.5455278001611523,
+            "blue_OD_floor1_sensitivity": 2.377883506583056,
+            "blue_OD_offset1_sensitivity": 2.378030481502047
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-4.png",
+          "gt": "chloroplast/40T-2-4.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-2-4.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-2-4.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "15437a831c3336300be79066810a42c63bf1e4c5c6226cf481f05d9c16ddc9bf",
+          "gt": "50606d041ee04311f4df21881c5980f149497b69b6a7d0c44005bd103e418828",
+          "C0": "cc0830cad06daf6c3103d0ae4fa7ab491ecbf609d6e10c718f0999b53515e2ee",
+          "Rim": "18a8b7195b37986c67a2febe729ec5fcb564be596b6bdf685daab62a4b84ae16"
+        }
+      }
+    },
+    "40T-3-1": {
+      "fold": 1,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 364,
+      "crossing_cells": 97,
+      "border_cells": 42,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 76.67950997616988,
+          "fp": 11,
+          "signed_bias_common_px": -14.941528168344266
+        },
+        "Flow0": {
+          "pq_pct": 75.69264369591029,
+          "fp": 21,
+          "signed_bias_common_px": -14.941528168344266
+        },
+        "PCA": {
+          "pq_pct": 78.25269178242507,
+          "fp": 10,
+          "signed_bias_common_px": -12.28878210227886
+        },
+        "Heuristic": {
+          "pq_pct": 77.6275913630518,
+          "fp": 12,
+          "signed_bias_common_px": -4.620847195670417
+        },
+        "Full": {
+          "pq_pct": 77.53691736142927,
+          "fp": 9,
+          "signed_bias_common_px": -4.596521921538185
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 396,
+        "both_matched": 373,
+        "nonborder_n": 341,
+        "blue_p90": 219.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 5.031668706980352,
+            "saturation": 2.9813381312626563,
+            "area": 6.903485254691688,
+            "blue_OD_floor1_sensitivity": 5.031668706980397,
+            "blue_OD_offset1_sensitivity": 5.033099022420773
+          },
+          "ChromaRim": {
+            "blue_OD": 3.255399556281935,
+            "saturation": 2.0060220714864907,
+            "area": 4.829308909242291,
+            "blue_OD_floor1_sensitivity": 3.2553995562818905,
+            "blue_OD_offset1_sensitivity": 3.2569869559662568
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-1.png",
+          "gt": "chloroplast/40T-3-1.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-3-1.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-3-1.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "a6f78ea9194da2a3367964641d838e25616ae8d660d83703d006a06518abf45d",
+          "gt": "9212903ced0c4d1400f2400b87d41d7db3a3b09e85bdde149c6c99337e2f4498",
+          "C0": "db9537fc5c6f634ea4d7d9bb4f6c434de4399e913ed15cb74417cfb4a791d221",
+          "Rim": "5eec8d213d4e28041ff7022852b8a6d3f12c4f203c74cbb56e14fc44f2f068d2"
+        }
+      }
+    },
+    "40T-3-11": {
+      "fold": 1,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 220,
+      "crossing_cells": 15,
+      "border_cells": 36,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 90.80625485430322,
+          "fp": 0,
+          "signed_bias_common_px": -1.5476448733644852
+        },
+        "Flow0": {
+          "pq_pct": 89.7905249342327,
+          "fp": 5,
+          "signed_bias_common_px": -1.5476448733644852
+        },
+        "PCA": {
+          "pq_pct": 91.50295748333853,
+          "fp": 0,
+          "signed_bias_common_px": -0.31363323898659623
+        },
+        "Heuristic": {
+          "pq_pct": 90.85826553006552,
+          "fp": 2,
+          "signed_bias_common_px": 1.0489236120646062
+        },
+        "Full": {
+          "pq_pct": 91.06871041776726,
+          "fp": 1,
+          "signed_bias_common_px": 1.0659723050935193
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 221,
+        "both_matched": 218,
+        "nonborder_n": 188,
+        "blue_p90": 220.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 1.7764726250962593,
+            "saturation": 1.2269835278147567,
+            "area": 2.733294327473512,
+            "blue_OD_floor1_sensitivity": 1.7764726250962315,
+            "blue_OD_offset1_sensitivity": 1.7767977217935327
+          },
+          "ChromaRim": {
+            "blue_OD": 1.3321205021656624,
+            "saturation": 1.0023630987445742,
+            "area": 2.190611869206549,
+            "blue_OD_floor1_sensitivity": 1.3321205021657567,
+            "blue_OD_offset1_sensitivity": 1.332327675088324
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-11.png",
+          "gt": "chloroplast/40T-3-11.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-3-11.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-3-11.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "e4237fa7b1ee670a36098608866735bdfc033ca2631fb891032d02134a8d3857",
+          "gt": "becbe10c692b323c486b6d0db49fcba466a58de2a769e5fee136003faf98dc86",
+          "C0": "8443adb7e7efcfe91b8d9c74604a25f6e000fafe87f613a8508db3dec9161d41",
+          "Rim": "879f797f7bc4bec4086dd9d0ac5c0e0ccd1621373fb20323b4fd687b3c23af1e"
+        }
+      }
+    },
+    "40T-3-19": {
+      "fold": 1,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 178,
+      "crossing_cells": 12,
+      "border_cells": 26,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 90.14049672831447,
+          "fp": 3,
+          "signed_bias_common_px": -1.829256912071128
+        },
+        "Flow0": {
+          "pq_pct": 87.71736509583292,
+          "fp": 13,
+          "signed_bias_common_px": -1.829256912071128
+        },
+        "PCA": {
+          "pq_pct": 90.40407058661212,
+          "fp": 2,
+          "signed_bias_common_px": 0.9749662216161447
+        },
+        "Heuristic": {
+          "pq_pct": 90.35834422389577,
+          "fp": 3,
+          "signed_bias_common_px": 2.280623425930631
+        },
+        "Full": {
+          "pq_pct": 90.82148845405817,
+          "fp": 1,
+          "signed_bias_common_px": 2.3371997127569113
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 189,
+        "both_matched": 171,
+        "nonborder_n": 153,
+        "blue_p90": 222.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 3.6323327178600318,
+            "saturation": 2.4358209823620247,
+            "area": 5.529739776951681,
+            "blue_OD_floor1_sensitivity": 3.6323327178600984,
+            "blue_OD_offset1_sensitivity": 3.6332728316123886
+          },
+          "ChromaRim": {
+            "blue_OD": 1.9255966990806561,
+            "saturation": 1.491581922937124,
+            "area": 3.523554193795486,
+            "blue_OD_floor1_sensitivity": 1.9255966990806783,
+            "blue_OD_offset1_sensitivity": 1.925795027817978
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-19.png",
+          "gt": "chloroplast/40T-3-19.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-3-19.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-3-19.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "f85cb370f90ae78d25da70cfd415d8a5991a40c13715e73c494b118b88c02fa8",
+          "gt": "b15e2ffcbd013b5dab5b1676ed416d539c9bb1f5c517c2d8b19e116245775abc",
+          "C0": "0d7793f5871ccfde3ace40b8ab69df6a4008d4aa3ed432ad98cd1ad7be479463",
+          "Rim": "a8f3ddc71d7680706df3c7b52d0ce90c7d7a917660b02158f1da8b72a45d460b"
+        }
+      }
+    },
+    "40T-3-22": {
+      "fold": 1,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 175,
+      "crossing_cells": 8,
+      "border_cells": 30,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 85.07563878901858,
+          "fp": 8,
+          "signed_bias_common_px": -0.622909657522869
+        },
+        "Flow0": {
+          "pq_pct": 83.46609967679392,
+          "fp": 15,
+          "signed_bias_common_px": -0.622909657522869
+        },
+        "PCA": {
+          "pq_pct": 85.76214623408035,
+          "fp": 7,
+          "signed_bias_common_px": 1.1179530300142684
+        },
+        "Heuristic": {
+          "pq_pct": 85.58450014582876,
+          "fp": 6,
+          "signed_bias_common_px": 4.982497096806175
+        },
+        "Full": {
+          "pq_pct": 86.46522050168642,
+          "fp": 2,
+          "signed_bias_common_px": 5.0681310856998705
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 184,
+        "both_matched": 174,
+        "nonborder_n": 152,
+        "blue_p90": 226.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 4.016278073424184,
+            "saturation": 3.0011116882049493,
+            "area": 6.271588135911394,
+            "blue_OD_floor1_sensitivity": 4.01627807342445,
+            "blue_OD_offset1_sensitivity": 4.016274520049922
+          },
+          "ChromaRim": {
+            "blue_OD": 2.254500859179698,
+            "saturation": 1.8410799137777378,
+            "area": 3.8594647116280467,
+            "blue_OD_floor1_sensitivity": 2.2545008591802085,
+            "blue_OD_offset1_sensitivity": 2.254355952880438
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-22.png",
+          "gt": "chloroplast/40T-3-22.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-3-22.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-3-22.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "1c39cc13340b509a4ba4d77265f3d9f2f1de42132500f16b03fec241cbf5c275",
+          "gt": "0fb5defd2eb266f29f1f6419f9792cb312a44f85d4a61e84f8509475644ed7c2",
+          "C0": "f960e72e7a1fbb6d274901e2bbbfb6c62d0bc9de2882afa6f175815f51351ee6",
+          "Rim": "c00bb88f171cc5437a480e9842e5949c9743c3f6aaca89802eaabc9a59bebd0d"
+        }
+      }
+    },
+    "40T-3-24": {
+      "fold": 1,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 276,
+      "crossing_cells": 23,
+      "border_cells": 44,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 93.48192545813481,
+          "fp": 3,
+          "signed_bias_common_px": -3.6319583823002297
+        },
+        "Flow0": {
+          "pq_pct": 92.97933446104805,
+          "fp": 6,
+          "signed_bias_common_px": -3.6319583823002297
+        },
+        "PCA": {
+          "pq_pct": 93.92671482502209,
+          "fp": 3,
+          "signed_bias_common_px": -2.8577457114159563
+        },
+        "Heuristic": {
+          "pq_pct": 93.38133870683677,
+          "fp": 6,
+          "signed_bias_common_px": -2.793445516485126
+        },
+        "Full": {
+          "pq_pct": 94.07755134727842,
+          "fp": 2,
+          "signed_bias_common_px": -2.6776201650858154
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 276,
+        "both_matched": 271,
+        "nonborder_n": 236,
+        "blue_p90": 218.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 1.1803613531703006,
+            "saturation": 0.717237811609106,
+            "area": 1.8340835188774385,
+            "blue_OD_floor1_sensitivity": 1.180361353170234,
+            "blue_OD_offset1_sensitivity": 1.1805060159212788
+          },
+          "ChromaRim": {
+            "blue_OD": 0.8699811211907604,
+            "saturation": 0.6133972258390186,
+            "area": 1.3714149584805102,
+            "blue_OD_floor1_sensitivity": 0.8699811211907105,
+            "blue_OD_offset1_sensitivity": 0.8701742742585838
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-24.png",
+          "gt": "chloroplast/40T-3-24.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-3-24.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-3-24.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "2ad3e4993835e64155f9265c10dcb5d63070adc9ea67acd20b4673535c763ea4",
+          "gt": "8a85e3d422936d3da7f3c6c94f853d1dddec62362a95a732dafc76d92b851864",
+          "C0": "a254e4cbe9d7d884efcd03a1008bff74fc9f33f919a4fe5e609aed6291e28ef6",
+          "Rim": "768b1e8e8aa2e59968021b68f0351511368081b4db94a4aa1a3c13c97c762069"
+        }
+      }
+    },
+    "40T-3-28": {
+      "fold": 1,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 237,
+      "crossing_cells": 24,
+      "border_cells": 58,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 88.6387810885019,
+          "fp": 6,
+          "signed_bias_common_px": -6.549087807920504
+        },
+        "Flow0": {
+          "pq_pct": 88.22942127495074,
+          "fp": 9,
+          "signed_bias_common_px": -6.549087807920504
+        },
+        "PCA": {
+          "pq_pct": 89.20937580682532,
+          "fp": 6,
+          "signed_bias_common_px": -6.369404946101463
+        },
+        "Heuristic": {
+          "pq_pct": 89.71652003849117,
+          "fp": 5,
+          "signed_bias_common_px": -2.5742931273838887
+        },
+        "Full": {
+          "pq_pct": 90.2695498002846,
+          "fp": 2,
+          "signed_bias_common_px": -2.4956506177584554
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 241,
+        "both_matched": 235,
+        "nonborder_n": 194,
+        "blue_p90": 223.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 1.6083280852787873,
+            "saturation": 1.2108418352517747,
+            "area": 2.7119495706193986,
+            "blue_OD_floor1_sensitivity": 1.6083280852788762,
+            "blue_OD_offset1_sensitivity": 1.6087498283024582
+          },
+          "ChromaRim": {
+            "blue_OD": 1.01472480227921,
+            "saturation": 1.0435110502681366,
+            "area": 2.268172445352218,
+            "blue_OD_floor1_sensitivity": 1.014724802279282,
+            "blue_OD_offset1_sensitivity": 1.0147185194218367
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-28.png",
+          "gt": "chloroplast/40T-3-28.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-3-28.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-3-28.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "8b8a32932d2c6dcb2d56be430d01ac65476f28ec2cc3d0b0238a9a8b01afb4cd",
+          "gt": "04b478744b75605ccab1a91bff93f1122a53a0724ae45894c2089155c645bba5",
+          "C0": "e3ee36962cece664464e6572061b3bcdd0e546016094e883ffab1241dbdbfd46",
+          "Rim": "39c76a45266f56387f20feb5b637e96c468f599288d65f2cf77a3aa98cda95a5"
+        }
+      }
+    },
+    "40T-2-15": {
+      "fold": 2,
+      "reactor": "40T-2",
+      "prior_fold1_validation": true,
+      "common_cells": 137,
+      "crossing_cells": 31,
+      "border_cells": 18,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 82.50489215870068,
+          "fp": 6,
+          "signed_bias_common_px": -11.884379428211922
+        },
+        "Flow0": {
+          "pq_pct": 80.5668577791339,
+          "fp": 13,
+          "signed_bias_common_px": -11.884379428211922
+        },
+        "PCA": {
+          "pq_pct": 84.01826065598065,
+          "fp": 4,
+          "signed_bias_common_px": -4.407590976737102
+        },
+        "Heuristic": {
+          "pq_pct": 82.31780283438482,
+          "fp": 9,
+          "signed_bias_common_px": -5.131929683965003
+        },
+        "Full": {
+          "pq_pct": 82.87292049574796,
+          "fp": 6,
+          "signed_bias_common_px": -5.067430440843902
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 147,
+        "both_matched": 141,
+        "nonborder_n": 127,
+        "blue_p90": 221.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 2.5928290749270166,
+            "saturation": 1.7813732386281478,
+            "area": 3.8724373576309867,
+            "blue_OD_floor1_sensitivity": 2.5928290749270277,
+            "blue_OD_offset1_sensitivity": 2.5928207143853244
+          },
+          "ChromaRim": {
+            "blue_OD": 1.935279814836477,
+            "saturation": 1.6192307669258277,
+            "area": 3.130929791271342,
+            "blue_OD_floor1_sensitivity": 1.9352798148365213,
+            "blue_OD_offset1_sensitivity": 1.9359062450225784
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-15.png",
+          "gt": "chloroplast/40T-2-15.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-2-15.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-2-15.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "75af4de61cba3340ee655e354244f4ec2ac939e20080fce7000e7b6eb301045a",
+          "gt": "8e77e4e0c18d50da51def575a707870288c45d058c69fcd892135d68ad51198f",
+          "C0": "fb9e02abaf3c3a72ff34d4cf5aec8565f65cd839bfe1a0b18cd7c849c02bbf19",
+          "Rim": "6fb61a5d95fbd182623d9531d9e6b82ef092c4c080ab409085033b12b30e8e2d"
+        }
+      }
+    },
+    "40T-2-21": {
+      "fold": 2,
+      "reactor": "40T-2",
+      "prior_fold1_validation": false,
+      "common_cells": 105,
+      "crossing_cells": 4,
+      "border_cells": 19,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 90.42787299539971,
+          "fp": 2,
+          "signed_bias_common_px": -3.319966771389149
+        },
+        "Flow0": {
+          "pq_pct": 88.7837298500288,
+          "fp": 6,
+          "signed_bias_common_px": -3.319966771389149
+        },
+        "PCA": {
+          "pq_pct": 90.86390249982587,
+          "fp": 2,
+          "signed_bias_common_px": -1.2637740772836832
+        },
+        "Heuristic": {
+          "pq_pct": 89.90142480684182,
+          "fp": 4,
+          "signed_bias_common_px": -1.1125737764770058
+        },
+        "Full": {
+          "pq_pct": 91.70800759774396,
+          "fp": 0,
+          "signed_bias_common_px": -0.8673103689117613
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 107,
+        "both_matched": 104,
+        "nonborder_n": 88,
+        "blue_p90": 220.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 3.673208467513722,
+            "saturation": 4.050185052397776,
+            "area": 6.6501633302253005,
+            "blue_OD_floor1_sensitivity": 3.6732084675135557,
+            "blue_OD_offset1_sensitivity": 3.6729989670018504
+          },
+          "ChromaRim": {
+            "blue_OD": 2.5351073342723627,
+            "saturation": 2.530965521098083,
+            "area": 5.039060146050978,
+            "blue_OD_floor1_sensitivity": 2.535107334272435,
+            "blue_OD_offset1_sensitivity": 2.5358730387819994
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-21.png",
+          "gt": "chloroplast/40T-2-21.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-2-21.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-2-21.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "ae5671fe461a63f835613c74cec8b6d265d5178d0f8f2961a8ef9a03cf0cec9b",
+          "gt": "6d4da7f2740124e9e98806c51e7fa8411f4d0704491dcfa70ca2f1db0bd2df3e",
+          "C0": "494e19a67ce83c9bcd52ef5dcdfdc4376d65dbebefd6d87da7006642e85a440d",
+          "Rim": "b12deb6568367018d4f624f9e940ba0b6a1d3464b90dc1b44d286413b0591295"
+        }
+      }
+    },
+    "40T-2-25": {
+      "fold": 2,
+      "reactor": "40T-2",
+      "prior_fold1_validation": true,
+      "common_cells": 116,
+      "crossing_cells": 6,
+      "border_cells": 9,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 87.10089674420149,
+          "fp": 2,
+          "signed_bias_common_px": -2.6611894789922657
+        },
+        "Flow0": {
+          "pq_pct": 85.47328740761708,
+          "fp": 7,
+          "signed_bias_common_px": -2.6611894789922657
+        },
+        "PCA": {
+          "pq_pct": 87.274554144105,
+          "fp": 3,
+          "signed_bias_common_px": 1.5829380616222515
+        },
+        "Heuristic": {
+          "pq_pct": 86.92249698507885,
+          "fp": 4,
+          "signed_bias_common_px": 3.076040305924096
+        },
+        "Full": {
+          "pq_pct": 86.96968085390972,
+          "fp": 3,
+          "signed_bias_common_px": 3.076040305924096
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 121,
+        "both_matched": 119,
+        "nonborder_n": 113,
+        "blue_p90": 222.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 1.5488246666384153,
+            "saturation": 0.9909230374156808,
+            "area": 2.5371828521434825,
+            "blue_OD_floor1_sensitivity": 1.548824666638282,
+            "blue_OD_offset1_sensitivity": 1.5497839462009222
+          },
+          "ChromaRim": {
+            "blue_OD": 1.4764204372357037,
+            "saturation": 0.7929404933003648,
+            "area": 1.8681888946548986,
+            "blue_OD_floor1_sensitivity": 1.4764204372357481,
+            "blue_OD_offset1_sensitivity": 1.4763100663839013
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-25.png",
+          "gt": "chloroplast/40T-2-25.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-2-25.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-2-25.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "f3ee868b38c1d6ddac50e6ff846341d65135ba92f051699f09d69e9e9f330eae",
+          "gt": "e157513db5b80bbdd726235abf875d16d44ef26b9f1bbd4e3812f9dbefe92b33",
+          "C0": "0740144b408483ef23f6e4c3f437983bfee5d3eae2c4978435d0b99517316534",
+          "Rim": "c0d8a50a92ff7d853b92931d7afaa81f3c5eb3aa950f702740319f476d3a226b"
+        }
+      }
+    },
+    "40T-2-30": {
+      "fold": 2,
+      "reactor": "40T-2",
+      "prior_fold1_validation": false,
+      "common_cells": 350,
+      "crossing_cells": 52,
+      "border_cells": 44,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 80.6357827951991,
+          "fp": 16,
+          "signed_bias_common_px": -1.4606335871320764
+        },
+        "Flow0": {
+          "pq_pct": 79.37543728697754,
+          "fp": 29,
+          "signed_bias_common_px": -1.4606335871320764
+        },
+        "PCA": {
+          "pq_pct": 81.22118496631686,
+          "fp": 14,
+          "signed_bias_common_px": 6.629012568570792
+        },
+        "Heuristic": {
+          "pq_pct": 80.13454992030587,
+          "fp": 18,
+          "signed_bias_common_px": 9.13170595553443
+        },
+        "Full": {
+          "pq_pct": 80.43651207469658,
+          "fp": 9,
+          "signed_bias_common_px": 9.15804306032391
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 375,
+        "both_matched": 359,
+        "nonborder_n": 323,
+        "blue_p90": 219.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 5.045609828963671,
+            "saturation": 2.4025350560949787,
+            "area": 6.7873303167420795,
+            "blue_OD_floor1_sensitivity": 5.045609828963982,
+            "blue_OD_offset1_sensitivity": 5.04722136632656
+          },
+          "ChromaRim": {
+            "blue_OD": 3.7837805463896146,
+            "saturation": 1.831929228807705,
+            "area": 5.267979844251036,
+            "blue_OD_floor1_sensitivity": 3.783780546389681,
+            "blue_OD_offset1_sensitivity": 3.784310939639912
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-30.png",
+          "gt": "chloroplast/40T-2-30.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-2-30.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-2-30.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "bc53510bc951c041bf7e4ed2795379a71284c59794ece0263dc8eb0fa75321f2",
+          "gt": "b29e558a75dabb41e3edf3194b8399342efd2d7c297948d2006024db2b92b13b",
+          "C0": "77c5913cb0dc796c995482f7f3c3f0a713bad6d2a35378387ac316356fd06c55",
+          "Rim": "e0a29b3f80b821d4b7d1c511b5d10f4e5696420d54c3e3f5272947aa649ff039"
+        }
+      }
+    },
+    "40T-2-8": {
+      "fold": 2,
+      "reactor": "40T-2",
+      "prior_fold1_validation": false,
+      "common_cells": 147,
+      "crossing_cells": 24,
+      "border_cells": 13,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 78.9890637310387,
+          "fp": 6,
+          "signed_bias_common_px": -8.907406067031909
+        },
+        "Flow0": {
+          "pq_pct": 75.12415541392366,
+          "fp": 22,
+          "signed_bias_common_px": -8.907406067031909
+        },
+        "PCA": {
+          "pq_pct": 80.49235989093228,
+          "fp": 4,
+          "signed_bias_common_px": -3.61198936333172
+        },
+        "Heuristic": {
+          "pq_pct": 79.69768893244326,
+          "fp": 7,
+          "signed_bias_common_px": -1.285386281256163
+        },
+        "Full": {
+          "pq_pct": 80.7319756371085,
+          "fp": 2,
+          "signed_bias_common_px": -1.2761903286482228
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 155,
+        "both_matched": 146,
+        "nonborder_n": 138,
+        "blue_p90": 225.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 3.416873883115956,
+            "saturation": 2.0504094404270923,
+            "area": 4.857212914497133,
+            "blue_OD_floor1_sensitivity": 3.4168738831160725,
+            "blue_OD_offset1_sensitivity": 3.4172346562450437
+          },
+          "ChromaRim": {
+            "blue_OD": 2.7535775604368484,
+            "saturation": 1.680203831691196,
+            "area": 4.13504328976706,
+            "blue_OD_floor1_sensitivity": 2.7535775604367707,
+            "blue_OD_offset1_sensitivity": 2.753998494790877
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-8.png",
+          "gt": "chloroplast/40T-2-8.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-2-8.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-2-8.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "c285fd22f1347350fdc9a3e09e5ae004fea14ec94a9e321dbcfab3c559455717",
+          "gt": "062b78d5fc60a16035ae19dbc2e5727a6a1bdd999decd65fc8ee144033807f33",
+          "C0": "b8c918b9f4d76cb2d51ba1500b1ee8d7ffea585cb4814b22ddd7139701958849",
+          "Rim": "92fcf94943ec43f8822175e32847e80223e3d0481ccdf24272f8943c9ce7f296"
+        }
+      }
+    },
+    "40T-3-15": {
+      "fold": 2,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 280,
+      "crossing_cells": 35,
+      "border_cells": 48,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 87.15316622005665,
+          "fp": 8,
+          "signed_bias_common_px": -5.974288215993867
+        },
+        "Flow0": {
+          "pq_pct": 85.51158260974736,
+          "fp": 19,
+          "signed_bias_common_px": -5.974288215993867
+        },
+        "PCA": {
+          "pq_pct": 87.60038227076942,
+          "fp": 9,
+          "signed_bias_common_px": -1.6004466010575402
+        },
+        "Heuristic": {
+          "pq_pct": 87.30603286838254,
+          "fp": 9,
+          "signed_bias_common_px": -0.14222844232931373
+        },
+        "Full": {
+          "pq_pct": 88.56500382888825,
+          "fp": 0,
+          "signed_bias_common_px": -0.14214636406258552
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 286,
+        "both_matched": 272,
+        "nonborder_n": 234,
+        "blue_p90": 219.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 3.592524156866067,
+            "saturation": 2.156552902377351,
+            "area": 5.919875900966353,
+            "blue_OD_floor1_sensitivity": 3.5925241568662223,
+            "blue_OD_offset1_sensitivity": 3.592977363634964
+          },
+          "ChromaRim": {
+            "blue_OD": 3.501755680467089,
+            "saturation": 2.110606259247322,
+            "area": 5.956449813111092,
+            "blue_OD_floor1_sensitivity": 3.5017556804669727,
+            "blue_OD_offset1_sensitivity": 3.503654639755338
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-15.png",
+          "gt": "chloroplast/40T-3-15.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-3-15.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-3-15.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "4e287b9562aa6bf5defa244cdad2f9b19f46363091bf24de5c4b0f8914606cb5",
+          "gt": "39bf7e9fd6ce0b5954da268ca5b70c7e112a17d1a06915798e5dff983bf1902c",
+          "C0": "0b3f1d72009fa70d7cb71f92430d1beea882d39032607fed68416274f3e72a78",
+          "Rim": "522928bc7cfa73c86059ec8b87e3db30182bd9b111f5ce1ff0e676903f084d3a"
+        }
+      }
+    },
+    "40T-3-20": {
+      "fold": 2,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 226,
+      "crossing_cells": 21,
+      "border_cells": 37,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 87.79752074627955,
+          "fp": 5,
+          "signed_bias_common_px": -2.905217123652056
+        },
+        "Flow0": {
+          "pq_pct": 86.16154209883334,
+          "fp": 14,
+          "signed_bias_common_px": -2.905217123652056
+        },
+        "PCA": {
+          "pq_pct": 88.51170683663197,
+          "fp": 4,
+          "signed_bias_common_px": 0.7496099797577462
+        },
+        "Heuristic": {
+          "pq_pct": 87.51336263693538,
+          "fp": 8,
+          "signed_bias_common_px": 0.5890780168293465
+        },
+        "Full": {
+          "pq_pct": 87.80300134277752,
+          "fp": 3,
+          "signed_bias_common_px": 0.6024637727872281
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 234,
+        "both_matched": 222,
+        "nonborder_n": 191,
+        "blue_p90": 224.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 1.642124450975202,
+            "saturation": 0.9323835607094044,
+            "area": 2.0396912899669273,
+            "blue_OD_floor1_sensitivity": 1.6421244509750244,
+            "blue_OD_offset1_sensitivity": 1.6427792713787914
+          },
+          "ChromaRim": {
+            "blue_OD": 1.1882496836316703,
+            "saturation": 0.8456906193626601,
+            "area": 1.6521340064249657,
+            "blue_OD_floor1_sensitivity": 1.1882496836316592,
+            "blue_OD_offset1_sensitivity": 1.1881511665927214
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-20.png",
+          "gt": "chloroplast/40T-3-20.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-3-20.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-3-20.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "f726f96e37e978db2bcd492249f16fff751ae1e199db205d3821e5b0ee3d34c2",
+          "gt": "9c506cef2db37df01fa8780d0096f5f8e92cf701c7bb00a68869f1882361db59",
+          "C0": "06a508867f46b768d59b6bf5b84cc0d7a17f1dabbaebd470748d142aebab214f",
+          "Rim": "408124b0aff6f88008be2507cbb9c25e36b5e01eec260ea6ba5ba60320a92a05"
+        }
+      }
+    },
+    "40T-3-25": {
+      "fold": 2,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 230,
+      "crossing_cells": 14,
+      "border_cells": 48,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 91.26056829297313,
+          "fp": 7,
+          "signed_bias_common_px": -2.2032862225135346
+        },
+        "Flow0": {
+          "pq_pct": 90.4936727610994,
+          "fp": 11,
+          "signed_bias_common_px": -2.2032862225135346
+        },
+        "PCA": {
+          "pq_pct": 90.96264769379961,
+          "fp": 7,
+          "signed_bias_common_px": 0.7464941457032745
+        },
+        "Heuristic": {
+          "pq_pct": 90.91921189315012,
+          "fp": 9,
+          "signed_bias_common_px": 0.5474246143745397
+        },
+        "Full": {
+          "pq_pct": 92.57989105185924,
+          "fp": 0,
+          "signed_bias_common_px": 0.5474232653791642
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 236,
+        "both_matched": 220,
+        "nonborder_n": 184,
+        "blue_p90": 224.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 1.3029897692250936,
+            "saturation": 1.0532443342441078,
+            "area": 2.1368254041197687,
+            "blue_OD_floor1_sensitivity": 1.3029897692251269,
+            "blue_OD_offset1_sensitivity": 1.3026292981210386
+          },
+          "ChromaRim": {
+            "blue_OD": 1.1617408215075176,
+            "saturation": 0.891242270984971,
+            "area": 1.9004204228759147,
+            "blue_OD_floor1_sensitivity": 1.1617408215074565,
+            "blue_OD_offset1_sensitivity": 1.1620411829768584
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-25.png",
+          "gt": "chloroplast/40T-3-25.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-3-25.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-3-25.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "b6dbd7aae73508f7ae9f50ec54a9e327d6ca42d6c94e33a400d552d954b32de9",
+          "gt": "aae3a869e203affe00cebaa60790fb3b4fffbf8ad0f8bf6bdd585adc57be6098",
+          "C0": "7c2409ddf5210c7647c2751d9a2b849823ee87ede2bf9a1328eb93b2b0c27bd0",
+          "Rim": "21511cf3a4854280a8db93b17b4c1c0f06f3c6df6e0ea704711c953bb8ed6ebb"
+        }
+      }
+    },
+    "40T-3-26": {
+      "fold": 2,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 195,
+      "crossing_cells": 17,
+      "border_cells": 35,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 88.04682759627366,
+          "fp": 4,
+          "signed_bias_common_px": -3.289214999568165
+        },
+        "Flow0": {
+          "pq_pct": 87.42927228501627,
+          "fp": 7,
+          "signed_bias_common_px": -3.289214999568165
+        },
+        "PCA": {
+          "pq_pct": 88.33687040429172,
+          "fp": 4,
+          "signed_bias_common_px": -2.2975134405507225
+        },
+        "Heuristic": {
+          "pq_pct": 88.57881555350447,
+          "fp": 4,
+          "signed_bias_common_px": 0.7824992212430483
+        },
+        "Full": {
+          "pq_pct": 88.997478705542,
+          "fp": 1,
+          "signed_bias_common_px": 0.7825127745970347
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 212,
+        "both_matched": 185,
+        "nonborder_n": 162,
+        "blue_p90": 219.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 2.9017697283068133,
+            "saturation": 1.9952402848960826,
+            "area": 4.518499184081248,
+            "blue_OD_floor1_sensitivity": 2.9017697283068355,
+            "blue_OD_offset1_sensitivity": 2.9023219306538395
+          },
+          "ChromaRim": {
+            "blue_OD": 1.7321776779438247,
+            "saturation": 1.4265366679652502,
+            "area": 3.068257886369341,
+            "blue_OD_floor1_sensitivity": 1.7321776779437914,
+            "blue_OD_offset1_sensitivity": 1.732750319128984
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-26.png",
+          "gt": "chloroplast/40T-3-26.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-3-26.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-3-26.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "9bf56d58e282aea3fa9ef4cc41f56da5b4d200ce80c1dafdd95ccebabd595229",
+          "gt": "f0cc4b0deb9621f0fdb6e8cdf0394ac3495cec176311efa76ca8023629852342",
+          "C0": "e8ea314690753321f5e3917a9fbe2bc70e6287e734bc3c51d62a04b656cdfe3e",
+          "Rim": "5cf5c2ad379d07c3cec27cedabb564f14af68ad218914f4d3eeaab06bd9e2dba"
+        }
+      }
+    },
+    "40T-3-27": {
+      "fold": 2,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 189,
+      "crossing_cells": 22,
+      "border_cells": 33,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 91.98328969108422,
+          "fp": 2,
+          "signed_bias_common_px": -7.3000577816160135
+        },
+        "Flow0": {
+          "pq_pct": 90.37414721736292,
+          "fp": 9,
+          "signed_bias_common_px": -7.3000577816160135
+        },
+        "PCA": {
+          "pq_pct": 92.6554211687745,
+          "fp": 1,
+          "signed_bias_common_px": -5.453800227018354
+        },
+        "Heuristic": {
+          "pq_pct": 91.8802743699358,
+          "fp": 5,
+          "signed_bias_common_px": -5.473261363353784
+        },
+        "Full": {
+          "pq_pct": 93.16661814492583,
+          "fp": 0,
+          "signed_bias_common_px": -5.473261888960532
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 192,
+        "both_matched": 188,
+        "nonborder_n": 163,
+        "blue_p90": 218.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 1.132871517276901,
+            "saturation": 0.8034202171908755,
+            "area": 1.7612524461839585,
+            "blue_OD_floor1_sensitivity": 1.132871517276901,
+            "blue_OD_offset1_sensitivity": 1.1332925052747855
+          },
+          "ChromaRim": {
+            "blue_OD": 1.031584625334614,
+            "saturation": 0.6933400971529724,
+            "area": 1.6013485040033748,
+            "blue_OD_floor1_sensitivity": 1.0315846253345917,
+            "blue_OD_offset1_sensitivity": 1.031537463719845
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-27.png",
+          "gt": "chloroplast/40T-3-27.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-3-27.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-3-27.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "2f27c7634bda31e49dfaf34c218b4403f96252ebc6704bd63e7112fe2732502c",
+          "gt": "dc26b179335268133af4ac6d75f2feed0eec5b5c9e2aa81e98808ef8ffba5b66",
+          "C0": "3ba6c11ded5511d6d0c4b25782b04050087f2898cd71a8e25c70a351e7251728",
+          "Rim": "87e2d3ad4f1cec2dbc7ec9cc5c194d700c405e9c19dede5b69b25edb65a7e553"
+        }
+      }
+    },
+    "40T-3-6": {
+      "fold": 2,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 243,
+      "crossing_cells": 56,
+      "border_cells": 32,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 76.88480589514855,
+          "fp": 20,
+          "signed_bias_common_px": -16.413270386639986
+        },
+        "Flow0": {
+          "pq_pct": 73.3145661219848,
+          "fp": 47,
+          "signed_bias_common_px": -16.413270386639986
+        },
+        "PCA": {
+          "pq_pct": 79.68902381841367,
+          "fp": 16,
+          "signed_bias_common_px": -4.843394422638324
+        },
+        "Heuristic": {
+          "pq_pct": 78.16185250123394,
+          "fp": 23,
+          "signed_bias_common_px": -2.556280197679466
+        },
+        "Full": {
+          "pq_pct": 80.14957731253315,
+          "fp": 8,
+          "signed_bias_common_px": -2.55377241030788
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 274,
+        "both_matched": 251,
+        "nonborder_n": 225,
+        "blue_p90": 217.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 3.2400899145233253,
+            "saturation": 2.1530773882742382,
+            "area": 5.200281096275483,
+            "blue_OD_floor1_sensitivity": 3.240089914523403,
+            "blue_OD_offset1_sensitivity": 3.2406756095042066
+          },
+          "ChromaRim": {
+            "blue_OD": 2.9522279886668334,
+            "saturation": 2.043538895981478,
+            "area": 5.084745762711873,
+            "blue_OD_floor1_sensitivity": 2.952227988666789,
+            "blue_OD_offset1_sensitivity": 2.9536587680465187
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-6.png",
+          "gt": "chloroplast/40T-3-6.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-3-6.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-3-6.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "935fec29e771da1411f3fee1205599978c5a919407396b13162782c340d010a9",
+          "gt": "867d7e0787311e7d64ddb902bf47813a17d551e7a02a77b6418930638b3e00ae",
+          "C0": "ad47f9ca80401b1d24b4f26c99239367f9dfe886c0c15cb0ec49a33abb727661",
+          "Rim": "cf98b9dcfab32f687fba9aaa58795fa79c3d0ed95a6216c43a76a1d5cc007682"
+        }
+      }
+    },
+    "40T-2-1": {
+      "fold": 3,
+      "reactor": "40T-2",
+      "prior_fold1_validation": false,
+      "common_cells": 161,
+      "crossing_cells": 4,
+      "border_cells": 27,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 86.52991513597134,
+          "fp": 8,
+          "signed_bias_common_px": 4.207137399286095
+        },
+        "Flow0": {
+          "pq_pct": 85.25741638397176,
+          "fp": 13,
+          "signed_bias_common_px": 4.207137399286095
+        },
+        "PCA": {
+          "pq_pct": 86.77491015708141,
+          "fp": 7,
+          "signed_bias_common_px": 9.532846291145104
+        },
+        "Heuristic": {
+          "pq_pct": 86.68494421582541,
+          "fp": 8,
+          "signed_bias_common_px": 7.823320233636313
+        },
+        "Full": {
+          "pq_pct": 87.09279646077582,
+          "fp": 6,
+          "signed_bias_common_px": 7.823320233636313
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 165,
+        "both_matched": 157,
+        "nonborder_n": 137,
+        "blue_p90": 219.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 2.5123514666429037,
+            "saturation": 1.9169911413885132,
+            "area": 4.425837320574155,
+            "blue_OD_floor1_sensitivity": 2.512351466642926,
+            "blue_OD_offset1_sensitivity": 2.5145621256922546
+          },
+          "ChromaRim": {
+            "blue_OD": 1.9726192521779207,
+            "saturation": 1.423941959397479,
+            "area": 3.186404673393528,
+            "blue_OD_floor1_sensitivity": 1.972619252177854,
+            "blue_OD_offset1_sensitivity": 1.9729035294701824
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-1.png",
+          "gt": "chloroplast/40T-2-1.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-2-1.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-2-1.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "d966d24aca800c7abdcdbf0038db32b3ff9cc6880e154295200a5099a16dd14b",
+          "gt": "abde71faaa1a36ee8da4b3093b7864fcea71c30c042b5678d09740938c6c11ec",
+          "C0": "65849a9f26dae1e73c4e276e53a50ea6aff51c422256880aa15a46d6913f08a5",
+          "Rim": "931211a9bf16e0c64327228c53b00841957b1ccdf6940a3776bc460ee9129809"
+        }
+      }
+    },
+    "40T-2-22": {
+      "fold": 3,
+      "reactor": "40T-2",
+      "prior_fold1_validation": false,
+      "common_cells": 91,
+      "crossing_cells": 7,
+      "border_cells": 16,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 89.8150366191801,
+          "fp": 1,
+          "signed_bias_common_px": -2.3865426351440586
+        },
+        "Flow0": {
+          "pq_pct": 88.85444799223701,
+          "fp": 3,
+          "signed_bias_common_px": -2.3865426351440586
+        },
+        "PCA": {
+          "pq_pct": 90.1125018705998,
+          "fp": 1,
+          "signed_bias_common_px": -0.994383777642308
+        },
+        "Heuristic": {
+          "pq_pct": 90.16507557780677,
+          "fp": 1,
+          "signed_bias_common_px": -1.7761242002095368
+        },
+        "Full": {
+          "pq_pct": 90.65510316246876,
+          "fp": 0,
+          "signed_bias_common_px": -1.7761242002095368
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 90,
+        "both_matched": 88,
+        "nonborder_n": 78,
+        "blue_p90": 220.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 1.9133987709336664,
+            "saturation": 1.749814035919256,
+            "area": 4.006549839243256,
+            "blue_OD_floor1_sensitivity": 1.9133987709336109,
+            "blue_OD_offset1_sensitivity": 1.9134434795236577
+          },
+          "ChromaRim": {
+            "blue_OD": 1.3063097242812627,
+            "saturation": 1.5158314537536854,
+            "area": 3.113640520810812,
+            "blue_OD_floor1_sensitivity": 1.3063097242812405,
+            "blue_OD_offset1_sensitivity": 1.306961636037074
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-22.png",
+          "gt": "chloroplast/40T-2-22.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-2-22.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-2-22.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "d94c2b53fc54d9423d898d94f46517ba1b0af51daa7f1591f3b7f8bf238dcbd8",
+          "gt": "17ba1bb08735237b645e72a42539bb0fe7ef03c2d1ae9fdcb366957b99ea2682",
+          "C0": "5e57739a26849c1d9b6da7e6dd73d4f12f6beccee4a7a3d6dc3633db80af5516",
+          "Rim": "316b6f33722df24897ea2e7b5617ec6d31e46d2e18f7a103501792e012f73c16"
+        }
+      }
+    },
+    "40T-2-23": {
+      "fold": 3,
+      "reactor": "40T-2",
+      "prior_fold1_validation": false,
+      "common_cells": 102,
+      "crossing_cells": 6,
+      "border_cells": 16,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 88.28737492871743,
+          "fp": 1,
+          "signed_bias_common_px": -0.7279461942733133
+        },
+        "Flow0": {
+          "pq_pct": 87.09468807600287,
+          "fp": 5,
+          "signed_bias_common_px": -0.7279461942733133
+        },
+        "PCA": {
+          "pq_pct": 89.32082781065614,
+          "fp": 0,
+          "signed_bias_common_px": 1.3229330178435421
+        },
+        "Heuristic": {
+          "pq_pct": 88.83299768636272,
+          "fp": 2,
+          "signed_bias_common_px": 0.8870210659212001
+        },
+        "Full": {
+          "pq_pct": 89.7071530723048,
+          "fp": 0,
+          "signed_bias_common_px": 1.2199763713410652
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 103,
+        "both_matched": 102,
+        "nonborder_n": 93,
+        "blue_p90": 220.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 1.7869031193789353,
+            "saturation": 1.952013699440247,
+            "area": 4.022191400832176,
+            "blue_OD_floor1_sensitivity": 1.7869031193789686,
+            "blue_OD_offset1_sensitivity": 1.7877914939342765
+          },
+          "ChromaRim": {
+            "blue_OD": 1.417818139245841,
+            "saturation": 1.6373474191681003,
+            "area": 3.482045701849845,
+            "blue_OD_floor1_sensitivity": 1.417818139245819,
+            "blue_OD_offset1_sensitivity": 1.4186530541016706
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-23.png",
+          "gt": "chloroplast/40T-2-23.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-2-23.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-2-23.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "6355cab2fa8b726b9c9ff8e645ab623787cf1530967b4857ea752e7e18a6e599",
+          "gt": "ac8fe0425f016cbf89b9f9afd5af4d8a408c46fc17ccd785a2f4d94c70498e9d",
+          "C0": "92400430572c57a5181e4b37a5681036041ab3bd5089238eb9ffdd2a7fb363f5",
+          "Rim": "02761cef95edba15c9f40e6723277222912532cea2f84b5e5753b3bfd0f36f68"
+        }
+      }
+    },
+    "40T-2-6": {
+      "fold": 3,
+      "reactor": "40T-2",
+      "prior_fold1_validation": false,
+      "common_cells": 256,
+      "crossing_cells": 23,
+      "border_cells": 60,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 86.11780683198718,
+          "fp": 6,
+          "signed_bias_common_px": -2.409573417558148
+        },
+        "Flow0": {
+          "pq_pct": 85.46663248921223,
+          "fp": 10,
+          "signed_bias_common_px": -2.409573417558148
+        },
+        "PCA": {
+          "pq_pct": 85.90419081590643,
+          "fp": 6,
+          "signed_bias_common_px": 1.1017291730138188
+        },
+        "Heuristic": {
+          "pq_pct": 86.51568190374765,
+          "fp": 5,
+          "signed_bias_common_px": -0.8274605920037862
+        },
+        "Full": {
+          "pq_pct": 86.60903783252787,
+          "fp": 4,
+          "signed_bias_common_px": -0.8274676921748972
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 260,
+        "both_matched": 248,
+        "nonborder_n": 206,
+        "blue_p90": 222.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 1.710838657459468,
+            "saturation": 1.191627415610913,
+            "area": 2.7080347353581393,
+            "blue_OD_floor1_sensitivity": 1.7108386574595458,
+            "blue_OD_offset1_sensitivity": 1.7116429916747111
+          },
+          "ChromaRim": {
+            "blue_OD": 1.309494679424661,
+            "saturation": 0.9235158833363954,
+            "area": 2.1946114109039296,
+            "blue_OD_floor1_sensitivity": 1.3094946794246165,
+            "blue_OD_offset1_sensitivity": 1.3098606126253687
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-6.png",
+          "gt": "chloroplast/40T-2-6.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-2-6.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-2-6.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "55b0c177b840374d15e1f62a089a1b1facd9e4bf4d80752193b6aa41feb5ea9d",
+          "gt": "707dd3d612a3b7114577cf0511b035efd24fb0cc0b92c29cff4afee91f90205c",
+          "C0": "1ac2bbc6c110eccba06fce393021f78e020aff72930752552e58fceb8fbf0688",
+          "Rim": "db0ea593f461e90ba1b4450f7f6c25002b886ec151d559a2152ac75a74ce5b03"
+        }
+      }
+    },
+    "40T-2-9": {
+      "fold": 3,
+      "reactor": "40T-2",
+      "prior_fold1_validation": false,
+      "common_cells": 231,
+      "crossing_cells": 25,
+      "border_cells": 40,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 84.97741661990965,
+          "fp": 8,
+          "signed_bias_common_px": -5.153881198471833
+        },
+        "Flow0": {
+          "pq_pct": 82.72750538557393,
+          "fp": 21,
+          "signed_bias_common_px": -5.153881198471833
+        },
+        "PCA": {
+          "pq_pct": 85.86375125471731,
+          "fp": 6,
+          "signed_bias_common_px": 0.024662855627362066
+        },
+        "Heuristic": {
+          "pq_pct": 85.4043799226189,
+          "fp": 8,
+          "signed_bias_common_px": -2.578725980667958
+        },
+        "Full": {
+          "pq_pct": 85.94282637942193,
+          "fp": 5,
+          "signed_bias_common_px": -2.5712931535958474
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 241,
+        "both_matched": 229,
+        "nonborder_n": 201,
+        "blue_p90": 219.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 3.5671535767201945,
+            "saturation": 1.6150891186937688,
+            "area": 4.1666666666666625,
+            "blue_OD_floor1_sensitivity": 3.5671535767203277,
+            "blue_OD_offset1_sensitivity": 3.5675788308586087
+          },
+          "ChromaRim": {
+            "blue_OD": 3.2434943152236606,
+            "saturation": 1.3760257577676738,
+            "area": 3.5472972972973027,
+            "blue_OD_floor1_sensitivity": 3.2434943152236606,
+            "blue_OD_offset1_sensitivity": 3.2439746832231053
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-9.png",
+          "gt": "chloroplast/40T-2-9.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-2-9.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-2-9.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "0b3d150cf05ed8d7d15a1522174ba531d563fd4385d4b5070ebf53dcece01af2",
+          "gt": "7367ecf76ae0dcc9fd2b69facf9c0106d5cba2738c52e10805db5b7852ac59ac",
+          "C0": "2c4a21ad325cb03e388d4f52401c4fee86ba22776e46d8595c8391b3ad2be970",
+          "Rim": "bec8a807a8063dd5f4127e4e55ecc21f11350ad7c8b4fd179b6642444541e4a2"
+        }
+      }
+    },
+    "40T-3-10": {
+      "fold": 3,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 272,
+      "crossing_cells": 34,
+      "border_cells": 32,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 85.10872539144654,
+          "fp": 7,
+          "signed_bias_common_px": 1.2217465037484065
+        },
+        "Flow0": {
+          "pq_pct": 84.95509953333922,
+          "fp": 8,
+          "signed_bias_common_px": 1.2217465037484065
+        },
+        "PCA": {
+          "pq_pct": 85.80964730566546,
+          "fp": 6,
+          "signed_bias_common_px": 5.928598876326767
+        },
+        "Heuristic": {
+          "pq_pct": 85.72390529564665,
+          "fp": 6,
+          "signed_bias_common_px": 2.5959426345352146
+        },
+        "Full": {
+          "pq_pct": 86.1920995949361,
+          "fp": 3,
+          "signed_bias_common_px": 2.595991446860918
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 289,
+        "both_matched": 253,
+        "nonborder_n": 235,
+        "blue_p90": 221.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 2.356579276646653,
+            "saturation": 1.3903889502495104,
+            "area": 3.205128205128216,
+            "blue_OD_floor1_sensitivity": 2.3565792766468086,
+            "blue_OD_offset1_sensitivity": 2.3569152190060505
+          },
+          "ChromaRim": {
+            "blue_OD": 2.296294668838361,
+            "saturation": 1.2938471511349525,
+            "area": 2.8328611898017053,
+            "blue_OD_floor1_sensitivity": 2.2962946688383834,
+            "blue_OD_offset1_sensitivity": 2.2958537126543055
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-10.png",
+          "gt": "chloroplast/40T-3-10.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-3-10.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-3-10.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "bd776718b81fd9efc099de00b3ea31419e37febdb1ca11bb2fedec19f7eb6625",
+          "gt": "96ce26706441f92c2125f6073968417d39bd0848792b5867b0a35ef47c00fcc8",
+          "C0": "63074b73276769deaa4beefd47570ad86aeafaaad0b054afbb8bf7837aaf49b0",
+          "Rim": "56151fff899ca39083bd749c71db8c104335fd8ee5e123bf09bb6f520091b12c"
+        }
+      }
+    },
+    "40T-3-12": {
+      "fold": 3,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 174,
+      "crossing_cells": 10,
+      "border_cells": 33,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 87.74986059421475,
+          "fp": 1,
+          "signed_bias_common_px": 0.8926609828554143
+        },
+        "Flow0": {
+          "pq_pct": 86.27507302120274,
+          "fp": 7,
+          "signed_bias_common_px": 0.8926609828554143
+        },
+        "PCA": {
+          "pq_pct": 87.82820100610056,
+          "fp": 2,
+          "signed_bias_common_px": 4.319906832993187
+        },
+        "Heuristic": {
+          "pq_pct": 87.13487671782858,
+          "fp": 3,
+          "signed_bias_common_px": 2.8999722406746185
+        },
+        "Full": {
+          "pq_pct": 87.78338456352061,
+          "fp": 1,
+          "signed_bias_common_px": 3.5435130017478653
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 175,
+        "both_matched": 172,
+        "nonborder_n": 148,
+        "blue_p90": 220.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 6.32903798634441,
+            "saturation": 4.379997786869605,
+            "area": 11.579786798287838,
+            "blue_OD_floor1_sensitivity": 6.329037986344355,
+            "blue_OD_offset1_sensitivity": 6.328132832522337
+          },
+          "ChromaRim": {
+            "blue_OD": 5.076272229574769,
+            "saturation": 3.113065432435408,
+            "area": 9.229987092173769,
+            "blue_OD_floor1_sensitivity": 5.076272229574785,
+            "blue_OD_offset1_sensitivity": 5.078091157592368
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-12.png",
+          "gt": "chloroplast/40T-3-12.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-3-12.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-3-12.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "25a2b14be5cd5d76d443ded91b050edd4cab9e6e32a5a0313d8e9aae5c3c587f",
+          "gt": "0217e9a4a28d77423e124e7256e6eecfd31e0d2ee626dd3a9ac975b033dd8b83",
+          "C0": "286139e3d9bd5f318abe6a76fc44791bf25c066557c8e29fd4f07547f6ee52c2",
+          "Rim": "4e7a215c7c1c5454ac39ac801f6654b68188c6c6367d436480fa19a8ee29b9a5"
+        }
+      }
+    },
+    "40T-3-13": {
+      "fold": 3,
+      "reactor": "40T-3",
+      "prior_fold1_validation": true,
+      "common_cells": 192,
+      "crossing_cells": 22,
+      "border_cells": 25,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 87.73366354219924,
+          "fp": 5,
+          "signed_bias_common_px": -2.373230222972824
+        },
+        "Flow0": {
+          "pq_pct": 86.63787891955958,
+          "fp": 11,
+          "signed_bias_common_px": -2.373230222972824
+        },
+        "PCA": {
+          "pq_pct": 87.7271839045846,
+          "fp": 5,
+          "signed_bias_common_px": 2.674434129988976
+        },
+        "Heuristic": {
+          "pq_pct": 87.74354673709665,
+          "fp": 6,
+          "signed_bias_common_px": -0.2622869335219045
+        },
+        "Full": {
+          "pq_pct": 88.31990895946788,
+          "fp": 3,
+          "signed_bias_common_px": -0.2622689605581254
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 201,
+        "both_matched": 190,
+        "nonborder_n": 168,
+        "blue_p90": 219.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 2.3290969879286196,
+            "saturation": 1.3968854815955778,
+            "area": 3.4367254805210967,
+            "blue_OD_floor1_sensitivity": 2.3290969879285806,
+            "blue_OD_offset1_sensitivity": 2.329323735604288
+          },
+          "ChromaRim": {
+            "blue_OD": 1.5393429229233924,
+            "saturation": 1.0306380121433867,
+            "area": 2.380381862568309,
+            "blue_OD_floor1_sensitivity": 1.5393429229234257,
+            "blue_OD_offset1_sensitivity": 1.539228091732614
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-13.png",
+          "gt": "chloroplast/40T-3-13.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-3-13.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-3-13.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "880037448bf7f17130887e5872cf0c4a9e537ee1a8a68d72c8de227b7d529c57",
+          "gt": "bc08749fd1331adad04e8246408e4b8f5298e676432646303abdae5f1675edb2",
+          "C0": "63e7fe7f84194b7c98b584a0d89d305449016d30d7bbc22cd16c3ec811ae6e4d",
+          "Rim": "a5ddbad03e47e92b646ea221d849d4b7a6c3078eb0b31584ef9c9c7ff8a1323a"
+        }
+      }
+    },
+    "40T-3-14": {
+      "fold": 3,
+      "reactor": "40T-3",
+      "prior_fold1_validation": true,
+      "common_cells": 234,
+      "crossing_cells": 26,
+      "border_cells": 49,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 87.66673822571734,
+          "fp": 4,
+          "signed_bias_common_px": -1.8029480302286633
+        },
+        "Flow0": {
+          "pq_pct": 86.41944723470102,
+          "fp": 11,
+          "signed_bias_common_px": -1.8029480302286633
+        },
+        "PCA": {
+          "pq_pct": 88.02514214140841,
+          "fp": 5,
+          "signed_bias_common_px": -0.7107770612892617
+        },
+        "Heuristic": {
+          "pq_pct": 87.28458223343499,
+          "fp": 6,
+          "signed_bias_common_px": -1.2364271037302017
+        },
+        "Full": {
+          "pq_pct": 87.50604211129044,
+          "fp": 4,
+          "signed_bias_common_px": -1.2292885433471894
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 248,
+        "both_matched": 229,
+        "nonborder_n": 184,
+        "blue_p90": 219.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 1.6597050188707774,
+            "saturation": 1.0542879681773976,
+            "area": 2.5891903033853527,
+            "blue_OD_floor1_sensitivity": 1.6597050188709217,
+            "blue_OD_offset1_sensitivity": 1.6601146708795145
+          },
+          "ChromaRim": {
+            "blue_OD": 0.9732517591562628,
+            "saturation": 0.7935652909281887,
+            "area": 1.7400635741510906,
+            "blue_OD_floor1_sensitivity": 0.973251759156285,
+            "blue_OD_offset1_sensitivity": 0.9733575637377423
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-14.png",
+          "gt": "chloroplast/40T-3-14.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-3-14.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-3-14.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "4b96ce5819bbb501c4feab5494b5ce15e0d9e88816b5ad5de3eb68b65fd417fd",
+          "gt": "ecc54fe56d3f6a9938360186a617cb224533efd1c085423b5112f73acc12a07e",
+          "C0": "b1772a72563f943d1b9e9868a36273242b66112bdfdb0aa088f3ff22f82f1861",
+          "Rim": "8a1a14f6e08b72ce0d1c43de14d8f32a0ad5d9fd779a6c1b6fcadafacdc95b05"
+        }
+      }
+    },
+    "40T-3-17": {
+      "fold": 3,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 234,
+      "crossing_cells": 64,
+      "border_cells": 41,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 79.45833737139354,
+          "fp": 4,
+          "signed_bias_common_px": -16.992945083994535
+        },
+        "Flow0": {
+          "pq_pct": 78.14112171713738,
+          "fp": 13,
+          "signed_bias_common_px": -16.992945083994535
+        },
+        "PCA": {
+          "pq_pct": 80.6593241995993,
+          "fp": 4,
+          "signed_bias_common_px": -4.101524602271687
+        },
+        "Heuristic": {
+          "pq_pct": 79.92770733082176,
+          "fp": 7,
+          "signed_bias_common_px": -8.553647697971638
+        },
+        "Full": {
+          "pq_pct": 80.04158086886832,
+          "fp": 5,
+          "signed_bias_common_px": -8.553359013901416
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 259,
+        "both_matched": 226,
+        "nonborder_n": 195,
+        "blue_p90": 221.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 7.791711667286005,
+            "saturation": 6.7327694429466955,
+            "area": 14.695945945945944,
+            "blue_OD_floor1_sensitivity": 7.791711667285894,
+            "blue_OD_offset1_sensitivity": 7.794528359403752
+          },
+          "ChromaRim": {
+            "blue_OD": 5.604521108326654,
+            "saturation": 3.9647592546026234,
+            "area": 8.568120416827485,
+            "blue_OD_floor1_sensitivity": 5.604521108326566,
+            "blue_OD_offset1_sensitivity": 5.603101595502857
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-17.png",
+          "gt": "chloroplast/40T-3-17.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-3-17.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-3-17.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "1f940a4629d56ee70b59d341d4ef63defe3db40460f443ad3d5246bd617db0d7",
+          "gt": "d6e90cbe2fb44ce01ea7e0078f061ee1977e1378dd0132b9540ca27327c673bf",
+          "C0": "fee25662f41b5b0b7274e8d7fe4675069ab3bf6ed8fc983806c08c269559a373",
+          "Rim": "2d2151fafa7c09cb28cd55f6986a9da39d56e6844c1c9e39c0e8c020c71e6544"
+        }
+      }
+    },
+    "40T-3-30": {
+      "fold": 3,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 312,
+      "crossing_cells": 53,
+      "border_cells": 66,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 83.83726106857544,
+          "fp": 10,
+          "signed_bias_common_px": -10.828669269192563
+        },
+        "Flow0": {
+          "pq_pct": 80.98058402475732,
+          "fp": 33,
+          "signed_bias_common_px": -10.828669269192563
+        },
+        "PCA": {
+          "pq_pct": 84.14367158968989,
+          "fp": 10,
+          "signed_bias_common_px": -7.411413847497547
+        },
+        "Heuristic": {
+          "pq_pct": 83.58751136413413,
+          "fp": 16,
+          "signed_bias_common_px": -8.453220309074846
+        },
+        "Full": {
+          "pq_pct": 84.4833853453141,
+          "fp": 8,
+          "signed_bias_common_px": -8.452312499914754
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 329,
+        "both_matched": 306,
+        "nonborder_n": 260,
+        "blue_p90": 225.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 3.5247074595402053,
+            "saturation": 2.145493676991711,
+            "area": 4.920574286111173,
+            "blue_OD_floor1_sensitivity": 3.5247074595402603,
+            "blue_OD_offset1_sensitivity": 3.5261404958341513
+          },
+          "ChromaRim": {
+            "blue_OD": 2.690078585955491,
+            "saturation": 1.3758416914127547,
+            "area": 3.3612981684728096,
+            "blue_OD_floor1_sensitivity": 2.690078585955469,
+            "blue_OD_offset1_sensitivity": 2.6898660271672648
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-30.png",
+          "gt": "chloroplast/40T-3-30.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-3-30.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-3-30.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "327740049c4075fd37e9c073a2b975afccfcbdaf8c195f2df73b337ffe6fb130",
+          "gt": "a7a44bdbd448ac5df2fbc9ec51f33b5ba73636026d8aef8688a7ed372ec08f44",
+          "C0": "c0a74e8946d4b3d565d5bd34fd35003aaa892d900a45c8287c6e2eb1d0405ebe",
+          "Rim": "bae52fc0a689978cff95f694be5c9a319e8898cae550e31e4bd9fe5b56935293"
+        }
+      }
+    },
+    "40T-2-10": {
+      "fold": 4,
+      "reactor": "40T-2",
+      "prior_fold1_validation": false,
+      "common_cells": 187,
+      "crossing_cells": 10,
+      "border_cells": 48,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 88.9305006816348,
+          "fp": 6,
+          "signed_bias_common_px": -3.4424208270688843
+        },
+        "Flow0": {
+          "pq_pct": 83.44096360252153,
+          "fp": 31,
+          "signed_bias_common_px": -3.4424208270688843
+        },
+        "PCA": {
+          "pq_pct": 88.60250215774398,
+          "fp": 6,
+          "signed_bias_common_px": -0.7946750314348142
+        },
+        "Heuristic": {
+          "pq_pct": 86.07145802780775,
+          "fp": 19,
+          "signed_bias_common_px": -0.557170376838225
+        },
+        "Full": {
+          "pq_pct": 89.77440470403127,
+          "fp": 3,
+          "signed_bias_common_px": -0.37066145955125246
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 190,
+        "both_matched": 177,
+        "nonborder_n": 153,
+        "blue_p90": 220.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 6.984238046848246,
+            "saturation": 3.343507761891207,
+            "area": 6.740614334470996,
+            "blue_OD_floor1_sensitivity": 6.9842380468481124,
+            "blue_OD_offset1_sensitivity": 6.98498653659847
+          },
+          "ChromaRim": {
+            "blue_OD": 5.3431367176576705,
+            "saturation": 2.80419471844503,
+            "area": 6.301050175029177,
+            "blue_OD_floor1_sensitivity": 5.343136717657604,
+            "blue_OD_offset1_sensitivity": 5.341555258930697
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-10.png",
+          "gt": "chloroplast/40T-2-10.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-2-10.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-2-10.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "e9c71e3441a0b445f299bd8c12142cdc6950416484ec43dfc1ec6d505054eba9",
+          "gt": "a1959b070576c633c2237fea2e6682b48cd33a5f1c6cf87dc17abc1c75f74afa",
+          "C0": "dbfd18acf510fa693264fa2140f86f571e4c783797b5a24f760b35327818184c",
+          "Rim": "028a463ea81332030b2f10849d7c26e57e1f850036374fb9da7f2c3e966d9788"
+        }
+      }
+    },
+    "40T-2-12": {
+      "fold": 4,
+      "reactor": "40T-2",
+      "prior_fold1_validation": false,
+      "common_cells": 169,
+      "crossing_cells": 18,
+      "border_cells": 34,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 85.15999141908895,
+          "fp": 7,
+          "signed_bias_common_px": -5.8535082013021995
+        },
+        "Flow0": {
+          "pq_pct": 83.26919535011085,
+          "fp": 16,
+          "signed_bias_common_px": -5.8535082013021995
+        },
+        "PCA": {
+          "pq_pct": 85.1026635979065,
+          "fp": 8,
+          "signed_bias_common_px": -1.637729506495626
+        },
+        "Heuristic": {
+          "pq_pct": 85.1073812664221,
+          "fp": 9,
+          "signed_bias_common_px": -2.5324061610390625
+        },
+        "Full": {
+          "pq_pct": 85.57126600561372,
+          "fp": 3,
+          "signed_bias_common_px": -2.241018880212865
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 177,
+        "both_matched": 170,
+        "nonborder_n": 142,
+        "blue_p90": 220.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 2.5764182586674123,
+            "saturation": 1.3103391926779562,
+            "area": 3.168575975217136,
+            "blue_OD_floor1_sensitivity": 2.57641825866729,
+            "blue_OD_offset1_sensitivity": 2.577151515267262
+          },
+          "ChromaRim": {
+            "blue_OD": 1.8879734641780055,
+            "saturation": 1.1891842169940436,
+            "area": 2.8312142629983716,
+            "blue_OD_floor1_sensitivity": 1.8879734641779167,
+            "blue_OD_offset1_sensitivity": 1.8890530675747086
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-12.png",
+          "gt": "chloroplast/40T-2-12.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-2-12.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-2-12.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "090bec223f62bd7ee10e1a17d2d995819f2d3d851300be946772259e7f1eb6be",
+          "gt": "7342540a642f535a447d066d92a93d0997c93d2a587c20810606bb5e7f818a7f",
+          "C0": "11975ad2a4eecba2197e6b9446cd6398d11e531e7596006bd491fcb838ec51d0",
+          "Rim": "cce0c61dfa2af39fb8efdfe7ef180c6bab54420c46e35b21ec0ee0f2d77f5144"
+        }
+      }
+    },
+    "40T-2-14": {
+      "fold": 4,
+      "reactor": "40T-2",
+      "prior_fold1_validation": true,
+      "common_cells": 183,
+      "crossing_cells": 21,
+      "border_cells": 31,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 86.84491324120924,
+          "fp": 4,
+          "signed_bias_common_px": -2.968547548409852
+        },
+        "Flow0": {
+          "pq_pct": 86.16109502671154,
+          "fp": 7,
+          "signed_bias_common_px": -2.968547548409852
+        },
+        "PCA": {
+          "pq_pct": 87.40625150624504,
+          "fp": 4,
+          "signed_bias_common_px": 1.166771734368916
+        },
+        "Heuristic": {
+          "pq_pct": 87.07648740046301,
+          "fp": 5,
+          "signed_bias_common_px": 0.7496775568696344
+        },
+        "Full": {
+          "pq_pct": 87.43475839201903,
+          "fp": 1,
+          "signed_bias_common_px": 0.7547972949676836
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 186,
+        "both_matched": 176,
+        "nonborder_n": 152,
+        "blue_p90": 221.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 2.2620867499827058,
+            "saturation": 1.2094269589920992,
+            "area": 3.127790052757362,
+            "blue_OD_floor1_sensitivity": 2.262086749982817,
+            "blue_OD_offset1_sensitivity": 2.2617661813200685
+          },
+          "ChromaRim": {
+            "blue_OD": 1.5629339479582671,
+            "saturation": 1.0777650119342619,
+            "area": 2.5016467104210793,
+            "blue_OD_floor1_sensitivity": 1.5629339479582005,
+            "blue_OD_offset1_sensitivity": 1.563017463719818
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-14.png",
+          "gt": "chloroplast/40T-2-14.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-2-14.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-2-14.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "42d415396b4acb83e5b50ba0b4161737b387ff186a2e0c8c0ad5c864dfe85c3d",
+          "gt": "13c1a2b7b9db8361c52626abcd7a41d14ab22062647722d921b6f237a8afc5fc",
+          "C0": "1314be4f270f39b516a8d91836b883d90cb3bf5722f44665570157512350fd12",
+          "Rim": "ff4ba22a918b2f43be702d8a6c875d42d67e99239d32acfdc60d5b9b606a031b"
+        }
+      }
+    },
+    "40T-2-18": {
+      "fold": 4,
+      "reactor": "40T-2",
+      "prior_fold1_validation": false,
+      "common_cells": 92,
+      "crossing_cells": 10,
+      "border_cells": 16,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 86.97380688720033,
+          "fp": 2,
+          "signed_bias_common_px": -5.628183429845656
+        },
+        "Flow0": {
+          "pq_pct": 86.52081830966281,
+          "fp": 3,
+          "signed_bias_common_px": -5.628183429845656
+        },
+        "PCA": {
+          "pq_pct": 87.4202857919358,
+          "fp": 2,
+          "signed_bias_common_px": -1.0129689422359
+        },
+        "Heuristic": {
+          "pq_pct": 87.63931987368271,
+          "fp": 2,
+          "signed_bias_common_px": -1.9939951467092925
+        },
+        "Full": {
+          "pq_pct": 88.00254850550883,
+          "fp": 0,
+          "signed_bias_common_px": -1.9937476911031609
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 93,
+        "both_matched": 91,
+        "nonborder_n": 78,
+        "blue_p90": 220.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 2.820657504074936,
+            "saturation": 2.8341350846536773,
+            "area": 5.808296181430506,
+            "blue_OD_floor1_sensitivity": 2.8206575040749415,
+            "blue_OD_offset1_sensitivity": 2.821836660444893
+          },
+          "ChromaRim": {
+            "blue_OD": 1.9453524352360363,
+            "saturation": 2.447117167578372,
+            "area": 4.84287296385712,
+            "blue_OD_floor1_sensitivity": 1.9453524352360918,
+            "blue_OD_offset1_sensitivity": 1.947414697958283
+          }
+        },
+        "paths": {
+          "raw": "images/40T-2-18.png",
+          "gt": "chloroplast/40T-2-18.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-2-18.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-2-18.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "c4176d381d9926321a4ae14f7bb0643fdad3e216748f3cbd24f08af7d51e16c9",
+          "gt": "1b8a89e855b0574b3fd39f6bb3ec4692de695bfe8bd489b9abac8dc7202d9bf1",
+          "C0": "c1253eb66ee6d79e47a016d3498e484fad851ddfce5b42dbd4eee82238c45998",
+          "Rim": "6f63993aff41234d7f2a28ed9a783b767f594ac60e32654170424a712cbeb790"
+        }
+      }
+    },
+    "40T-3-18": {
+      "fold": 4,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 314,
+      "crossing_cells": 56,
+      "border_cells": 34,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 83.12818909008321,
+          "fp": 10,
+          "signed_bias_common_px": -7.881196927117854
+        },
+        "Flow0": {
+          "pq_pct": 81.46135566937474,
+          "fp": 25,
+          "signed_bias_common_px": -7.881196927117854
+        },
+        "PCA": {
+          "pq_pct": 83.14399599326042,
+          "fp": 11,
+          "signed_bias_common_px": -0.4486289196660479
+        },
+        "Heuristic": {
+          "pq_pct": 82.89664317580875,
+          "fp": 14,
+          "signed_bias_common_px": -0.5256305723550442
+        },
+        "Full": {
+          "pq_pct": 83.9227384437451,
+          "fp": 4,
+          "signed_bias_common_px": -0.26072986869831377
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 343,
+        "both_matched": 305,
+        "nonborder_n": 273,
+        "blue_p90": 220.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 7.147594684021774,
+            "saturation": 4.90531067124873,
+            "area": 11.848739495798322,
+            "blue_OD_floor1_sensitivity": 7.147594684022129,
+            "blue_OD_offset1_sensitivity": 7.131238031108933
+          },
+          "ChromaRim": {
+            "blue_OD": 6.264170518631174,
+            "saturation": 3.7732651864022193,
+            "area": 9.523809523809534,
+            "blue_OD_floor1_sensitivity": 6.264170518631107,
+            "blue_OD_offset1_sensitivity": 6.263929044599159
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-18.png",
+          "gt": "chloroplast/40T-3-18.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-3-18.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-3-18.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "4bebe8eda9142fce21fdc3aeb12ed2a73519f77c1b06b753a6591c02f60c5c99",
+          "gt": "4e5531bd89fe49c2d6b9241b3b96301f7a62dcfbb587be0d061ac75e72caede2",
+          "C0": "66a569073c3ad9e770caacbe70c5f89a09da12fc06f03c8a59e569bd49b6bcc4",
+          "Rim": "9f181eddd6b619f5c6568a3735f222a3dd40051a5231a030819152ec19867ea6"
+        }
+      }
+    },
+    "40T-3-21": {
+      "fold": 4,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 208,
+      "crossing_cells": 20,
+      "border_cells": 23,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 84.2259561848412,
+          "fp": 7,
+          "signed_bias_common_px": -1.710956167814973
+        },
+        "Flow0": {
+          "pq_pct": 82.65815039925181,
+          "fp": 16,
+          "signed_bias_common_px": -1.710956167814973
+        },
+        "PCA": {
+          "pq_pct": 84.94060619113584,
+          "fp": 6,
+          "signed_bias_common_px": 0.1109509962832816
+        },
+        "Heuristic": {
+          "pq_pct": 83.65583956715254,
+          "fp": 11,
+          "signed_bias_common_px": -0.3077659612059577
+        },
+        "Full": {
+          "pq_pct": 84.37688054488221,
+          "fp": 6,
+          "signed_bias_common_px": -0.28041303508245446
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 230,
+        "both_matched": 205,
+        "nonborder_n": 188,
+        "blue_p90": 218.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 2.7537211420194607,
+            "saturation": 2.0716163438413373,
+            "area": 4.7616909267443495,
+            "blue_OD_floor1_sensitivity": 2.753721142019405,
+            "blue_OD_offset1_sensitivity": 2.754157183774697
+          },
+          "ChromaRim": {
+            "blue_OD": 2.3237164832966783,
+            "saturation": 1.8954322863526607,
+            "area": 4.92379250947475,
+            "blue_OD_floor1_sensitivity": 2.3237164832967725,
+            "blue_OD_offset1_sensitivity": 2.324412212539051
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-21.png",
+          "gt": "chloroplast/40T-3-21.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-3-21.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-3-21.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "bf2dfcf8af8bcc417f366b60638b25b74b0095884f69ba9e123ae72d6d068dd5",
+          "gt": "4886076f0fdcbdb1ab845274efc820303bb3a97545560103033e3e0fd0871b81",
+          "C0": "71a18423f571589bb147ae0e96e12a4a8ad6d2ad971261b798a89d4461bcc230",
+          "Rim": "146e7a8c586f2a0fe8473d27ec0c5642c786494e3df4f9bc35cfb87af4e11aef"
+        }
+      }
+    },
+    "40T-3-23": {
+      "fold": 4,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 171,
+      "crossing_cells": 14,
+      "border_cells": 24,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 86.66875545714362,
+          "fp": 6,
+          "signed_bias_common_px": -1.9759547864577065
+        },
+        "Flow0": {
+          "pq_pct": 86.0764131337852,
+          "fp": 9,
+          "signed_bias_common_px": -1.9759547864577065
+        },
+        "PCA": {
+          "pq_pct": 87.58517182326882,
+          "fp": 5,
+          "signed_bias_common_px": -1.6985235062485657
+        },
+        "Heuristic": {
+          "pq_pct": 87.69577329118097,
+          "fp": 4,
+          "signed_bias_common_px": -1.9689804257664647
+        },
+        "Full": {
+          "pq_pct": 88.53443614198818,
+          "fp": 1,
+          "signed_bias_common_px": -1.9689815282522358
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 186,
+        "both_matched": 170,
+        "nonborder_n": 155,
+        "blue_p90": 217.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 1.1122512357834013,
+            "saturation": 0.6960919921460085,
+            "area": 1.6534867002156783,
+            "blue_OD_floor1_sensitivity": 1.1122512357833791,
+            "blue_OD_offset1_sensitivity": 1.1126604149946484
+          },
+          "ChromaRim": {
+            "blue_OD": 0.894728215135776,
+            "saturation": 0.7259574365511057,
+            "area": 1.6693591814755049,
+            "blue_OD_floor1_sensitivity": 0.894728215135765,
+            "blue_OD_offset1_sensitivity": 0.8942137604644129
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-23.png",
+          "gt": "chloroplast/40T-3-23.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-3-23.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-3-23.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "52e33fe45e24c0fadd30befa7d908c5572c75d5591cc062aa7d51180aede3c1c",
+          "gt": "a5116e824ca157183d5f525bd5109062a435aa7c3002579726657bdaaa1841e4",
+          "C0": "33eb4e5449d0fedc2ad5b5326bc01d439eba94972160cb90d060c1caf8ee2d1e",
+          "Rim": "bba5be030475b14e7149cc3446fdad50c04d4dbd00cbc5790eb83f7088814cc8"
+        }
+      }
+    },
+    "40T-3-29": {
+      "fold": 4,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 203,
+      "crossing_cells": 23,
+      "border_cells": 34,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 88.52366187721975,
+          "fp": 3,
+          "signed_bias_common_px": -2.378149286274313
+        },
+        "Flow0": {
+          "pq_pct": 86.67513993546807,
+          "fp": 12,
+          "signed_bias_common_px": -2.378149286274313
+        },
+        "PCA": {
+          "pq_pct": 88.76124983204133,
+          "fp": 3,
+          "signed_bias_common_px": -2.455205988871595
+        },
+        "Heuristic": {
+          "pq_pct": 88.48302450747768,
+          "fp": 4,
+          "signed_bias_common_px": -2.53101031764898
+        },
+        "Full": {
+          "pq_pct": 88.35625819010987,
+          "fp": 2,
+          "signed_bias_common_px": -2.404068692453577
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 208,
+        "both_matched": 202,
+        "nonborder_n": 178,
+        "blue_p90": 219.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 1.6220122244988255,
+            "saturation": 1.281195015325154,
+            "area": 2.768567139361766,
+            "blue_OD_floor1_sensitivity": 1.6220122244988588,
+            "blue_OD_offset1_sensitivity": 1.6225396102580503
+          },
+          "ChromaRim": {
+            "blue_OD": 1.5564065168998997,
+            "saturation": 1.1663137369289478,
+            "area": 2.7269677996422157,
+            "blue_OD_floor1_sensitivity": 1.5564065168998664,
+            "blue_OD_offset1_sensitivity": 1.5570154682525206
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-29.png",
+          "gt": "chloroplast/40T-3-29.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-3-29.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-3-29.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "954474764940763639a36f15f2339e78579a90caaea730265b85f28eb3f8d63e",
+          "gt": "157b1a47b02aedc37c306852d1173380f897136eb264a0f934cfc959a6064e49",
+          "C0": "174ee0c44e4ba3cce0129042cb7c5ee987dbd60d726092a6a228c09b49d9727e",
+          "Rim": "a0a055766af6e12c4801413e2ef65f664d3eaf29c6c75e8255fcdf1bdc32295b"
+        }
+      }
+    },
+    "40T-3-4": {
+      "fold": 4,
+      "reactor": "40T-3",
+      "prior_fold1_validation": true,
+      "common_cells": 238,
+      "crossing_cells": 50,
+      "border_cells": 22,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 78.64606423730221,
+          "fp": 9,
+          "signed_bias_common_px": -15.958442552682232
+        },
+        "Flow0": {
+          "pq_pct": 72.8419266552135,
+          "fp": 49,
+          "signed_bias_common_px": -15.958442552682232
+        },
+        "PCA": {
+          "pq_pct": 80.85050911063567,
+          "fp": 6,
+          "signed_bias_common_px": -2.474695860709043
+        },
+        "Heuristic": {
+          "pq_pct": 78.21331952473885,
+          "fp": 21,
+          "signed_bias_common_px": -7.097969407730206
+        },
+        "Full": {
+          "pq_pct": 80.66691664008538,
+          "fp": 5,
+          "signed_bias_common_px": -7.03993275428678
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 254,
+        "both_matched": 239,
+        "nonborder_n": 224,
+        "blue_p90": 226.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 4.796969853955179,
+            "saturation": 2.7936499059456166,
+            "area": 6.735699458057281,
+            "blue_OD_floor1_sensitivity": 4.796969853955257,
+            "blue_OD_offset1_sensitivity": 4.797412033353288
+          },
+          "ChromaRim": {
+            "blue_OD": 4.316461799022042,
+            "saturation": 2.513425302932121,
+            "area": 6.692185800449696,
+            "blue_OD_floor1_sensitivity": 4.3164617990220755,
+            "blue_OD_offset1_sensitivity": 4.318179867335681
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-4.png",
+          "gt": "chloroplast/40T-3-4.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-3-4.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-3-4.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "32ff92683a170e1540cf72f6bc18a79dfa8d0094936d250d4d63a437dd2ae346",
+          "gt": "36c9aa4f518f26b7902e4c9049dbd308c7498f802162ae9566276e6439d3c8da",
+          "C0": "2e8ed840b19b3622541098dfd72926a662e049b2bf3b92988fb0f9e8bdc2e633",
+          "Rim": "128f85dc4a64e798acfefa66bbcdcdb4c31594cd1399e414b3f15e0ca30b5bc8"
+        }
+      }
+    },
+    "40T-3-9": {
+      "fold": 4,
+      "reactor": "40T-3",
+      "prior_fold1_validation": false,
+      "common_cells": 227,
+      "crossing_cells": 26,
+      "border_cells": 35,
+      "cell_methods": {
+        "C0": {
+          "pq_pct": 86.82653983961801,
+          "fp": 7,
+          "signed_bias_common_px": -4.51488467669213
+        },
+        "Flow0": {
+          "pq_pct": 86.0953689778107,
+          "fp": 11,
+          "signed_bias_common_px": -4.51488467669213
+        },
+        "PCA": {
+          "pq_pct": 87.13524320793613,
+          "fp": 6,
+          "signed_bias_common_px": -0.4520369780287935
+        },
+        "Heuristic": {
+          "pq_pct": 86.73889479247659,
+          "fp": 9,
+          "signed_bias_common_px": -0.8275545564334962
+        },
+        "Full": {
+          "pq_pct": 87.61843737105272,
+          "fp": 2,
+          "signed_bias_common_px": -0.7386880208107276
+        }
+      },
+      "chloroplast": {
+        "gt_chloroplasts": 240,
+        "both_matched": 212,
+        "nonborder_n": 189,
+        "blue_p90": 229.0,
+        "median_absolute_relative_error_pct": {
+          "C0": {
+            "blue_OD": 5.125330930824035,
+            "saturation": 3.5036758448288907,
+            "area": 7.537313432835823,
+            "blue_OD_floor1_sensitivity": 5.125330930824057,
+            "blue_OD_offset1_sensitivity": 5.125702690085876
+          },
+          "ChromaRim": {
+            "blue_OD": 4.817730028428691,
+            "saturation": 2.817158197398617,
+            "area": 7.230454777720996,
+            "blue_OD_floor1_sensitivity": 4.81773002842889,
+            "blue_OD_offset1_sensitivity": 4.8182409949725
+          }
+        },
+        "paths": {
+          "raw": "images/40T-3-9.png",
+          "gt": "chloroplast/40T-3-9.png",
+          "C0": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-3-9.C0.chloroplast.png",
+          "Rim": "outputs/nestpose_v2_4fold/fold-4/predictions/40T-3-9.Rim.chloroplast.png"
+        },
+        "sha256": {
+          "raw": "14e9a66802e0beb2342fa1046470a8e8000d4d41103d8b215d6d790aedb42dfc",
+          "gt": "7e1b03874ac79d99140972f1b02c7430581b4f9837442141b3f9d842cf113d60",
+          "C0": "35b19d5b9121c102bc58f2b2e3299e53ed5d9583647605a6d3c79b6cf9f09649",
+          "Rim": "3e3adb9768820d84da2c95411185b7533f010aff0994f0fe51084b840ef9c5af"
+        }
+      }
+    }
+  }
+}

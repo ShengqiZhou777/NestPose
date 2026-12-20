@@ -1,0 +1,40 @@
+NestPose: Flow-Relaxed Canonical Completion, Quality-Ranked Duplicate Suppression, and 1x Rim Refinement for Crossing and Nested Bio-Instance Segmentation
+
+Overview (strictly left-to-right, 4 clean publication-grade stages):
+
+Stage 1 — Input (Schematic Brightfield Examples):
+- High-Resolution Brightfield Microscopy showing two slender crossing organisms:
+  1. Phaeodactylum tricornutum diatoms (with internal pigmented chloroplasts; dashed green route carries 1x native RGB to the optional organelle branch).
+  2. C. elegans overlapping worms (solid blue route enters the core organism branch).
+
+Stage 2 — Dedicated Foundation Proposals (50% Overlap Native Tiling):
+- Top tiling inset: Two equal-sized square tiles offset by exactly half a tile width, with a clear double-headed dimension arrow spanning their shared 50% overlap region.
+- Upper block: CPDINO Cell / Organism Branch (DINOv3 ViT-L, 303.4M) -> Flow-Relaxed Candidate Pool (flow_threshold = 0.0). Schematic shows crossing arms producing a detached fragment contour alongside intact candidates, retained for downstream completion.
+- Lower block (dashed frame labeled "Optional Organelle Branch · Organelle-Bearing Cells"): CPDINO Organelle Branch (DINOv3 ViT-L) receives the diatom input and outputs Initial Chloroplast Proposals & Frozen 2D Flow Field.
+
+Stage 3 — Dual-Scale Targeted Refinement (3.08M Added Parameters: 2.84M Core + 242.6K ChromaRim):
+- Upper Main Container (Steel Blue theme, labeled "Core Two-Module Refinement Engine · 2.84M"):
+  * Module 1 — CanonInst (2.77M · 4-Scale ResUNet · Canonical Completion):
+    1. PCA Canonical Warp: Independently aligns each candidate (including detached crossing fragments) into a canonical horizontal grid (128x384 diatoms; 128x256 or 160x288 worms) with 9 input planes (3 brightfield, proposal mask, SDF, neighbor-mask context, centered logit, 2 co-rotated flows).
+    2. 4-Scale ResUNet (explicitly labeled 1/1, 1/2, 1/4, 1/8 encoder-decoder scales) predicts a canonical boundary & crossing-completion residual (trained on real flow=0 proposals plus axial crossing-truncation and neighbor-bleed perturbations).
+    3. Native-Grid SDF Anchor + Bilinear Residual Unwarp: Adds only the unwarped residual onto an unrotated native-grid SDF anchor -> completed native candidate masks {m_i}.
+  * Module 2 — CanonVerify (64.9K · Quality Head + Native-Space Greedy Suppression):
+    1. Learned Quality Head: Predicts mask quality score q_i in [0, 1] (trained against best native-GT IoU) -> filters low-quality debris (q_i < tau_q; schematic shows a fragmented blob crossed out).
+    2. Quality-Ranked Greedy Suppression (Native Space): Sorts surviving masks by q_i and suppresses lower-ranked duplicate completions (native IoU >= tau_iou or candidate containment >= tau_cov; schematic clearly shows a duplicate red-crossed outline removed while keeping the two distinct crossing outlines intact).
+    3. Post-Selection Output Fork (strictly AFTER suppression): Choice of Amodal Overlapping Masks (preserving shared crossing pixels) OR Global Per-Pixel Argmax (exclusive non-overlapping masks).
+
+- Lower Container (Emerald Teal theme, labeled "ChromaRim · 242.6K 1x Residual U-Net · Subcellular Rim Refinement"):
+  1. Frozen CPDINO Flow + 1x Native RGB (with Sobel gradient & local-contrast cues).
+  2. 1x Residual U-Net + 1-px Radius Eroded Core Floor -> tightens outer foreground logits while protecting the organelle core.
+  3. Flow Integration -> Sharpened Chloroplast Masks (reduced cytoplasmic halo).
+
+Stage 4 — Hierarchical Assignment & Downstream Readouts:
+- Max Positive Overlap Pairing (maps refined chloroplasts to host cells; many-to-one allowed).
+- Downstream Readouts Box (clean schematic icons):
+  1. Crossing-Aware Cell Length & Area Quantification (major-axis extent L).
+  2. Mask-Derived Intracellular Optical-Density Proxy (blue-channel OD agreement).
+
+Visual Style Requirements:
+- Nature / Bioinformatics publication aesthetic on pure white background (#FFFFFF), clean flat vector-like layout with generous whitespace and large, crisp, legible English labels ONLY (double-check exact spelling of "Amodal", "1/1  1/2  1/4  1/8", "Suppress duplicates", "CanonInst", "CanonVerify", "ChromaRim").
+- Color palette: Steel Blue (#1752A1 / #EDF3FB) for CanonInst, Indigo (#3B5BDB / #EEF2FF) for CanonVerify, Emerald Teal (#0C827B / #EAF6F1) for ChromaRim, Warm Amber (#C86428 / #FDF1E8) for Stage 4 outputs, Neutral Slate (#334155 / #F1F5F9) for CPDINO backbone.
+- Keep text concise and uncrowded so every label remains readable at double-column journal width.

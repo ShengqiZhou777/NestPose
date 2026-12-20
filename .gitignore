@@ -1,0 +1,33 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+.venv/
+build/
+dist/
+*.egg-info/
+runs/
+data/
+!src/nestpose/data/
+checkpoints/
+.cache/
+.env
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+*.npy
+*.tif
+*.tiff
+*.png
+!assets/*.png
+
+# Local experimental outputs and caches
+/outputs/
+
+# OMC local state (not part of the package)
+.omc/
+# Personal meeting notes (not for public release)
+docs/*.docx

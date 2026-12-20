@@ -1,0 +1,14 @@
+# Optional development experiment. Does not change the default decoder.
+seed: [41, 73, 107]
+width: 16
+min_area: 50
+min_containment: 0.8
+min_child_pixels: 50
+min_child_fraction: 0.15
+quantile: 0.995
+sensitivity: [0.99, 0.999]
+lr: 0.001
+weight_decay: 0.01
+warmup_fraction: 0.05
+gate: {steps: 900, batch_size: 64, positive_fraction: 0.25}
+partition: {steps: 500, batch_size: 32}

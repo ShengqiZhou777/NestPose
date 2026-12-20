@@ -1,0 +1,12 @@
+modes: [image, nested, local, adaptive]
+width: 24
+seeds: [41, 73, 107]
+steps: 1100
+warmup: 55
+lr: 0.001
+weight_decay: 0.01
+batch: 48
+side: 64
+radius: 3
+confidence: 0.6
+max_area_change: 0.2

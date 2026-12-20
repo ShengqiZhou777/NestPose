@@ -1,0 +1,36 @@
+NestPose v3 (OrientedPromptDINOv3): A 0.28%-Parameter Oriented Cross-Attention Plug-in on Frozen DINOv3 for Crossing Bio-Instance Segmentation
+
+Overview (strictly left-to-right, 4 crisp, balanced publication-grade stages — NO ChromaRim branch!):
+
+Stage 1 — Input Brightfield Microscopy (Two Crossing Bio-Domains):
+- Clean paired brightfield microscopy crops:
+  1. Phaeodactylum tricornutum diatoms (slender crossing fusiform cells with internal pigmented chloroplasts).
+  2. C. elegans overlapping worms (BBBC010 crossing nematodes).
+
+Stage 2 — Frozen Foundation Backbone & Flow-Relaxed Proposals (CPDINO, 303.6M Frozen):
+- Frozen DINOv3 ViT-L (24 RoPE layers, stride 8, 50%-overlap native tiling, 303.6M parameters — snowflake icon showing 100% frozen).
+- Three parallel outputs extracted ONCE per image from the exact same forward pass:
+  1. Multi-Layer Frozen Tokens: Block 11 (local geometry, 1024-d) + Norm Block 23 (global semantics, 1024-d) at stride 8.
+  2. Dense 2D Flow & Cellprob Head -> Flow-Relaxed Proposal Pool (flow_threshold = 0.0) retaining detached crossing fragments alongside C0 (flow = 0.4) anchors.
+  3. (For diatoms, dashed light-teal lower path) Frozen C0 Chloroplast Masks (no extra rim head) carried straight to Stage 4 pairing.
+
+Stage 3 — OrientedPromptDINOv3 Plug-in (+853,508 Trainable Params = 0.28% of Frozen CPDINO):
+Two tightly coupled representation-level modules inside one clean container:
+- Module 1 — Oriented Prompt Cross-Attention Decoder (~0.82M, Steel Blue #1752A1):
+  1. Once-per-Image Feature Adapters: Low-Rank Regularized TokenAdapter (74K, Block 11 + Block 23 -> D=64) + HighResStem (84K, native 1/1, 1/2, 1/4 pyramid).
+  2. SE(2) Differentiable Rotated RoIAlign: Aligns each proposal along its PCA principal axis into a canonical horizontal frame (128x256 worms; 128x384 diatoms) sampling both DINOv3 tokens (16x32 / 16x48) and multi-scale high-res features with co-rotated flow cues.
+  3. 2-Layer SAM-Style Two-Way Cross-Attention: Instance queries ([MASK], [IOU]) attend bidirectionally to oriented DINOv3 tokens with Canonical Oriented Geometry PE -> Multi-Scale HQ FiLM Upsampler + Zero-Initialized Dynamic Hypernetwork Residual Kernel (r_raw = 0 at init -> bit-exact C0 parity).
+- Module 2 — Conflict-Gated Native Anchor & Source-Aware Verification (~0.03M, Indigo #3B5BDB):
+  1. Spatial Conflict Gate alpha(x) in (0, 1): Modulates native-grid Euclidean SDF anchor residual: l_native = A_SDF + alpha(x) * W^{-1}(r_raw). Clean schematic heatmap inset shows alpha(x) near 0 on isolated bodies (zero drift) and bright gold selectively at crossing junctions.
+  2. [IOU]-Token Source-Aware Verification: Quality head predicts q_i in [0, 1] protecting C0 anchors (tau_q_c0 <= 0.45) while strictly filtering Flow0-only fragments (tau_q_new >= 0.45), followed by native-space quality-ranked greedy duplicate suppression.
+  3. Clean Output Fork (strictly AFTER suppression): Amodal Overlapping Masks (preserving shared crossing pixels) OR Exclusive Soft-Argmax (non-overlapping 2D label map).
+
+Stage 4 — Hierarchical Pairing & Downstream Phenotyping (Warm Amber #C86428):
+- Max-Positive-Overlap Parent-Child Pairing (diatom cells + frozen C0 chloroplasts -> Pair F1 94.10%, p = 0.0015).
+- Downstream Readouts: Crossing-Aware Cell/Worm Major-Axis Length & Area Quantification + Cross-Reactor Zero-Shot Generalization (7 unseen bioreactors).
+
+Visual Style Requirements:
+- Nature / MICCAI / Bioinformatics publication aesthetic on pure white background (#FFFFFF), clean flat vector diagram with generous whitespace, crisp thin rounded containers, clear left-to-right data flow arrows, and large legible English labels ONLY.
+- Palette: Neutral Slate (#334155 / #F1F5F9) for Frozen CPDINO (303.6M), Steel Blue (#1752A1 / #EDF3FB) for Module 1 (Oriented Cross-Attention Decoder), Indigo (#3B5BDB / #EEF2FF) for Module 2 (Conflict Gate & Source-Aware Verification), Warm Amber (#C86428 / #FDF1E8) for Stage 4 outputs, Soft Gold (#D97706) highlight for Conflict Gate alpha(x).
+- Double-check exact spelling of all labels: "CPDINO (303.6M, Frozen)", "Block 11 + Block 23", "TokenAdapter (74K)", "HighResStem (84K)", "SE(2) Rotated RoIAlign", "Two-Way Cross-Attention", "[MASK] [IOU]", "HQ FiLM Upsampler", "Conflict Gate alpha(x)", "Source-Aware Verification", "Amodal / Exclusive", "+0.85M (0.28%)".
+- NO ChromaRim anywhere in the figure!

@@ -1,0 +1,357 @@
+% NestPose (OrientedPromptDINOv3) | internal research draft for author revision
+% Compile with make. Source images stay in the repository's assets directory.
+\def\DoNotLoadEpstopdf{} % Only PDF and PNG are used.
+\documentclass[traditional,large,webpdf,namedate]{oup-authoring-template}
+\makeatletter
+\newcommand{\checklayout}[1]{\@expandtwoargs\@removeelement{#1}\@unusedoptionlist\@unusedoptionlist}
+\if@traditional\checklayout{traditional}\fi
+\if@large\checklayout{large}\fi
+\if@weblink\checklayout{webpdf}\fi
+\if@numbib\else\checklayout{namedate}\fi
+\makeatother
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{booktabs,colortbl,tabularx,placeins}
+\usepackage{ragged2e}
+
+\setlength{\textwidth}{178mm}
+\setlength{\columnsep}{6mm}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{.8em}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{accent}{HTML}{075D71}
+\definecolor{rulegrey}{HTML}{86A1AD}
+\definecolor{oursbg}{HTML}{EAF3F6}
+\hypersetup{pdftitle={NestPose: An Oriented DINOv3 Cross-Attention Plug-in for Crossing Bio-Instance Segmentation},
+ pdfsubject={Bioimage Informatics | Original Paper | Research draft},
+ colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\setcitestyle{authoryear,round,aysep={,},citesep={;}}
+\makeatletter
+\def\ps@research{%
+ \def\@oddhead{\sffamily\fontsize{8}{10}\selectfont\color{ink}%
+   \textbf{NestPose}\quad Oriented DINOv3 plug-in for crossing bio-instances\hfil
+   Bioimage Informatics\quad\textbf{\thepage}}%
+ \def\@evenhead{\sffamily\fontsize{8}{10}\selectfont\color{ink}%
+   \textbf{\thepage}\quad\textit{Bioinformatics}\enspace\textbar\enspace Original Paper\hfil
+   NestPose\quad Research draft}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\def\ps@lead{%
+ \def\@oddhead{\sffamily\fontsize{9}{11}\selectfont\color{ink}%
+  \textbf{\textit{Bioinformatics}}\quad Bioimage Informatics\hfil
+  Original Paper\enspace\textbar\enspace Research draft\quad\textbf{\thepage}}%
+ \let\@evenhead\@oddhead\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname\enspace}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-8pt plus -1pt}{3pt}%
+  {\sffamily\bfseries\fontsize{12}{13}\selectfont\color{ink}\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-7pt plus -1pt}{2.5pt}%
+  {\sffamily\bfseries\fontsize{9.6}{11}\selectfont\color{accent}\raggedright}}
+\makeatother
+\renewcommand{\bibsection}{\section*{References}}
+\renewcommand{\bibfont}{\fontsize{7.5}{8.5}\selectfont}
+\ExplSyntaxOn
+\NewDocumentCommand{\printnamesNP}{m}{
+  \seq_set_split:Nnn \l_tmpa_seq {,} {#1}
+  \int_compare:nNnTF {\seq_count:N \l_tmpa_seq} > {3}
+   {\seq_item:Nn \l_tmpa_seq {1},~\seq_item:Nn \l_tmpa_seq {2},~
+    \seq_item:Nn \l_tmpa_seq {3}~\emph{et~al.}\ }
+   {#1}
+}
+\ExplSyntaxOff
+\newcommand{\setrefstyle}{%
+  \let\oupbibitem\bibitem
+  \long\def\bibitem[##1]##2##3\newblock{\oupbibitem[##1]{##2}\printnamesNP{##3}\newblock}}
+\newcommand{\declaration}[1]{\par\addvspace{4pt}\noindent
+  {\sffamily\bfseries\color{ink}#1}\enspace\ignorespaces}
+\setlength{\bibhang}{9pt}
+\setlength{\bibsep}{.9pt}
+\urlstyle{same}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}}}
+\renewcommand{\figurename}{Fig.}
+\captionsetup{hypcap=false}
+\makeatletter
+\long\def\@makecaption#1#2{\par\vspace{3pt}\begingroup
+  \sffamily\fontsize{7.9}{9.45}\selectfont\RaggedRight
+  {\bfseries\color{ink}#1.}\enspace #2\par\endgroup\vspace{2pt}}
+\makeatother
+\newcommand{\diatom}{\textit{P.~tricornutum}}
+\newcommand{\worm}{\textit{C.~elegans}}
+\newcommand{\need}{\texttt{\detokenize{AUTHOR_INPUT_NEEDED}}}
+\newcommand{\hlv}[1]{\textbf{#1}}
+\newcommand{\apart}[1]{\par\noindent{\sffamily\bfseries\color{accent}#1}\enspace\ignorespaces}
+\newcommand{\draftrule}{\par\noindent{\color{rulegrey}\rule{\linewidth}{.55pt}}\par}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.78}
+\renewcommand{\dblfloatpagefraction}{0.78}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\newcommand{\tabletext}{\sffamily\fontsize{7.9}{9.0}\selectfont
+  \setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.04}%
+  \setlength{\aboverulesep}{1.7pt}\setlength{\belowrulesep}{1.7pt}}
+\newcommand{\tnote}[1]{\par\vspace{2.2pt}{\sffamily\fontsize{7.45}{8.75}\selectfont
+  \RaggedRight #1\par}}
+\begin{document}
+\pagestyle{research}
+\raggedbottom
+\typeout{NESTPOSE textwidth=\the\textwidth, height=\the\textheight, gap=\the\columnsep}
+\twocolumn[%
+\noindent{\color{accent}\rule{\linewidth}{1.5pt}}\par\vspace{4pt}
+{\sffamily\bfseries\fontsize{19.0}{21.2}\selectfont\color{ink}\raggedright
+ NestPose: An Oriented DINOv3 Cross-Attention Plug-in for Crossing Bio-Instance Segmentation\par}
+\vspace{6pt}
+\noindent{\sffamily\bfseries Authors\enspace Shengqi Zhou}\par
+\noindent{\sffamily\fontsize{8.6}{10}\selectfont
+ Affiliations\enspace Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences, Shenzhen 518055, China; University of Chinese Academy of Sciences, Beijing 100049, China \hfill Corresponding email\enspace sq.zhou3@siat.ac.cn\par}
+\vspace{7pt}
+{\sffamily\bfseries\fontsize{12}{13}\selectfont\color{ink}\noindent Abstract\par}
+\vspace{2pt}
+\begingroup\fontsize{8.9}{10.6}\selectfont
+% ABSTRACT BEGIN
+\apart{Motivation}
+Vision foundation models coupled with 2D vector-flow decoders (e.g., Cellpose-DINOv3) have transformed generalist cellular segmentation, yet they face a fundamental topological bottleneck when elongated organisms—such as marine diatoms or nematodes—cross in brightfield microscopy: a single-valued 2D flow vector at an overlap pixel cannot point along both bodies simultaneously. Although the frozen 24-layer DINOv3 ViT-L encoder already preserves long-range continuity across intersections, its linear flow projection collapses crossing arms into Y-shaped merges or severed fragments.
+\apart{Results}
+We present \textbf{NestPose (\texttt{OrientedPromptDINOv3})}, a parameter-efficient representation-level plug-in that unlocks amodal crossing resolution from frozen flow-based vision foundation models with only $853{,}508$ trainable parameters ($0.28\%$ of frozen $303.6\text{M}$ Cellpose-DINOv3). Once per image, a low-rank regularized \texttt{TokenAdapter} ($74\text{K}$) and \texttt{HighResStem} ($84\text{K}$) tap multi-layer frozen DINOv3 tokens (Block~11 local geometry + norm Block~23 global semantics). For each flow-relaxed proposal, differentiable $SE(2)$ rotated RoIAlign aligns tokens and high-resolution cues along the principal axis into a 2-layer SAM-style two-way cross-attention decoder with zero-initialized dynamic residual prediction. A learned Spatial Conflict Gate $\alpha(x)\in(0,1)$ modulates the residual on an unrotated native-grid Euclidean SDF anchor, preserving non-crossing boundaries while opening selectively across intersections, followed by \texttt{[IOU]}-token source-aware verification and duplicate suppression. Across four-fold out-of-fold (OOF) validation on 100 BBBC010 \textit{C.~elegans} wells (1,407 worms), NestPose raises amodal panoptic quality (PQ) from $85.44\%$ to $87.63\%$ ($+2.19$~pp, 75/25 wells, Wilcoxon $p=3.13\times 10^{-10}$) and crossing R75 from $66.76\%$ to $83.38\%$ ($+16.62$~pp), with causal ablations confirming frozen DINOv3 tokens ($p=0.00321$) and $SE(2)$ rotated alignment ($+7.69$~pp Fold-1 crossing R75). On 43 OOF \textit{Phaeodactylum tricornutum} fields (8,962 cells), NestPose increases cell PQ from $85.32\%$ to $86.00\%$ ($+0.68$~pp, 36/7 fields, $p=1.64\times 10^{-8}$), cuts split/merge errors by $42.7\%/39.0\%$, and—by reusing the frozen Cellpose-DINOv3 chloroplast branch directly—significantly improves complete-system organelle--cell Pair~F1 ($93.68\%\rightarrow 94.10\%$, $+0.42$~pp, $p=1.54\times 10^{-3}$). Under zero-retuning external validation across 7 unseen bioreactors (70 fields, 17,438 cells), the pre-registered primary model wins 7/7 reactors on both PQ and crossing R75 (including $+1.86$~pp on extreme $0.69\times$ small-cell reactor \texttt{40T-6}), while an amodal overlapping diatom extension lifts Fold-3 crossing R75 by $+14.93$~pp and chopped-cell recall by $+12.57$~pp while also raising exclusive-GT PQ ($+0.41$~pp) and crossing R75 ($+9.73$~pp).
+\apart{Availability and implementation}
+The MIT-licensed Python package (\texttt{src/nestpose/models/oriented\_prompt\_dino.py}), evaluation scripts, and locked 4-fold summaries are included in the repository; \href{https://bbbc.broadinstitute.org/BBBC010}{BBBC010} is public.
+\apart{Supplementary information}
+An interactive HTML amodal-GT audit workbench and full per-fold JSON summaries accompany the repository.
+% ABSTRACT END
+\par\endgroup
+\vspace{3pt}
+\draftrule
+\vspace{8pt}
+]
+\thispagestyle{lead}
+\fontsize{9}{10.8}\selectfont
+\setlength{\parindent}{1em}
+\section{Introduction}
+High-throughput brightfield phenotyping of elongated organisms—such as fusiform marine diatoms (\diatom{}) in photobioreactors and \worm{} nematodes in plate assays—requires recovering complete single-organism outlines even when bodies cross \citep{carpenter2006,wahlby2012}. An incomplete mask truncated at a crossing still counts as a matched detection at IoU~$0.50$, yet systematically underestimates body length and distorts downstream morphological distributions.
+
+Flow-based instance segmentation methods such as Cellpose, Cellpose3, and Cellpose-SAM group foreground pixels by integrating a predicted 2D vector field toward instance centers \citep{stringer2021,stringer2025,pachitariu2025}, while Omnipose leverages smooth distance fields for elongated bacteria and worms \citep{cutler2022}. Recent foundation-model integrations pair the 303.6M-parameter DINOv3 ViT-L encoder \citep{simeoni2025} with Cellpose's linear flow head (Cellpose-DINOv3). Yet a fundamental topological bottleneck persists: at any pixel shared by two crossing organisms, a single-valued 2D flow vector can point along at most one body. Standard flow-error filtering (\texttt{flow\_threshold=0.4}) discards crossing fragments alongside debris, whereas disabling the filter (\texttt{flow=0.0}) retains useful fragments at the cost of severe false positives.
+
+Recent biomedical foundation-model adapters—such as Dino~U-Net and MedDINOv3 \citep{gao2025,li2025}—demonstrate that keeping DINOv3 frozen while adding lightweight multi-scale adapters excels at semantic segmentation without eroding generalizable representations. Dense elongated microscopy, however, poses a fundamentally harder same-class instance separation problem: hundreds of touching and crossing organisms of identical class occupy a single field, where a semantic decoder cannot separate individual bodies and training a heavy standalone detector from scratch overfits small biological cohorts. Meanwhile, specialized overlap solvers (EmbedSeg, InstanSeg, PatchPerPix, WormSwin \citep{lalit2022,goldsborough2024,mais2020,deserno2023}) or pixel-space refinement heads (Mask Scoring R-CNN, PointRend, HQ-SAM \citep{he2017,huang2019,kirillov2020,ke2023}) either forego foundation-model microscopy features or overfit source-reactor lighting and magnification statistics.
+
+Here we bridge these two paradigms by showing that a frozen flow-based DINOv3 generalist (instantiated on Cellpose-DINOv3) already encodes both strong microscopy semantics at stride~8 and high-precision non-crossing anchors, and requires only a compact, geometry-aware query interface to decode crossing instances one at a time. \textbf{NestPose (\texttt{OrientedPromptDINOv3})} adds just $853{,}508$ trainable parameters ($0.28\%$ of frozen Cellpose-DINOv3, $3.25\times$ smaller than a pixel-space ResUNet refiner) and reuses frozen Cellpose-DINOv3 chloroplast masks directly for hierarchical pairing (Fig.~\ref{fig:architecture}). Through $SE(2)$ differentiable rotated RoIAlign, two-way prompt cross-attention, a spatially gated native Euclidean SDF anchor, and source-aware verification, NestPose unlocks amodal crossing resolution while transferring cleanly across seven unseen bioreactors.
+
+\section{Materials and methods}
+\subsection{Datasets, cohorts and validation provenance}
+\textbf{Diatoms (\diatom{}).} Batch~1 comprised 58 manually annotated RGB brightfield fields from two Day-4 reactors (\texttt{40T-2} and \texttt{40T-3}) on a unified $1824\times2720$ grid. We retained the 43 fields satisfying the $\le 3\%$ reference chloroplast leakage criterion (8,962 cells, 9,049 chloroplasts, 9,023 positive-overlap links, and 1,162 operationally crossing cells having $\ge 2$ 8-connected components in exclusive labels). Four stratified folds assigned every field to blind test once out of fold (OOF).
+
+Batch~2 provided zero-retuning external validation across 70 fields from seven unseen Days~0--2 bioreactors (\texttt{4T-1}, \texttt{10T-1}, \texttt{10T-4}, \texttt{40T-1}, \texttt{40T-6}, \texttt{200L-7B}, \texttt{200L-7D}; 17,438 cells, 0/70 field or reactor overlap with Batch~1), downsampled twofold to $1824\times2720$. We evaluated both the 59-field clean-GT cohort ($\le 3\%$ leakage, 6 unseen reactors) and the unfiltered 70-field cohort including \texttt{40T-6} (10 fields, 5,686 cells, $7.94\%$ leakage, and a $0.69\times$ linear cell-size shift).
+
+\textbf{Nematodes (BBBC010).} BBBC010 \citep{ljosa2012,wahlby2012} supplied 100 control wells ($520\times696$, W2 transmitted-light channel replicated to RGB; 1,407 worms, including 367 crossing worms sharing $\ge 10$ pixels and 954 isolated worms). Four stratified folds used 60/15/25 train/val/test wells. Supervised foundation backbones (Cellpose-DINOv3 and Cellpose-SAM) were fine-tuned under a matched 3,000-step maximum budget with inner-validation checkpoint selection on exclusive masks, whereas NestPose trained and evaluated on original overlapping \texttt{eachworm} amodal masks.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{../../../assets/fig1_architecture_nanobanana.png}
+\caption{\textbf{NestPose (\texttt{OrientedPromptDINOv3}) architecture.} A single frozen Cellpose-DINOv3 (303.6M DINOv3 ViT-L) pass with 50\%-overlap native tiling emits stride-8 multi-layer tokens (Block~11 + norm Block~23), flow-relaxed proposals (\texttt{Flow0} with standard \texttt{flow=0.4} anchor flags), and—for diatoms—frozen Cellpose-DINOv3 chloroplasts directly. Adding only $853{,}508$ trainable parameters ($0.28\%$), Module~1 extracts $SE(2)$-aligned DINOv3 tokens and high-resolution pyramid cues via differentiable rotated RoIAlign into 2-layer two-way cross-attention (\texttt{[MASK]}, \texttt{[IOU]}) and a zero-initialized FiLM dynamic residual decoder. Module~2 gates the native-grid SDF anchor via Spatial Conflict Gate $\alpha(x)$ and applies \texttt{[IOU]}-conditioned source-aware verification before the post-suppression amodal/exclusive output fork.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Bit-exact multi-layer DINOv3 token extraction}
+Cellpose-DINOv3 (Cellpose 4.2.1.1, $303.6\text{M}$ frozen DINOv3 ViT-L) processes $512\times512$ tiles with 16-pixel padding and 256-pixel stride ($50\%$ overlap). Because every tile start coordinate on both $520\times696$ (BBBC010) and $1824\times2720$ (diatoms) is an exact multiple of 8, intermediate patch tokens align without sub-patch interpolation across tile seams. During the single frozen forward pass, we cosine-blend two complementary layers at stride~8: \textbf{Block~11} ($1024\text{-d}$, mid-depth local geometry and curvature) and \textbf{normalized Block~23} ($1024\text{-d}$, global instance semantics), achieving maximum flow reconstruction MAE $\le 0.00135$ against native Cellpose-DINOv3 inference.
+
+\subsection{Module 1: Oriented Prompt Cross-Attention Decoder}
+To avoid memorizing small training sets (26--60 images), a regularized \textbf{Low-Rank TokenAdapter} ($74\text{K}$ params; LayerNorm, Dropout $0.35$, additive Gaussian noise $\sigma=0.05$, linear projection to $D=64$, and $1\times1$ mixing) projects both frozen DINOv3 layers once per image into $\mathbf{Z}_8\in\mathbb{R}^{64\times H/8\times W/8}$. Simultaneously, an $84\text{K}$-parameter \textbf{HighResStem} encodes the 6-channel native input (RGB, flows, centered cellprob) into a $1/1, 1/2, 1/4$ feature pyramid (HQ-SAM early-feature reuse \citep{ke2023}).
+
+For each flow-relaxed (\texttt{flow=0.0}) proposal $i$, principal component analysis (PCA) defines an $SE(2)$ horizontal canonical grid ($128\times256$ for worms; $128\times384$ for diatoms) with training multi-scale jitter $s\in[0.70, 1.15]$ (explicitly covering small-cell reactor shifts). Differentiable \textbf{Rotated RoIAlign} (\texttt{grid\_sample}) samples $\mathbf{Z}_8$ at $1/8$ resolution ($16\times32$ or $16\times48$ tokens) and the high-resolution pyramid at $1/4, 1/2, 1/1$ alongside co-rotated 6-channel local cues (prompt mask, SDF, neighbor mask, longitudinal/transverse flow $f_\parallel, f_\perp$, cellprob). Two instance queries (\texttt{[MASK]} and \texttt{[IOU]}) initialized by prompt-pooled DINOv3 tokens attend bidirectionally to the oriented tokens across two SAM-style two-way cross-attention layers with canonical oriented geometry positional encodings. A dilated longitudinal context block and three-stage HQ FiLM upsampler decode $F_1$, feeding a zero-initialized dynamic hypernetwork kernel $r_{\text{raw}} = \langle w(\mathbf{q}_{\text{mask}}), F_1\rangle + b(\mathbf{q}_{\text{mask}}) + \text{Conv}_{3\times3}(F_1)$. Exact zero initialization guarantees bit-exact Cellpose-DINOv3 parity at step~0.
+
+\subsection{Module 2: Spatial Conflict Gate and Source-Aware Verification}
+Adding unconstrained residuals across every pixel risks eroding intact boundaries on isolated cells or out-of-distribution small cells. We predict a continuous \textbf{Spatial Conflict Gate} $\alpha_i(x)\in(0,1)$ from $[F_1, p_i, n_i, (1-p_i)\sigma(\text{cp}), |\text{SDF}_i|]$ and apply it onto the unrotated native-grid Euclidean SDF anchor $A_i(x)$:
+\begin{equation}
+ \ell_i(x) = A_i(x) + \alpha_i(x)\,\mathcal{W}_i^{-1}(r_{\text{raw},i})(x),
+ \label{eq:gate_anchor}
+\end{equation}
+where $\mathcal{W}_i^{-1}$ is inverse bilinear warping to the native grid. During training, gentle full-field identity sparsity ($\lambda_{\text{id}}=0.03$) penalizes $\alpha_i$ on unperturbed complete proposals where target matches prompt, forcing $\alpha_i\approx 0$ on intact rims while leaving crossing junctions free to open.
+
+A lightweight quality head combines $\mathbf{q}_{\text{iou}}$, mask-pooled $F_1$, global $F_4$, and proposal statistics to predict mask IoU $q_i\in[0,1]$ via Smooth-L1 loss ($\beta=0.1$). At inference, \textbf{Source-Aware Verification} protects high-precision standard Cellpose-DINOv3 anchors ($\tau_{q,\text{c0}}\in[0.15, 0.45]$) while strictly filtering flow-relaxed-only fragments ($\tau_{q,\text{new}}\in[0.45, 0.70]$), followed by quality-ranked native-space greedy duplicate suppression ($\text{IoU}\ge\tau_{\text{iou}}$ or containment $\ge\tau_{\text{cov}}$). Strictly after suppression, the pipeline outputs either overlapping \textbf{amodal} masks or pixel-exclusive \textbf{soft-argmax} labels. For diatoms, frozen Cellpose-DINOv3 chloroplasts are paired directly via maximum positive overlap.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{../../../assets/fig2_bbbc010_qualitative_v3.png}
+\caption{\textbf{BBBC010 \worm{} amodal crossing results and learned Spatial Conflict Gate $\alpha(x)$ heatmaps (locked 4-fold OOF blind test).} Across challenging multi-worm crossings in Wells A19 (Fold~3), A15 (Fold~3), and A17 (Fold~2), frozen Cellpose-DINOv3 (303.6M) drops or merges crossing nematodes (target IoU $0.00$--$0.21$), whereas NestPose ($+0.28\%$ params) cleanly resolves all overlapping bodies (target IoU $0.90$--$0.91$; $100\%$ Cross~R75 on every displayed well). Right column: the learned Spatial Conflict Gate $\alpha(x)$ remains dark on isolated worm bodies and activates selectively at crossing intersections.}
+\label{fig:bbbc010_qual}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\renewcommand{\arraystretch}{0.91}
+\caption{\textbf{BBBC010 \worm{} four-fold OOF benchmark (100 wells, 1,407 worms, 367 crossing $\ge 10$~px).} Evaluated on original overlapping \texttt{eachworm} amodal masks (\%) across the identical eight-family fine-tuned benchmark suite as Table~\ref{tab:pt_benchmark} \citep{he2017,cutler2022,liu2022,goldsborough2024,archit2025,stringer2025,pachitariu2025}.}
+\label{tab:bbbc010}
+\tabletext
+\begin{tabularx}{\textwidth}{Xlrrrrrr}
+\toprule
+Method & Added Params & PQ $\uparrow$ & RQ $\uparrow$ & AP75 $\uparrow$ & AP90 $\uparrow$ & Cross R75 $\uparrow$ & Cr.\ Area MAE (px$^2$) $\downarrow$\\
+\midrule
+$\mu$SAM AIS (fine-tuned) & -- & 25.24 & 34.34 & 8.69 & 2.86 & 14.44 & 255.8\\
+Omnipose (fine-tuned, \texttt{bact\_phase}) & -- & 56.95 & 67.98 & 43.26 & 11.67 & 34.60 & 228.2\\
+InstanSeg (fine-tuned) & -- & 67.13 & 80.26 & 52.01 & 18.28 & 37.33 & 220.7\\
+Cellpose3 \texttt{cyto3} (fine-tuned) & -- & 74.22 & 89.20 & 62.42 & 12.27 & 46.87 & 174.6\\
+Mask R-CNN R50-FPN-v2 (amodal) & -- & 78.71 & 95.26 & 72.66 & 5.42 & 65.12 & 100.6\\
+ConvNeXt-Tiny U-Net (fine-tuned) & -- & 83.56 & 95.81 & 76.06 & 34.17 & 55.31 & 145.3\\
+\midrule
+Cellpose-SAM (fine-tuned) & -- & 85.33 & 96.43 & 80.25 & 40.95 & 64.31 & 124.9\\
+Cellpose-DINOv3 (fine-tuned) & 0 (303.6M) & 85.44 & 96.25 & 81.86 & 41.24 & 66.76 & 120.8\\
+\midrule
+\rowcolor{oursbg}\hlv{NestPose (\texttt{OrientedPromptDINOv3})} & $\mathbf{+0.85\text{M}}$ (\hlv{0.28\%}) & \hlv{87.63} & \hlv{97.90} & \hlv{88.18} & \hlv{45.23} & \hlv{83.38} & \hlv{75.4}\\
+\bottomrule
+\end{tabularx}
+\tnote{NestPose vs.\ fine-tuned Cellpose-DINOv3 (100 OOF): PQ $+2.19$~pp (75/25/0 wells, paired Wilcoxon $p=3.13\times 10^{-10}$), Cross~R75 $+16.62$~pp ($245\rightarrow 306/367$ hits), SQ $88.77\%\rightarrow 89.51\%$, Isolated SQ $90.86\%\rightarrow 91.12\%$. Omnipose initializes from \texttt{bact\_phase\_omni} (zero BBBC010 exposure; \texttt{worm\_omni} is excluded to prevent data leakage). Mask R-CNN R50-FPN-v2 is trained directly on overlapping amodal masks. Zero-shot reference: Cellpose-SAM PQ $68.80\%$ (Cross~R75 $39.51\%$), Cellpose-DINOv3 PQ $75.64\%$ (Cross~R75 $52.86\%$). Relaxing \texttt{flow=0.0} without NestPose drops fine-tuned Cellpose-DINOv3 PQ to $84.46\%$ (Cross~R75 $67.57\%$).}
+\end{table*}
+
+\subsection{Neighbor-constrained amodal diatom GT and audit}
+Standard 2D \texttt{uint16} diatom masks assign each pixel to at most one cell ID, physically chopping $15.1\%$ of all cells across 128 fields ($4{,}577/30{,}296$; $17.8\%$ in Batch~1) into $\ge 2$ disjoint fragments. To test unified amodal segmentation on diatoms without fabricating background pixels, we built a geometry-assisted fusiform completion pipeline that bridges chopped segments, fills occluded notches, and tapers bluntly cut tips \textit{strictly inside occluding neighbor footprints} $O_i=\{x:\text{lab}(x)>0 \land \text{lab}(x)\ne i\}$, paired with an interactive browser-based HTML polygon audit tool. Training the identical $0.85\text{M}$ plug-in with both axial-cut and crossing Y-fork synthetic bleed perturbations enables direct amodal diatom inference.
+
+\subsection{Validation locks and statistical testing}
+All checkpoints and threshold tuples $(\tau_{q,\text{c0}}, \tau_{q,\text{new}}, \tau_{\text{iou}}, \tau_{\text{cov}})$ were locked on inner validation folds prior to blind testing (UTC timestamped). Via Hungarian matching at IoU~$\ge 0.50$, we report pooled panoptic quality \citep{kirillov2019} $\text{PQ}=\text{RQ}\times\text{SQ}$ with $\text{RQ}=2\text{TP}_{50}/(2\text{TP}_{50}+\text{FP}_{50}+\text{FN}_{50})$ ($F_1@0.5$) and $\text{SQ}=\sum\text{IoU}/\text{TP}_{50}$. Following bioimage conventions \citep{stringer2021,cutler2022,archit2025}, image-mean $\text{AP}_t=\text{TP}_t/(\text{TP}_t+\text{FP}_t+\text{FN}_t)$ ($t\in\{0.5,0.75,0.9\}$; also $\text{SA}_t$, non-ranked) is paired with $\text{Cross~R75}=\text{TP}_{75}^{\text{cross}}/N_{\text{gt}}^{\text{cross}}$, split/merge rates, morphology/pairing metrics, and two-sided paired Wilcoxon tests \citep{wilcoxon1945}.
+
+\newpage
+\section{Results}
+\subsection{BBBC010 benchmark and causal mechanism ablations}
+On 100 OOF BBBC010 wells (Table~\ref{tab:bbbc010}, Fig.~\ref{fig:bbbc010_qual}, Fig.~\ref{fig:results}A), NestPose ($+0.85\text{M} = 0.28\%$ params) outperforms all eight matched cross-family baselines across SAM-decoder, distance-flow, embedding, proposal-based, CNN flow, and generalist foundation families, raising amodal PQ over fine-tuned Cellpose-DINOv3 from $85.44\%$ to $87.63\%$ ($+2.19$~pp, 75/25 wells, $p=3.13\times 10^{-10}$) and crossing recall from $66.76\%$ to $83.38\%$ ($306/367$ vs.\ $245/367$, $+16.62$~pp), while improving isolated-worm SQ ($90.86\%\rightarrow 91.12\%$) and reducing crossing area MAE by $37.6\%$ ($120.8\rightarrow 75.4~\text{px}^2$). Notably, training Mask R-CNN (ResNet50-FPN-v2) directly on overlapping amodal masks yields strong crossing recall ($65.12\%$) and low crossing area MAE ($100.6~\text{px}^2$) relative to single-label ConvNeXt-Tiny U-Net ($55.31\%$ Cross~R75, $145.3~\text{px}^2$), Cellpose3 \texttt{cyto3} ($46.87\%$), and InstanSeg ($37.33\%$), yet its axis-aligned RoI mask head degrades boundary precision on thin diagonal worms (PQ $78.71\%$, AP90 $5.42\%$, Isolated SQ $84.01\%$)---directly underscoring the value of preserving frozen flow fidelity while refining crossings in $SE(2)$-canonical frames.
+
+Controlled ablations establish the causal contribution of each representation component (Table~\ref{tab:ablations}a--b, Fig.~\ref{fig:results}A): (1) zeroing frozen DINOv3 tokens in the identical architecture drops PQ by $-0.39$~pp ($63/37$ wells, $p=0.00321$), AP75 by $-1.20$~pp, AP90 by $-1.14$~pp, and Cross~R75 by $-3.82$~pp ($306\rightarrow 292$ hits); (2) replacing $SE(2)$ rotated RoIAlign with axis-aligned decoding ($+1.12\text{M}$) on Fold~1 drops PQ by $-0.82$~pp ($87.93\%\rightarrow 87.11\%$), AP90 by $-2.21$~pp, and Cross~R75 by $-7.69$~pp ($82.42\%\rightarrow 74.73\%$). On clean BBBC010 wells, removing the Spatial Conflict Gate achieves comparable PQ ($87.83\%$), whereas the gate proves critical under cross-reactor domain shift below.
+\begin{table*}[tp]
+\centering
+\renewcommand{\arraystretch}{0.91}
+\caption{\textbf{\diatom{} four-fold OOF benchmark (43 fields, 8,962 cells, 9,049 chloroplasts, 1,162 crossing cells).} Evaluated on the native $1824\times2720$ grid (\%) across the identical eight-family fine-tuned benchmark suite as Table~\ref{tab:bbbc010} \citep{he2017,cutler2022,liu2022,goldsborough2024,archit2025,stringer2025,pachitariu2025}.}
+\label{tab:pt_benchmark}
+\tabletext
+\begin{tabularx}{\textwidth}{Xlrrrrr}
+\toprule
+Method & Added Params & Cell PQ $\uparrow$ & AP50 $\uparrow$ & AP75 $\uparrow$ & Cross R75 $\uparrow$ & Pair F1 $\uparrow$\\
+\midrule
+$\mu$SAM AIS (fine-tuned) & -- & 34.97 & 31.73 & 11.38 & 20.57 & --\\
+Omnipose (fine-tuned, \texttt{bact\_phase}) & -- & 33.33 & 36.75 & 2.09 & 1.81 & --\\
+InstanSeg (fine-tuned) & -- & 71.01 & 86.89 & 44.62 & 22.72 & --\\
+Cellpose3 \texttt{cyto3} (fine-tuned) & -- & 71.25 & 82.99 & 48.10 & 24.87 & --\\
+Mask R-CNN R50-FPN-v2 (native) & -- & 69.90 & 75.44 & 50.34 & 34.60 & --\\
+ConvNeXt-Tiny U-Net (fine-tuned) & -- & 66.53 & 76.63 & 37.04 & 22.20 & --\\
+\midrule
+Cellpose-SAM (fine-tuned) & -- & 81.49 & 93.59 & 67.92 & 43.12 & 93.12\\
+Cellpose-DINOv3 (fine-tuned) & 0 (303.6M) & 85.32 & 94.49 & 71.61 & 45.27 & 93.68\\
+\midrule
+\rowcolor{oursbg}\hlv{NestPose (\texttt{OrientedPromptDINOv3})} & $\mathbf{+0.85\text{M}}$ (\hlv{0.28\%}) & \hlv{86.00} & \hlv{95.47} & \hlv{73.78} & \hlv{51.03} & \hlv{94.10}\\
+\bottomrule
+\end{tabularx}
+\tnote{NestPose vs.\ fine-tuned Cellpose-DINOv3 (43 OOF): Cell PQ $+0.68$~pp (36/7/0 fields, $p=1.64\times 10^{-8}$), Split $1.62\%\rightarrow 0.93\%$ ($-42.7\%$), Merge $1.99\%\rightarrow 1.21\%$ ($-39.0\%$), FP $262\rightarrow 154$ ($-41.2\%$), FN $251\rightarrow 258$. Reusing frozen Cellpose-DINOv3 chloroplasts raises complete-system Pair~F1 $+0.42$~pp (28/8/7 fields, $p=1.54\times 10^{-3}$). Zero-shot reference: Cellpose-SAM PQ $69.63\%$ (Cross~R75 $24.78\%$), Cellpose-DINOv3 PQ $85.13\%$ (Cross~R75 $34.68\%$, $-16.35$~pp below NestPose). Relaxing \texttt{flow=0.0} without NestPose drops fine-tuned Cellpose-DINOv3 PQ to $83.64\%$ (Cross~R75 $45.27\%$, Pair~F1 $93.31\%$).}
+\end{table*}
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=.78\textwidth]{../../../assets/fig3_diatoms_qualitative_v3.png}
+\caption{\textbf{Diatom (\diatom{}) qualitative results across Batch~1 internal crossings and Batch~2 unseen bioreactors (locked Fold~3).} Top two rows: Batch~1 Day-4 dense crossings (\texttt{40T-3-17}, \texttt{40T-3-13}). Bottom two rows: zero-shot unseen bioreactors (\texttt{10T-1-9}, \texttt{4T-1-5}). Frozen Cellpose-DINOv3 collapses crossing diatoms into X/T-fork merges and severed stubs (target IoU $0.19$--$0.70$), whereas NestPose ($+0.28\%$ params) shaves foreign crossing bleeds and restores smooth, complete overlapping fusiform outlines (target IoU $0.79$--$0.83$).}
+\label{fig:diatom_qual}
+\end{figure*}
+
+\subsection{\diatom{} 43-OOF benchmark and organelle pairing}
+On 43 OOF diatom fields (Table~\ref{tab:pt_benchmark}), NestPose improves cell PQ over matched Cellpose-DINOv3 from $85.32\%$ to $86.00\%$ ($+0.68$~pp, 36/7 fields, $p=1.64\times 10^{-8}$), raises AP75 ($71.61\%\rightarrow 73.78\%$) and Cross~R75 ($45.27\%\rightarrow 51.03\%$, $+5.77$~pp), and slashes split rate ($1.62\%\rightarrow 0.93\%$, $-42.7\%$), merge rate ($1.99\%\rightarrow 1.21\%$, $-39.0\%$), and false positives ($262\rightarrow 154$, $-41.2\%$) while holding misses near baseline ($251\rightarrow 258$, vs.\ $277$ for the pixel ResUNet refiner). Pairing NestPose cells directly with frozen Cellpose-DINOv3 chloroplasts yields a statistically significant complete-system Pair~F1 improvement from $93.68\%$ to $94.10\%$ ($+0.42$~pp, 28/8/7 fields, $p=1.54\times 10^{-3}$; Fig.~\ref{fig:results}D).
+
+\subsection{Zero-shot validation across seven unseen bioreactors}
+\begin{table*}[tp]
+\centering
+\caption{\textbf{Zero-retuning frozen external validation across 7 unseen \diatom{} bioreactors (Batch~2: 70 fields, Days~0--2, 17,438 cells).} Pre-registered primary model is Fold~3 (highest inner-val PQ). Metrics in \% except Cross MAE (px).}
+\label{tab:external_batch2}
+\tabletext
+\renewcommand{\arraystretch}{0.84}
+\setlength{\aboverulesep}{1.0pt}\setlength{\belowrulesep}{1.0pt}
+\begin{tabularx}{\textwidth}{lXrrrrrrrr}
+\toprule
+ & & \multicolumn{4}{c}{\textbf{Clean 6 Reactors} (59 fields, $\le 3\%$ leak)} & \multicolumn{2}{c}{\textbf{Extreme \texttt{40T-6}} ($0.69\times$)} & \multicolumn{2}{c}{\textbf{All 70 Fields}}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Evaluation & Method & PQ $\uparrow$ & AP75 $\uparrow$ & CrR75 $\uparrow$ & CrMAE $\downarrow$ & PQ $\uparrow$ & AP75 $\uparrow$ & PQ $\uparrow$ & CrR75 $\uparrow$\\
+\midrule
+Primary (Fold~3) & Cellpose-DINOv3 & 87.24 & 78.09 & 31.54 & 48.03 & 66.47 & 42.76 & 80.65 & 27.12\\
+\rowcolor{oursbg}Primary (Fold~3) & \hlv{NestPose (+0.28\%)} & \hlv{87.70} & \hlv{80.18} & \hlv{41.49} & \hlv{31.14} & \hlv{68.33} & \hlv{47.38} & \hlv{81.57} & \hlv{34.66}\\
+\midrule
+4-fold mean & Cellpose-DINOv3 & 87.57 & 78.63 & 31.84 & 48.60 & \hlv{73.32} & \hlv{59.62} & \hlv{82.94} & 28.73\\
+4-fold mean & Pixel ResUNet decoder ($+2.77\text{M}$) & 87.63 & \hlv{80.60} & 40.97 & \hlv{28.86} & 64.09 & 43.18 & 80.29 & 34.03\\
+\rowcolor{oursbg}4-fold mean & \hlv{NestPose (+0.28\%)} & \hlv{87.69} & 80.26 & \hlv{41.12} & 34.89 & 70.12 & 50.92 & 81.82 & \hlv{35.22}\\
+\bottomrule
+\end{tabularx}
+\tnote{Primary Fold~3 wins \textbf{7/7 unseen bioreactors} on both PQ and Cross~R75 (\texttt{4T-1} $+1.00$, \texttt{10T-1} $+0.96$, \texttt{10T-4} $+0.57$, \texttt{200L-7B} $+0.09$, \texttt{200L-7D} $+0.66$, \texttt{40T-1} $+0.13$, \texttt{40T-6} $+1.86$~pp). Across 4 folds, NestPose wins 5/7 reactors on PQ, 6/7 on Cross~R75, cuts \texttt{clean\_59} FP $502\rightarrow 366$ ($-27.2\%$), and cuts \texttt{40T-6} FN $827\rightarrow 715$ ($-112$).}
+\end{table*}
+
+\begin{table*}[tp]
+\centering
+\caption{\textbf{Causal component ablations and unified amodal overlapping diatom extension.} (a) Strictly cohort-matched causal ablations on BBBC010 (100 OOF) and unseen Batch-2 diatom reactors (Fold~3). (b) Matched Fold-1 $SE(2)$ geometry control (25 blind-test wells). (c) Identical $0.85\text{M}$ plug-in trained on neighbor-constrained amodal diatom targets (Fold-3 blind test, 10 fields).}
+\label{tab:ablations}
+\tabletext
+\renewcommand{\arraystretch}{0.84}
+\setlength{\aboverulesep}{1.0pt}\setlength{\belowrulesep}{1.0pt}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{Xcccrrrrrr}
+\toprule
+\multicolumn{10}{l}{\textit{(a) Causal Component Ablation \& Decoder Trade-off (BBBC010 100 OOF \& External Batch-2 Shift, Fold~3)}}\\
+\midrule
+ & & & & \multicolumn{2}{c}{BBBC010 (100 OOF)} & \multicolumn{1}{c}{Clean-59} & \multicolumn{2}{c}{\texttt{40T-6} ($0.69\times$)} & \multicolumn{1}{c}{All-70}\\
+\cmidrule(lr){5-6}\cmidrule(lr){7-7}\cmidrule(lr){8-9}\cmidrule(lr){10-10}
+Variant & DINOv3 & $SE(2)$ & Gate $\alpha$ & PQ $\uparrow$ & CrR75 $\uparrow$ & CrR75 $\uparrow$ & PQ $\uparrow$ & AP75 $\uparrow$ & PQ $\uparrow$\\
+\midrule
+Pixel ResUNet ($+2.77\text{M}$, $3.25\times$) & $\times$ & $\checkmark$ & $\times$ & 87.72 & \hlv{83.38} & 41.09 & 62.42 & 38.08 & 79.78\\
+w/o DINOv3 tokens ($+0.85\text{M}$) & $\times$ & $\checkmark$ & $\checkmark$ & 87.24 & 79.56 & \hlv{42.39} & 66.80 & 41.48 & 81.02\\
+w/o Spatial Conflict Gate ($+0.85\text{M}$) & $\checkmark$ & $\checkmark$ & $\times$ & \hlv{87.83} & 82.83 & 37.31 & 66.67 & 42.10 & 80.90\\
+\rowcolor{oursbg}\hlv{NestPose Full ($+0.85\text{M}$, 0.28\%)} & $\checkmark$ & $\checkmark$ & $\checkmark$ & 87.63 & \hlv{83.38} & 41.49 & \hlv{68.33} & \hlv{47.38} & \hlv{81.57}\\
+\midrule
+\multicolumn{10}{l}{\textit{(b) Matched Fold-1 $SE(2)$ Geometry Control (BBBC010, 25 Blind-Test Wells)}}\\
+\midrule
+Variant & DINOv3 & $SE(2)$ & Gate $\alpha$ & PQ $\uparrow$ & RQ $\uparrow$ & SQ $\uparrow$ & AP75 $\uparrow$ & AP90 $\uparrow$ & CrR75 $\uparrow$\\
+\midrule
+w/o $SE(2)$ RoI (Axis-Aligned, $+1.12\text{M}$) & $\checkmark$ & $\times$ & $\checkmark$ & 87.11 & 97.27 & 89.55 & 85.24 & 43.67 & 74.73\\
+\rowcolor{oursbg}\hlv{NestPose $SE(2)$ ($+0.85\text{M}$, 0.28\%)} & $\checkmark$ & $\checkmark$ & $\checkmark$ & \hlv{87.93} & \hlv{97.41} & \hlv{90.26} & \hlv{88.84} & \hlv{45.88} & \hlv{82.42}\\
+\midrule
+\multicolumn{10}{l}{\textit{(c) Unified Amodal Overlapping Diatom Extension (Fold-3 Blind Test, 10 Batch-1 Fields)}}\\
+\midrule
+Evaluation Protocol & \multicolumn{3}{l}{Method} & PQ $\uparrow$ & RQ $\uparrow$ & AP75 $\uparrow$ & AP90 $\uparrow$ & CrR75 $\uparrow$ & ChopR75 $\uparrow$\\
+\midrule
+Amodal Overlapping GT & \multicolumn{3}{l}{Cellpose-DINOv3 (Exclusive 2D)} & 82.57 & 97.29 & 64.13 & 27.06 & 34.38 & 45.81\\
+\rowcolor{oursbg}Amodal Overlapping GT & \multicolumn{3}{l}{\hlv{NestPose Amodal (+0.28\%)}} & \hlv{83.57} & \hlv{97.92} & \hlv{67.97} & \hlv{27.12} & \hlv{49.31} & \hlv{58.38}\\
+Original Exclusive 2D GT (same preds) & \multicolumn{3}{l}{Cellpose-DINOv3 (Exclusive 2D)} & 85.54 & 97.68 & 70.79 & \hlv{45.45} & 48.26 & --\\
+\rowcolor{oursbg}Original Exclusive 2D GT (same preds) & \multicolumn{3}{l}{\hlv{NestPose (Soft-Argmax)}} & \hlv{85.95} & \hlv{98.18} & \hlv{73.60} & 42.34 & \hlv{57.99} & --\\
+\bottomrule
+\end{tabularx}
+\tnote{All rows in (a) share identical cohorts (BBBC010 100 OOF; Batch-2 Fold~3) with zero mixed folds. DINOv3 token ablation on BBBC010 100 OOF: $p=0.00321$ (63/37 wells); on Batch-2 Fold~3, ablating DINOv3 raises All-70 FP from $762$ to $888$. Internal pixel-space ResUNet decoder ($+2.77\text{M}$, $3.25\times$ larger) matches in-domain Batch-1 PQ ($86.19\%$ vs.\ $86.00\%$) yet collapses in Fold~3 to $62.42\%$ on \texttt{40T-6} ($-5.91$~pp vs.\ NestPose) and $79.78\%$ All-70 PQ. In (c), \texttt{Chopped R75} is defined on amodal overlapping targets; the 2D-exclusive AP90 dip ($45.45\%\rightarrow 42.34\%$) vanishes under amodal evaluation ($27.06\%\rightarrow 27.12\%$).}
+\end{table*}
+
+Evaluated frozen without retuning on Batch~2 (Table~\ref{tab:external_batch2}, Fig.~\ref{fig:results}B--C), NestPose transfers cleanly across unseen cultivation days and reactor scales. On the 59-field clean-GT cohort (6 unseen reactors), 4-fold mean Cross~R75 rises from $31.84\%$ to $41.12\%$ ($+9.28$~pp), AP75 rises from $78.63\%$ to $80.26\%$, crossing length MAE drops by $28.2\%$ ($48.60\rightarrow 34.89$~px), and false positives drop $27.2\%$ ($502\rightarrow 366$), with a transparent trade-off in AP90 ($63.82\%\rightarrow 60.60\%$) and non-crossing length MAE ($4.86\rightarrow 7.53$~px).
+
+On extreme $0.69\times$ small-cell reactor \texttt{40T-6} (5,686 cells, $7.94\%$ GT leakage), where the pixel-space ResUNet refiner collapsed $-9.24$~pp ($73.32\%\rightarrow 64.09\%$), NestPose recovers $+6.03$~pp 4-fold mean PQ ($70.12\%$) and reduces misses by $112$ below Cellpose-DINOv3 ($827\rightarrow 715$). Most notably, the pre-registered primary Fold~3 model wins \textbf{7/7 unseen bioreactors} on both PQ and Cross~R75, lifting \texttt{40T-6} by $+1.86$~pp ($66.47\%\rightarrow 68.33\%$, AP75 $+4.62$~pp) and all-70 PQ by $+0.92$~pp ($80.65\%\rightarrow 81.57\%$). Fold-3 external ablations (Table~\ref{tab:ablations}a, Fig.~\ref{fig:results}B) prove why both mechanisms are indispensable under domain shift: ablating DINOv3 tokens drops \texttt{40T-6} PQ by $-1.53$~pp and AP75 by $-5.90$~pp (all-70 FP rises $762\rightarrow 888$), while removing the Spatial Conflict Gate drops \texttt{40T-6} PQ by $-1.66$~pp, \texttt{40T-6} AP75 by $-5.28$~pp, and \texttt{clean\_59} Cross~R75 by $-4.18$~pp ($41.49\%\rightarrow 37.31\%$). Across all 70 unseen fields, NestPose achieves $81.57\%$ PQ vs.\ $81.02\%$ without DINOv3, $80.90\%$ without the gate, and $79.78\%$ for Fold-3 Pixel ResUNet (which drops to $62.42\%$ PQ / $38.08\%$ AP75 on \texttt{40T-6}).
+
+\subsection{Unified amodal overlapping diatom extension}
+Table~\ref{tab:ablations}c and Fig.~\ref{fig:diatom_qual} demonstrate that the identical $0.85\text{M}$ \texttt{OrientedPromptDINOv3} plug-in unifies diatoms and nematodes under amodal overlapping segmentation. Trained on neighbor-constrained amodal diatom targets with crossing Y-fork synthetic bleed perturbations, NestPose wins all evaluated metrics on Fold-3 blind test: amodal PQ rises $+1.00$~pp ($82.57\%\rightarrow 83.57\%$), AP75 rises $+3.84$~pp, Cross~R75 jumps $+14.93$~pp ($34.38\%\rightarrow 49.31\%$), and recall on cells literally chopped into $>1$ piece by 2D labels (\texttt{Chopped R75}) rises $+12.57$~pp ($45.81\%\rightarrow 58.38\%$). Collapsing the exact same amodal predictions via soft-argmax onto the original 2D exclusive GT improves PQ ($+0.41$~pp), RQ ($+0.50$~pp), AP75 ($+2.81$~pp), and Cross~R75 ($+9.73$~pp), while reproducing the expected 2D-exclusive AP90 projection drop ($45.45\%\rightarrow 42.34\%$) that vanishes entirely under amodal evaluation ($27.06\%\rightarrow 27.12\%$).
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=.65\textwidth]{../../../assets/fig4_v3_ablations_and_external.pdf}
+\caption{\textbf{Quantitative benchmarks, causal ablations, and zero-shot cross-reactor generalization.} (A) BBBC010 100-OOF gains and representation/geometry ablations (DINOv3 tokens $p=0.0032$; Fold-1 $SE(2)$ rotated vs.\ axis-aligned RoI $+7.7$~pp Cross~R75). (B) Diatom Fold-3 external ablations showing causal gains of frozen DINOv3 tokens ($+5.9$~pp \texttt{40T-6} AP75) and the Spatial Conflict Gate ($+4.2$~pp \texttt{clean\_59} Cross~R75). (C) Primary Fold~3 wins 7/7 unseen Batch-2 bioreactors on both Cell PQ and Cross~R75 (dashed red line: pixel ResUNet \texttt{40T-6} collapse at $64.1\%$). (D) Complete-system Pair~F1 ($+0.42$~pp, $p=0.0015$) and Fold-3 amodal overlapping diatom extension.}
+\label{fig:results}
+\end{figure*}
+
+\FloatBarrier
+\section{Discussion}
+Three architectural findings emerge from designing NestPose as a $0.85\text{M}$ ($0.28\%$) oriented DINOv3 cross-attention plug-in rather than a standalone pixel-space refiner. First, the crossing bottleneck of flow-based foundation models lies in their single-valued 2D flow head rather than the frozen ViT backbone: tapping Block~11 and Block~23 via a heavily regularized $74\text{K}$ adapter and $SE(2)$ rotated RoIAlign delivers consistent, statistically verified gains on both worms ($p=0.00321$) and out-of-distribution small-cell diatoms ($+1.53$~pp PQ and $+5.90$~pp AP75 on \texttt{40T-6}) with $3.25\times$ fewer parameters than a pixel-space ResUNet refiner.
+
+Second, separating \textit{where} to edit from \textit{what} to edit via a single zero-centered Spatial Conflict Gate $\alpha(x)$ is essential for zero-shot cross-reactor stability. Whereas unconstrained residual heads inflate boundaries on crowded small cells, full-field complete-cell sparsity keeps $\alpha(x)$ quiet on intact rims while opening across crossings ($+4.18$~pp \texttt{clean\_59} Cross~R75 and $+1.66$~pp \texttt{40T-6} PQ vs.\ removing the gate). Third, reusing the frozen Cellpose-DINOv3 chloroplast branch directly without extra pixel-level rim trimming preserves cross-reactor organelle stability and yields a statistically significant complete-system Pair~F1 gain ($+0.42$~pp, $p=1.54\times 10^{-3}$).
+
+Limitations and evaluation insights remain transparent. Across all four folds on extreme $0.69\times$ reactor \texttt{40T-6}, mean PQ ($70.12\%$) still trails Cellpose-DINOv3 ($73.32\%$) due to elevated FP on defocused debris despite recovering $+6.03$~pp over the pixel ResUNet baseline and winning in Primary Fold~3. On clean unseen reactors, the $-3.22$~pp AP90 trade-off accompanying $+9.28$~pp Cross~R75 reflects an inherent artifact of projecting overlapping crossing repairs into single-label 2D exclusive PNGs, where restored crossing bodies must claim pixels from tightly touching neighbors (accounting for $>75\%$ of diatom cells), whereas isolated-cell precision remains intact and amodal overlapping evaluation eliminates the AP90 drop entirely ($27.06\%\rightarrow 27.12\%$). Extending human-audited amodal diatom labels across all four folds and incorporating field-relative scale normalization into quality verification are promising next steps.
+
+\declaration{Funding}
+Grant identifiers\enspace National Key Research and Development Program of China (2024YFA0919702), National Natural Science Foundation of China (62272449), Shenzhen Basic Research Fund (KQTD20200820113106007, ZDSYS20220422103800001), Key Laboratory of Quantitative Synthetic Biology, Chinese Academy of Sciences (CKL075).
+\declaration{Conflict of interest}
+Author declaration pending.
+\declaration{Data and code availability}
+The \href{https://bbbc.broadinstitute.org/BBBC010}{Broad collection} provides BBBC010. The NestPose repository contains the MIT-licensed package, \texttt{OrientedPromptDINOv3} implementation, and locked 4-fold summaries. Private diatom repository DOI\enspace\need.
+
+\setrefstyle
+\bibliographystyle{oup-abbrvnat}
+\bibliography{references}
+\end{document}

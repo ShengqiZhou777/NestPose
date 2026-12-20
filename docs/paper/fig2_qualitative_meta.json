@@ -1,0 +1,679 @@
+{
+  "dataset": "phaeodactylum_master",
+  "sources_sha256": {
+    "outputs/nestpose_v2_4fold/two_module/matched_iou_by_gt.csv": "09b5c7820b8d3f9f27afe8fb791789c1b02d94c133fad7b9bff14c606973cb10",
+    "outputs/clean_benchmark/folds/fold-1.json": "f771ac0cced7f9fc676ecd57ecf8431882e850fcd7cf7432dface7ccff323600",
+    "outputs/clean_benchmark/folds/fold-2.json": "0c2aeb7fce8760cb89b85733be39ffa8353af5eb78979e32ff2fe2699be177c5",
+    "outputs/clean_benchmark/folds/fold-3.json": "63afcfa8631b8ccf13d3cf5ea6c63042ce3c32c1c35014f05913d9e8c55657bc",
+    "outputs/clean_benchmark/folds/fold-4.json": "5da3278851bf5b24463a4dc683797941bc2490cf6983fb947c13d3c3da03d9af"
+  },
+  "coordinates": "Zero-based native xyxy with exclusive upper bounds. Raw and GT paths relative to dataset, prediction and receipt paths relative to repository.",
+  "design": "Post hoc OOF examples outside six Fold 1 pilot validation fields. A-C show successes. D shows a Full miss.",
+  "selection": {
+    "A": "Illustrative shape correction of a two-cell crossing. Only 183 is disconnected. Both baselines have two separate matches.",
+    "B": "Crowded crossing with shortened C0 and SAM predictions and Full IoU above 0.75.",
+    "C": "Preidentified rim example for chloroplast 41.",
+    "D": "Among C0 matches with no Full match at 0.50 and >=10 pixels from every field edge, take highest C0 IoU. Break ties by field, then GT ID."
+  },
+  "scoring": "Full-field one-to-one IoU >= 0.50. Unmatched scored zero. Also retain unthresholded best IoU. A averages both target IoUs.",
+  "display": "Native RGB, linear interpolation. Independent label maps per column. Nearest-neighbor fills, native 0.5 contours. First target blue, second orange, other instances slate. 50% tile overlap.",
+  "rows": [
+    {
+      "branch": "Full",
+      "paths": {
+        "raw": "images/40T-3-17.png",
+        "Ground truth": "cell/40T-3-17.png",
+        "Cellpose-SAM v2": "outputs/overlap50_audit/folds/fold-3/predictions/sam/40T-3-17.cell.png",
+        "CPDINO 3k C0": "outputs/nestpose_v2_4fold/fold-3/predictions/40T-3-17.C0.cell.png",
+        "NestPose": "outputs/nestpose_v2_4fold/two_module/fold-3/predictions/40T-3-17.Full.cell.png"
+      },
+      "sha256": {
+        "outputs/nestpose_v2_4fold/fold-3/inference/40T-3-17.json": "a6ddd16e0cdad00451267a79452cfe8a0855366dbe6421aeb3d5562f3011c49d",
+        "outputs/nestpose_v2_4fold/two_module/fold-3/40T-3-17.receipt.json": "60eeaba7c2f696f315037f01d5e2b8120505b29f5d3f21d2894b9a63880f3db5",
+        "outputs/overlap50_audit/folds/fold-3/fields/40T-3-17.json": "83dad472f5df96b479b1d9241685ff20c4cb59b3c94d30c213fa1a1e772d1040",
+        "images/40T-3-17.png": "1f940a4629d56ee70b59d341d4ef63defe3db40460f443ad3d5246bd617db0d7",
+        "cell/40T-3-17.png": "5583ed3eeef44a6280f95d3404d1928c4dc9d11b57daaec49c3053ce7489f794",
+        "outputs/overlap50_audit/folds/fold-3/predictions/sam/40T-3-17.cell.png": "845d97a6b65ffa18874dde93133975177858e9fcd842ea02cbcc87d49fd809aa",
+        "outputs/nestpose_v2_4fold/fold-3/predictions/40T-3-17.C0.cell.png": "ddc8da217eaae491a9050b1716a877cbfb0d3c241d9fb56c0968f201715a1916",
+        "outputs/nestpose_v2_4fold/two_module/fold-3/predictions/40T-3-17.Full.cell.png": "c0a7556641b6a229c87d8063f257788e90528146a551018d7da254d61231796c"
+      },
+      "row": "A",
+      "field": "40T-3-17",
+      "fold": 3,
+      "target_type": "cell",
+      "gt_ids": [
+        183,
+        135
+      ],
+      "gt_component_areas_px": {
+        "183": [
+          3844,
+          907
+        ],
+        "135": [
+          4604
+        ]
+      },
+      "crop_xyxy": [
+        788,
+        1499,
+        1128,
+        1720
+      ],
+      "bar_px": 50,
+      "methods": {
+        "Ground truth": {
+          "targets": [
+            {
+              "gt_id": 183,
+              "pred_id": 183,
+              "best_iou": 1.0,
+              "best_pred_id": 183,
+              "iou50": 1.0,
+              "intersection_px": 4751,
+              "union_px": 4751,
+              "predicted_pixels_outside_crop": 0
+            },
+            {
+              "gt_id": 135,
+              "pred_id": 135,
+              "best_iou": 1.0,
+              "best_pred_id": 135,
+              "iou50": 1.0,
+              "intersection_px": 4604,
+              "union_px": 4604,
+              "predicted_pixels_outside_crop": 0
+            }
+          ],
+          "mean_iou50": 1.0,
+          "visible_ids": [
+            119,
+            120,
+            127,
+            134,
+            135,
+            136,
+            140,
+            182,
+            183,
+            184,
+            193,
+            195,
+            196
+          ]
+        },
+        "Cellpose-SAM v2": {
+          "targets": [
+            {
+              "gt_id": 183,
+              "pred_id": 215,
+              "best_iou": 0.6197725605282465,
+              "best_pred_id": 215,
+              "iou50": 0.6197725605282465,
+              "intersection_px": 3379,
+              "union_px": 5452,
+              "predicted_pixels_outside_crop": 0
+            },
+            {
+              "gt_id": 135,
+              "pred_id": 220,
+              "best_iou": 0.7011494252873564,
+              "best_pred_id": 220,
+              "iou50": 0.7011494252873564,
+              "intersection_px": 3904,
+              "union_px": 5568,
+              "predicted_pixels_outside_crop": 0
+            }
+          ],
+          "mean_iou50": 0.6604609929078014,
+          "visible_ids": [
+            179,
+            182,
+            199,
+            201,
+            203,
+            205,
+            213,
+            215,
+            219,
+            220,
+            223,
+            229
+          ]
+        },
+        "CPDINO 3k C0": {
+          "targets": [
+            {
+              "gt_id": 183,
+              "pred_id": 221,
+              "best_iou": 0.6299924642049737,
+              "best_pred_id": 221,
+              "iou50": 0.6299924642049737,
+              "intersection_px": 3344,
+              "union_px": 5308,
+              "predicted_pixels_outside_crop": 0
+            },
+            {
+              "gt_id": 135,
+              "pred_id": 227,
+              "best_iou": 0.7541858325666974,
+              "best_pred_id": 227,
+              "iou50": 0.7541858325666974,
+              "intersection_px": 4099,
+              "union_px": 5435,
+              "predicted_pixels_outside_crop": 0
+            }
+          ],
+          "mean_iou50": 0.6920891483858356,
+          "visible_ids": [
+            189,
+            192,
+            206,
+            208,
+            210,
+            212,
+            220,
+            221,
+            226,
+            227,
+            230,
+            236
+          ]
+        },
+        "NestPose": {
+          "targets": [
+            {
+              "gt_id": 183,
+              "pred_id": 218,
+              "best_iou": 0.8242115971515768,
+              "best_pred_id": 218,
+              "iou50": 0.8242115971515768,
+              "intersection_px": 4051,
+              "union_px": 4915,
+              "predicted_pixels_outside_crop": 0
+            },
+            {
+              "gt_id": 135,
+              "pred_id": 205,
+              "best_iou": 0.8672938350680545,
+              "best_pred_id": 205,
+              "iou50": 0.8672938350680545,
+              "intersection_px": 4333,
+              "union_px": 4996,
+              "predicted_pixels_outside_crop": 0
+            }
+          ],
+          "mean_iou50": 0.8457527161098156,
+          "visible_ids": [
+            47,
+            70,
+            112,
+            115,
+            143,
+            159,
+            175,
+            191,
+            192,
+            196,
+            205,
+            218
+          ]
+        }
+      }
+    },
+    {
+      "branch": "Full",
+      "paths": {
+        "raw": "images/40T-3-6.png",
+        "Ground truth": "cell/40T-3-6.png",
+        "Cellpose-SAM v2": "outputs/overlap50_audit/folds/fold-2/predictions/sam/40T-3-6.cell.png",
+        "CPDINO 3k C0": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-3-6.C0.cell.png",
+        "NestPose": "outputs/nestpose_v2_4fold/two_module/fold-2/predictions/40T-3-6.Full.cell.png"
+      },
+      "sha256": {
+        "outputs/nestpose_v2_4fold/fold-2/inference/40T-3-6.json": "fb0cc964b86961e4e243f95757c211179915225cd0db36d7509849839f85576a",
+        "outputs/nestpose_v2_4fold/two_module/fold-2/40T-3-6.receipt.json": "62416a46d2ced6c3de62abcb97a81c4008f28596de4f5d8a568e3ebad1a0f9ec",
+        "outputs/overlap50_audit/folds/fold-2/fields/40T-3-6.json": "8e68898af04bb92925a3c88856582471ae8f9e0feef55dc79a18dab4216da58a",
+        "images/40T-3-6.png": "935fec29e771da1411f3fee1205599978c5a919407396b13162782c340d010a9",
+        "cell/40T-3-6.png": "290d0cd2078f17d04bb5c689d6551876ddd92f74fb918121d9f00c8e55c40434",
+        "outputs/overlap50_audit/folds/fold-2/predictions/sam/40T-3-6.cell.png": "ebba070fc85090a08ed93d5fab35d22eb9cd2817692a6df8b68ac83db57af121",
+        "outputs/nestpose_v2_4fold/fold-2/predictions/40T-3-6.C0.cell.png": "0eb04fabdd0dbd8b4788c5baa4fa07e4be48bb6718864b7802a21f05d74682b6",
+        "outputs/nestpose_v2_4fold/two_module/fold-2/predictions/40T-3-6.Full.cell.png": "71b4cb46a3ef7f14ba01e50c20a6ac0914455ad8bbe2150dc20a7bc0f4365115"
+      },
+      "row": "B",
+      "field": "40T-3-6",
+      "fold": 2,
+      "target_type": "cell",
+      "gt_ids": [
+        243
+      ],
+      "gt_component_areas_px": {
+        "243": [
+          3704,
+          1115,
+          3
+        ]
+      },
+      "crop_xyxy": [
+        1535,
+        518,
+        1875,
+        739
+      ],
+      "bar_px": 50,
+      "methods": {
+        "Ground truth": {
+          "targets": [
+            {
+              "gt_id": 243,
+              "pred_id": 243,
+              "best_iou": 1.0,
+              "best_pred_id": 243,
+              "iou50": 1.0,
+              "intersection_px": 4822,
+              "union_px": 4822,
+              "predicted_pixels_outside_crop": 0
+            }
+          ],
+          "mean_iou50": 1.0,
+          "visible_ids": [
+            27,
+            37,
+            45,
+            47,
+            50,
+            52,
+            243,
+            244,
+            255,
+            257,
+            260
+          ]
+        },
+        "Cellpose-SAM v2": {
+          "targets": [
+            {
+              "gt_id": 243,
+              "pred_id": 96,
+              "best_iou": 0.6287878787878788,
+              "best_pred_id": 96,
+              "iou50": 0.6287878787878788,
+              "intersection_px": 3154,
+              "union_px": 5016,
+              "predicted_pixels_outside_crop": 0
+            }
+          ],
+          "mean_iou50": 0.6287878787878788,
+          "visible_ids": [
+            61,
+            71,
+            83,
+            92,
+            94,
+            95,
+            96,
+            98,
+            102,
+            105,
+            106
+          ]
+        },
+        "CPDINO 3k C0": {
+          "targets": [
+            {
+              "gt_id": 243,
+              "pred_id": 98,
+              "best_iou": 0.6455099233641187,
+              "best_pred_id": 98,
+              "iou50": 0.6455099233641187,
+              "intersection_px": 3285,
+              "union_px": 5089,
+              "predicted_pixels_outside_crop": 0
+            }
+          ],
+          "mean_iou50": 0.6455099233641187,
+          "visible_ids": [
+            63,
+            73,
+            87,
+            95,
+            97,
+            98,
+            99,
+            101,
+            105,
+            108,
+            109
+          ]
+        },
+        "NestPose": {
+          "targets": [
+            {
+              "gt_id": 243,
+              "pred_id": 218,
+              "best_iou": 0.801255640572886,
+              "best_pred_id": 218,
+              "iou50": 0.801255640572886,
+              "intersection_px": 4084,
+              "union_px": 5097,
+              "predicted_pixels_outside_crop": 0
+            }
+          ],
+          "mean_iou50": 0.801255640572886,
+          "visible_ids": [
+            4,
+            6,
+            17,
+            24,
+            47,
+            117,
+            123,
+            184,
+            218,
+            234,
+            247
+          ]
+        }
+      }
+    },
+    {
+      "branch": "Rim",
+      "paths": {
+        "raw": "images/40T-2-30.png",
+        "Ground truth": "chloroplast/40T-2-30.png",
+        "Cellpose-SAM v2": "outputs/overlap50_audit/folds/fold-2/predictions/sam/40T-2-30.chloroplast.png",
+        "CPDINO 3k C0": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-2-30.C0.chloroplast.png",
+        "NestPose": "outputs/nestpose_v2_4fold/fold-2/predictions/40T-2-30.Rim.chloroplast.png"
+      },
+      "sha256": {
+        "outputs/nestpose_v2_4fold/fold-2/inference/40T-2-30.json": "ae3f9e12a6e090bed816ef727887cd5f9e7afeaac1d6e5ec700e85b7f03cb3e9",
+        "outputs/nestpose_v2_4fold/two_module/fold-2/40T-2-30.receipt.json": "17750c6fd09da8530033757dbb7adc3f1a311b0e79ebfc0f2454c3a7c953a205",
+        "outputs/overlap50_audit/folds/fold-2/fields/40T-2-30.json": "709343e717c9eab647bd94c72aa167dd69c93afcffe097c82f63c6a4e21165b8",
+        "images/40T-2-30.png": "bc53510bc951c041bf7e4ed2795379a71284c59794ece0263dc8eb0fa75321f2",
+        "chloroplast/40T-2-30.png": "b29e558a75dabb41e3edf3194b8399342efd2d7c297948d2006024db2b92b13b",
+        "outputs/overlap50_audit/folds/fold-2/predictions/sam/40T-2-30.chloroplast.png": "443f3445f7e779fe8f6164ae088bd7cdcb60ee10c8c1574d3232d23b2ce72fef",
+        "outputs/nestpose_v2_4fold/fold-2/predictions/40T-2-30.C0.chloroplast.png": "77c5913cb0dc796c995482f7f3c3f0a713bad6d2a35378387ac316356fd06c55",
+        "outputs/nestpose_v2_4fold/fold-2/predictions/40T-2-30.Rim.chloroplast.png": "e0a29b3f80b821d4b7d1c511b5d10f4e5696420d54c3e3f5272947aa649ff039"
+      },
+      "row": "C",
+      "field": "40T-2-30",
+      "fold": 2,
+      "target_type": "chloroplast",
+      "gt_ids": [
+        41
+      ],
+      "gt_component_areas_px": {
+        "41": [
+          791
+        ]
+      },
+      "crop_xyxy": [
+        185,
+        40,
+        365,
+        157
+      ],
+      "bar_px": 50,
+      "methods": {
+        "Ground truth": {
+          "targets": [
+            {
+              "gt_id": 41,
+              "pred_id": 41,
+              "best_iou": 1.0,
+              "best_pred_id": 41,
+              "iou50": 1.0,
+              "intersection_px": 791,
+              "union_px": 791,
+              "predicted_pixels_outside_crop": 0
+            }
+          ],
+          "mean_iou50": 1.0,
+          "visible_ids": [
+            31,
+            32,
+            41,
+            46
+          ]
+        },
+        "Cellpose-SAM v2": {
+          "targets": [
+            {
+              "gt_id": 41,
+              "pred_id": 45,
+              "best_iou": 0.6601027397260274,
+              "best_pred_id": 45,
+              "iou50": 0.6601027397260274,
+              "intersection_px": 771,
+              "union_px": 1168,
+              "predicted_pixels_outside_crop": 0
+            }
+          ],
+          "mean_iou50": 0.6601027397260274,
+          "visible_ids": [
+            33,
+            35,
+            45,
+            49
+          ]
+        },
+        "CPDINO 3k C0": {
+          "targets": [
+            {
+              "gt_id": 41,
+              "pred_id": 45,
+              "best_iou": 0.7692307692307693,
+              "best_pred_id": 45,
+              "iou50": 0.7692307692307693,
+              "intersection_px": 790,
+              "union_px": 1027,
+              "predicted_pixels_outside_crop": 0
+            }
+          ],
+          "mean_iou50": 0.7692307692307693,
+          "visible_ids": [
+            34,
+            35,
+            45,
+            53
+          ]
+        },
+        "NestPose": {
+          "targets": [
+            {
+              "gt_id": 41,
+              "pred_id": 45,
+              "best_iou": 0.8818897637795275,
+              "best_pred_id": 45,
+              "iou50": 0.8818897637795275,
+              "intersection_px": 784,
+              "union_px": 889,
+              "predicted_pixels_outside_crop": 0
+            }
+          ],
+          "mean_iou50": 0.8818897637795275,
+          "visible_ids": [
+            34,
+            35,
+            45,
+            53
+          ]
+        }
+      }
+    },
+    {
+      "branch": "Full",
+      "paths": {
+        "raw": "images/40T-3-1.png",
+        "Ground truth": "cell/40T-3-1.png",
+        "Cellpose-SAM v2": "outputs/overlap50_audit/folds/fold-1/predictions/sam/40T-3-1.cell.png",
+        "CPDINO 3k C0": "outputs/nestpose_v2_4fold/fold-1/predictions/40T-3-1.C0.cell.png",
+        "NestPose": "outputs/nestpose_v2_4fold/two_module/fold-1/predictions/40T-3-1.Full.cell.png"
+      },
+      "sha256": {
+        "outputs/nestpose_v2_4fold/fold-1/inference/40T-3-1.json": "5e676bf0cec4850ff34e7897601c386a01282f0e115a5efc253c29eca0277547",
+        "outputs/nestpose_v2_4fold/two_module/fold-1/40T-3-1.receipt.json": "cd6e60f36432945cde51c7432fa8e7dba6729c1eedb31274ec67084b4e5582d2",
+        "outputs/overlap50_audit/folds/fold-1/fields/40T-3-1.json": "53390ba1e663c1e75a18b746865b9d71a028e573c69a47ea9d180e15bc870f74",
+        "images/40T-3-1.png": "a6f78ea9194da2a3367964641d838e25616ae8d660d83703d006a06518abf45d",
+        "cell/40T-3-1.png": "c58421b92f70f1e744e51dbaf51cb8cb8842d7b04d6c3b24e5eaa9c204a9f277",
+        "outputs/overlap50_audit/folds/fold-1/predictions/sam/40T-3-1.cell.png": "c6a7b045f34230438a1594fc58de07479e1764d2c65f12c5ec3936c252b8b304",
+        "outputs/nestpose_v2_4fold/fold-1/predictions/40T-3-1.C0.cell.png": "c673dc717ee3bf0b7e9903b9cc6b60b79a06ee60223961844bb0519973b0735b",
+        "outputs/nestpose_v2_4fold/two_module/fold-1/predictions/40T-3-1.Full.cell.png": "49139ff5fa79694ec070b6ae014d3540901ff5153225dcf48de06728f785d055"
+      },
+      "row": "D",
+      "field": "40T-3-1",
+      "fold": 1,
+      "target_type": "cell",
+      "gt_ids": [
+        353
+      ],
+      "gt_component_areas_px": {
+        "353": [
+          5878
+        ]
+      },
+      "crop_xyxy": [
+        2361,
+        292,
+        2701,
+        513
+      ],
+      "bar_px": 50,
+      "methods": {
+        "Ground truth": {
+          "targets": [
+            {
+              "gt_id": 353,
+              "pred_id": 353,
+              "best_iou": 1.0,
+              "best_pred_id": 353,
+              "iou50": 1.0,
+              "intersection_px": 5878,
+              "union_px": 5878,
+              "predicted_pixels_outside_crop": 0
+            }
+          ],
+          "mean_iou50": 1.0,
+          "visible_ids": [
+            56,
+            67,
+            74,
+            75,
+            77,
+            79,
+            80,
+            205,
+            339,
+            340,
+            341,
+            343,
+            344,
+            352,
+            353,
+            359,
+            360,
+            361
+          ]
+        },
+        "Cellpose-SAM v2": {
+          "targets": [
+            {
+              "gt_id": 353,
+              "pred_id": 117,
+              "best_iou": 0.875,
+              "best_pred_id": 117,
+              "iou50": 0.875,
+              "intersection_px": 5614,
+              "union_px": 6416,
+              "predicted_pixels_outside_crop": 0
+            }
+          ],
+          "mean_iou50": 0.875,
+          "visible_ids": [
+            74,
+            98,
+            100,
+            101,
+            107,
+            117,
+            121,
+            125,
+            128,
+            129,
+            131,
+            134,
+            135,
+            143,
+            145,
+            149
+          ]
+        },
+        "CPDINO 3k C0": {
+          "targets": [
+            {
+              "gt_id": 353,
+              "pred_id": 117,
+              "best_iou": 0.8993690341368711,
+              "best_pred_id": 117,
+              "iou50": 0.8993690341368711,
+              "intersection_px": 5559,
+              "union_px": 6181,
+              "predicted_pixels_outside_crop": 0
+            }
+          ],
+          "mean_iou50": 0.8993690341368711,
+          "visible_ids": [
+            74,
+            99,
+            102,
+            103,
+            108,
+            117,
+            124,
+            127,
+            131,
+            132,
+            134,
+            135,
+            137,
+            144,
+            146,
+            149
+          ]
+        },
+        "NestPose": {
+          "targets": [
+            {
+              "gt_id": 353,
+              "pred_id": null,
+              "best_iou": 0.0014378145219266715,
+              "best_pred_id": 289,
+              "iou50": 0.0,
+              "intersection_px": 0,
+              "union_px": null,
+              "predicted_pixels_outside_crop": null
+            }
+          ],
+          "mean_iou50": 0.0,
+          "visible_ids": [
+            102,
+            142,
+            147,
+            259,
+            262,
+            268,
+            275,
+            276,
+            289,
+            296,
+            299,
+            302,
+            305,
+            324,
+            348
+          ]
+        }
+      }
+    }
+  ]
+}

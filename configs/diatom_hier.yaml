@@ -1,0 +1,47 @@
+targets: [cell, chloroplast]
+seed: 20261127
+image:
+  downsample: 1  # unified 2720x1824 phaeodactylum_master
+  clip: false
+augmentation:
+  cell: d4
+  chloroplast: rotation
+base:
+  common:
+    steps: 3000
+    lr: 0.000015
+    weight_decay: 0.05
+    warmup_fraction: 0.05
+  cpdino:
+    side: 512
+    batch_size: 2
+    checkpoint_blocks: 4
+  cpsam_v2:
+    side: 256
+    batch_size: 2
+nfr:
+  prior: [0.8, 0.65]
+  side: 512
+  stride: 384
+  steps: 600
+  batch_size: 2
+  validate_every: 150
+inference:
+  mode: weighted_fusion
+  backbones: [cpdino, cpsam_v2]
+  weights: [0.8, 0.65]
+  thresholds: [0.0, 0.0]
+  border: 16
+calibration:
+  threshold_grid: [-0.5, 0.0, 0.5]
+  weight_grid: [0.0, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 0.95, 1.0]
+  gamma_grid: [0.0, 0.5, 1.0, 2.0]
+decoder:
+  iterations: 200
+  flow_threshold: 0.4
+  min_size: 15
+division:
+  encoder: vitl
+  min_area: 50
+  epochs: 20
+  batch_size: 32

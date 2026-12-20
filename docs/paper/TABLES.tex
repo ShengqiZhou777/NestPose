@@ -1,0 +1,124 @@
+% NestPose (OrientedPromptDINOv3, +0.85M = 0.28% params) Publication Tables (booktabs + colortbl)
+% Requires \usepackage{booktabs,colortbl} and \definecolor{oursbg}{HTML}{EAF3F6}.
+% All values verified directly from locked 4-fold OOF and Fold-3 JSON artifacts.
+
+% ============================================================================
+% TABLE 1: BBBC010 C. elegans 4-Fold OOF Main Benchmark (100 Wells)
+% ============================================================================
+\begin{table*}[t]
+\centering
+\caption{\textbf{BBBC010 \textit{C. elegans} four-fold OOF benchmark (100 wells, 1,407 worms, 367 crossing $\ge 10$~px).} Evaluated on original overlapping \texttt{eachworm} amodal masks (\%) across the identical eight-family fine-tuned benchmark suite as Table~\ref{tab:pt_benchmark}.}
+\label{tab:bbbc010}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llcccccc}
+\toprule
+Method & Added Params & PQ $\uparrow$ & RQ $\uparrow$ & AP75 $\uparrow$ & AP90 $\uparrow$ & Cross R75 $\uparrow$ & Cr.\ Area MAE (px$^2$) $\downarrow$ \\
+\midrule
+$\mu$SAM AIS (fine-tuned) & -- & 25.24 & 34.34 & 8.69 & 2.86 & 14.44 & 255.8 \\
+Omnipose (fine-tuned, \texttt{bact\_phase}) & -- & 56.95 & 67.98 & 43.26 & 11.67 & 34.60 & 228.2 \\
+InstanSeg (fine-tuned) & -- & 67.13 & 80.26 & 52.01 & 18.28 & 37.33 & 220.7 \\
+Cellpose3 \texttt{cyto3} (fine-tuned) & -- & 74.22 & 89.20 & 62.42 & 12.27 & 46.87 & 174.6 \\
+Mask R-CNN R50-FPN-v2 (amodal) & -- & 78.71 & 95.26 & 72.66 & 5.42 & 65.12 & 100.6 \\
+ConvNeXt-Tiny U-Net (fine-tuned) & -- & 83.56 & 95.81 & 76.06 & 34.17 & 55.31 & 145.3 \\
+\midrule
+Cellpose-SAM (fine-tuned) & -- & 85.33 & 96.43 & 80.25 & 40.95 & 64.31 & 124.9 \\
+Cellpose-DINOv3 (fine-tuned) & 0 (303.6M) & 85.44 & 96.25 & 81.86 & 41.24 & 66.76 & 120.8 \\
+\midrule
+\rowcolor{oursbg}\textbf{NestPose (\texttt{OrientedPromptDINOv3})} & $\mathbf{+0.85\text{M}}$ (\textbf{0.28\%}) & \textbf{87.63} & \textbf{97.90} & \textbf{88.18} & \textbf{45.23} & \textbf{83.38} & \textbf{75.4} \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}{\footnotesize Zero-shot reference: Cellpose-SAM PQ $68.80\%$ (Cross~R75 $39.51\%$), Cellpose-DINOv3 PQ $75.64\%$ (Cross~R75 $52.86\%$). Relaxing \texttt{flow=0.0} without NestPose drops fine-tuned Cellpose-DINOv3 PQ to $84.46\%$ (Cross~R75 $67.57\%$).}
+\end{table*}
+
+% ============================================================================
+% TABLE 2: P. tricornutum 43-OOF Main Benchmark (Native 1824x2720 Grid)
+% ============================================================================
+\begin{table*}[t]
+\centering
+\caption{\textbf{\textit{Phaeodactylum tricornutum} four-fold OOF benchmark (43 fields, 8,962 cells, 9,049 chloroplasts, 1,162 crossing cells).} Evaluated on the native $1824\times2720$ grid (\%) across the identical eight-family fine-tuned benchmark suite as Table~\ref{tab:bbbc010}.}
+\label{tab:pt_benchmark}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llccccc}
+\toprule
+Method & Added Params & Cell PQ $\uparrow$ & AP50 $\uparrow$ & AP75 $\uparrow$ & Cross R75 $\uparrow$ & Pair F1 $\uparrow$ \\
+\midrule
+$\mu$SAM AIS (fine-tuned) & -- & 34.97 & 31.73 & 11.38 & 20.57 & -- \\
+Omnipose (fine-tuned, \texttt{bact\_phase}) & -- & 33.33 & 36.75 & 2.09 & 1.81 & -- \\
+InstanSeg (fine-tuned) & -- & 71.01 & 86.89 & 44.62 & 22.72 & -- \\
+Cellpose3 \texttt{cyto3} (fine-tuned) & -- & 71.25 & 82.99 & 48.10 & 24.87 & -- \\
+Mask R-CNN R50-FPN-v2 (native) & -- & 69.90 & 75.44 & 50.34 & 34.60 & -- \\
+ConvNeXt-Tiny U-Net (fine-tuned) & -- & 66.53 & 76.63 & 37.04 & 22.20 & -- \\
+\midrule
+Cellpose-SAM (fine-tuned) & -- & 81.49 & 93.59 & 67.92 & 43.12 & 93.12 \\
+Cellpose-DINOv3 (fine-tuned) & 0 (303.6M) & 85.32 & 94.49 & 71.61 & 45.27 & 93.68 \\
+\midrule
+\rowcolor{oursbg}\textbf{NestPose (\texttt{OrientedPromptDINOv3})} & $\mathbf{+0.85\text{M}}$ (\textbf{0.28\%}) & \textbf{86.00} & \textbf{95.47} & \textbf{73.78} & \textbf{51.03} & \textbf{94.10} \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}{\footnotesize Zero-shot reference: Cellpose-SAM PQ $69.63\%$ (Cross~R75 $24.78\%$), Cellpose-DINOv3 PQ $85.13\%$ (Cross~R75 $34.68\%$, $-16.35$~pp below NestPose). Relaxing \texttt{flow=0.0} without NestPose drops fine-tuned Cellpose-DINOv3 PQ to $83.64\%$ (Cross~R75 $45.27\%$, Pair~F1 $93.31\%$).}
+\end{table*}
+
+% ============================================================================
+% TABLE 3: Zero-Shot External Cross-Reactor Generalization (Batch 2, 70 Fields)
+% ============================================================================
+\begin{table*}[t]
+\centering
+\caption{\textbf{Zero-retuning frozen external validation across 7 unseen \textit{P. tricornutum} bioreactors (Batch~2: 70 fields, Days~0--2, 17,438 cells).} Pre-registered primary model is Fold~3 (highest inner-val PQ). Metrics in \% except Cross MAE (px).}
+\label{tab:external_batch2}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccccc}
+\toprule
+ & & \multicolumn{4}{c}{\textbf{Clean 6 Reactors} (59 fields, $\le 3\%$ leak)} & \multicolumn{2}{c}{\textbf{Extreme \texttt{40T-6}} ($0.69\times$)} & \multicolumn{2}{c}{\textbf{All 70 Fields}} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Evaluation & Method & PQ $\uparrow$ & AP75 $\uparrow$ & CrR75 $\uparrow$ & CrMAE $\downarrow$ & PQ $\uparrow$ & AP75 $\uparrow$ & PQ $\uparrow$ & CrR75 $\uparrow$ \\
+\midrule
+Primary (Fold~3) & Cellpose-DINOv3 & 87.24 & 78.09 & 31.54 & 48.03 & 66.47 & 42.76 & 80.65 & 27.12 \\
+\rowcolor{oursbg}Primary (Fold~3) & \textbf{NestPose (+0.28\%)} & \textbf{87.70} & \textbf{80.18} & \textbf{41.49} & \textbf{31.14} & \textbf{68.33} & \textbf{47.38} & \textbf{81.57} & \textbf{34.66} \\
+\midrule
+4-fold mean & Cellpose-DINOv3 & 87.57 & 78.63 & 31.84 & 48.60 & \textbf{73.32} & \textbf{59.62} & \textbf{82.94} & 28.73 \\
+4-fold mean & Pixel ResUNet decoder ($+2.77\text{M}$) & 87.63 & \textbf{80.60} & 40.97 & \textbf{28.86} & 64.09 & 43.18 & 80.29 & 34.03 \\
+\rowcolor{oursbg}4-fold mean & \textbf{NestPose (+0.28\%)} & \textbf{87.69} & 80.26 & \textbf{41.12} & 34.89 & 70.12 & 50.92 & 81.82 & \textbf{35.22} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ============================================================================
+% TABLE 4: Causal Component Ablations & Unified Amodal Diatom Extension
+% ============================================================================
+\begin{table*}[t]
+\centering
+\caption{\textbf{Causal component ablations and unified amodal overlapping diatom extension.} (a) Strictly cohort-matched causal ablations on BBBC010 (100 OOF) and unseen Batch-2 diatom reactors (Fold~3). (b) Matched Fold-1 $SE(2)$ geometry control (25 blind-test wells). (c) Identical $0.85\text{M}$ plug-in trained on neighbor-constrained amodal diatom targets (Fold-3 blind test, 10 fields).}
+\label{tab:ablations}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccrrrrrr}
+\toprule
+\multicolumn{10}{l}{\textit{(a) Causal Component Ablation \& Decoder Trade-off (BBBC010 100 OOF \& External Batch-2 Shift, Fold~3)}} \\
+\midrule
+ & & & & \multicolumn{2}{c}{BBBC010 (100 OOF)} & \multicolumn{1}{c}{Clean-59} & \multicolumn{2}{c}{\texttt{40T-6} ($0.69\times$)} & \multicolumn{1}{c}{All-70} \\
+\cmidrule(lr){5-6}\cmidrule(lr){7-7}\cmidrule(lr){8-9}\cmidrule(lr){10-10}
+Variant & DINOv3 & $SE(2)$ & Gate $\alpha$ & PQ $\uparrow$ & CrR75 $\uparrow$ & CrR75 $\uparrow$ & PQ $\uparrow$ & AP75 $\uparrow$ & PQ $\uparrow$ \\
+\midrule
+Pixel ResUNet ($+2.77\text{M}$, $3.25\times$) & $\times$ & $\checkmark$ & $\times$ & 87.72 & \textbf{83.38} & 41.09 & 62.42 & 38.08 & 79.78 \\
+w/o DINOv3 tokens ($+0.85\text{M}$) & $\times$ & $\checkmark$ & $\checkmark$ & 87.24 & 79.56 & \textbf{42.39} & 66.80 & 41.48 & 81.02 \\
+w/o Spatial Conflict Gate ($+0.85\text{M}$) & $\checkmark$ & $\checkmark$ & $\times$ & \textbf{87.83} & 82.83 & 37.31 & 66.67 & 42.10 & 80.90 \\
+\rowcolor{oursbg}\textbf{NestPose Full ($+0.85\text{M}$, 0.28\%)} & $\checkmark$ & $\checkmark$ & $\checkmark$ & 87.63 & \textbf{83.38} & 41.49 & \textbf{68.33} & \textbf{47.38} & \textbf{81.57} \\
+\midrule
+\multicolumn{10}{l}{\textit{(b) Matched Fold-1 $SE(2)$ Geometry Control (BBBC010, 25 Blind-Test Wells)}} \\
+\midrule
+Variant & DINOv3 & $SE(2)$ & Gate $\alpha$ & PQ $\uparrow$ & RQ $\uparrow$ & SQ $\uparrow$ & AP75 $\uparrow$ & AP90 $\uparrow$ & CrR75 $\uparrow$ \\
+\midrule
+w/o $SE(2)$ RoI (Axis-Aligned, $+1.12\text{M}$) & $\checkmark$ & $\times$ & $\checkmark$ & 87.11 & 97.27 & 89.55 & 85.24 & 43.67 & 74.73 \\
+\rowcolor{oursbg}\textbf{NestPose $SE(2)$ ($+0.85\text{M}$, 0.28\%)} & $\checkmark$ & $\checkmark$ & $\checkmark$ & \textbf{87.93} & \textbf{97.41} & \textbf{90.26} & \textbf{88.84} & \textbf{45.88} & \textbf{82.42} \\
+\midrule
+\multicolumn{10}{l}{\textit{(c) Unified Amodal Overlapping Diatom Extension (Fold-3 Blind Test, 10 Batch-1 Fields)}} \\
+\midrule
+Evaluation Protocol & \multicolumn{3}{l}{Method} & PQ $\uparrow$ & RQ $\uparrow$ & AP75 $\uparrow$ & AP90 $\uparrow$ & CrR75 $\uparrow$ & ChopR75 $\uparrow$ \\
+\midrule
+Amodal Overlapping GT & \multicolumn{3}{l}{Cellpose-DINOv3 (Exclusive 2D)} & 82.57 & 97.29 & 64.13 & 27.06 & 34.38 & 45.81 \\
+\rowcolor{oursbg}Amodal Overlapping GT & \multicolumn{3}{l}{\textbf{NestPose Amodal (+0.28\%)}} & \textbf{83.57} & \textbf{97.92} & \textbf{67.97} & \textbf{27.12} & \textbf{49.31} & \textbf{58.38} \\
+Original Exclusive 2D GT (same preds) & \multicolumn{3}{l}{Cellpose-DINOv3 (Exclusive 2D)} & 85.54 & 97.68 & 70.79 & \textbf{45.45} & 48.26 & -- \\
+\rowcolor{oursbg}Original Exclusive 2D GT (same preds) & \multicolumn{3}{l}{\textbf{NestPose (Soft-Argmax)}} & \textbf{85.95} & \textbf{98.18} & \textbf{73.60} & 42.34 & \textbf{57.99} & -- \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}{\footnotesize All rows in (a) share identical cohorts (BBBC010 100 OOF; Batch-2 Fold~3) with zero mixed folds. DINOv3 token ablation on BBBC010 100 OOF: $p=0.00321$ (63/37 wells); on Batch-2 Fold~3, ablating DINOv3 raises All-70 FP from $762$ to $888$. Internal pixel-space ResUNet decoder ($+2.77\text{M}$, $3.25\times$ larger) matches in-domain Batch-1 PQ ($86.19\%$ vs.\ $86.00\%$) yet collapses in Fold~3 to $62.42\%$ on \texttt{40T-6} ($-5.91$~pp vs.\ NestPose) and $79.78\%$ All-70 PQ. In (c), \texttt{Chopped R75} is defined on amodal overlapping targets; the 2D-exclusive AP90 dip ($45.45\%\rightarrow 42.34\%$) vanishes under amodal evaluation ($27.06\%\rightarrow 27.12\%$).}
+\end{table*}

@@ -1,0 +1,18 @@
+modes: [image, nested, local, adaptive]
+width: 16
+seeds: [41, 73, 107]
+batch: 64
+positive: 16
+steps: 700
+lr: 0.001
+warmup: 35
+weight_decay: 0.01
+partition_weight: 0.7
+split_quantile: 0.999
+merge_quantile: 0.05
+min_area: 50
+min_containment: 0.80
+merge_containment: 0.90
+merge_gap: 4
+min_child_pixels: 50
+min_child_fraction: 0.15
